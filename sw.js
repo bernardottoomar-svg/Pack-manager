@@ -1,4 +1,4 @@
-const PREFIX='pack-manager-shell-',CACHE=PREFIX+'0.6.0';
+const PREFIX='pack-manager-shell-',CACHE=PREFIX+'1.0.0-rc.1';
 const FILES=['./','./index.html','./css/styles.css','./js/app.js','./js/db.js','./js/model.js','./js/ui.js','./js/weather.js','./js/views/trips.js','./js/views/bags.js','./js/bag-selector.js','./js/views/picklist.js','./js/views/templates.js','./js/backup.js','./js/views/settings.js','./manifest.webmanifest','./assets/icons/icon-192.png','./assets/icons/icon-512.png','./assets/icons/icon-maskable.png','./assets/icons/apple-touch-icon.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('message',event=>{if(event.data?.type==='ACTIVATE')self.skipWaiting()});

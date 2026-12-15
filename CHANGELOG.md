@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.1
+- STEP 08G approvato dall’utente.
+- Redesign espresso, cuoio, sabbia, lino e oro; nuove icone PWA e navigazione lineare.
+- Correzione del testo null nel selettore bagagli e gestione valori assenti.
+- Rifinitura card, progressi, meteo e impostazioni. Collaudo finale pendente.
+
 ## 0.6.0
 - STEP 08F approvato: 24/24 test.
 - Impostazioni, conteggi, esportazione JSON completa e condivisione locale.
