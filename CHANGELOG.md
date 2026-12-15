@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+- STEP 08F approvato: 24/24 test.
+- Impostazioni, conteggi, esportazione JSON completa e condivisione locale.
+- Importazione validata con anteprima, backup preventivo e sostituzione atomica.
+- Cancellazione archivio con doppia conferma. Collaudo 08G e iPad da effettuare.
+
 ## 0.5.0
 - STEP 08E approvato, correzioni 0.4.1 confermate.
 - Selettore bagagli compatto, bagagli personalizzati e switch outfit.

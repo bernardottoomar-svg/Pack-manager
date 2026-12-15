@@ -1,8 +1,8 @@
 # PACK MANAGER — MASTER.md
 
-**Revisione:** 0.8.6 — 15 dicembre 2026  
+**Revisione:** 0.8.7 — 15 dicembre 2026  
 **Versione obiettivo:** V1.0  
-**Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D approvato (iPhone 15/15); STEP 08E approvato (23/23 e correzioni UX confermate); STEP 08F implementato, da collaudare.  
+**Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D approvato (iPhone 15/15); STEP 08E approvato (23/23 e correzioni UX confermate); STEP 08F approvato (24/24); STEP 08G implementato, da collaudare.  
 **Identità:** progetto Pack Manager; distinto dall'attuale Travel Pocket documentale.
 
 ## 1. Obiettivo e principi
@@ -121,7 +121,7 @@ Armadio virtuale, catalogo autogenerato, bucato, calibratura automatica delle qu
 | 05 | Picklist e Outfit da viaggio | APPROVATO |
 | 06 | Template | APPROVATO |
 | 07 | Impostazioni | APPROVATO |
-| 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C APPROVATO; 08D APPROVATO; 08E APPROVATO; 08F IN COLLAUDO |
+| 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C APPROVATO; 08D APPROVATO; 08E APPROVATO; 08F APPROVATO; 08G IN COLLAUDO |
 
 Ogni step termina con CTA esplicite per approvare, modificare o passare allo step successivo. Aggiornare il MASTER dopo ogni approvazione. Quando inizierà lo sviluppo, fornire istruzioni precise e sequenziali per effettuare le operazioni su GitHub direttamente da iPhone. Nessun codice applicativo prima della conclusione della progettazione.
 
@@ -240,10 +240,18 @@ Creazione e modifica viaggi; più bagagli identici, outfit facoltativo; quantit�
 - Rimossa definitivamente azione Azzera spunte per bagagli e outfit; la scelta prevale su ogni descrizione precedente. Nessun comando equivalente nella Picklist. Le singole spunte restano reversibili; duplicazione viaggio conserva la regola di azzeramento delle sole copie.
 - Aggiornamento vista senza schermata Caricamento durante mutazioni della stessa pagina, ricostruzione fuori DOM e ripristino posizione di scroll; filtri e categorie mantenuti. Verifica reale iPhone richiesta prima di 08F. Cache 0.4.1, nessuna modifica schema dati.
 
-## 20. STEP 08F — Picklist, Template e revisione bagagli (IN COLLAUDO)
+## 20. STEP 08F — Picklist, Template e revisione bagagli (APPROVATO)
 
 - Revisione 0.8.6: utente approva definitivamente STEP 08E e nuovo mockup bagagli, incluso tipo personalizzato. Collaudo iPad da effettuare.
 - 0.5.0: selezione bagagli compatta con icone monocromatiche, quantità a destra con −/+ e trattino al posto dello zero, nessuna tastiera, contatore selezionati. Quattro tipi standard invariati; bagaglio personalizzato con nome e limite positivo facoltativo, aggiunto alla lista e moltiplicabile. Outfit separato tramite switch; stesso selettore anche per aggiunta dalla dashboard. Tipo dati custom aggiunto al modello compatibile con archivi esistenti, nessuna cancellazione o migrazione distruttiva. Limite 20 per riga per singola aggiunta, come precedente limite tecnico.
 - Picklist: raggruppamento categoria predefinito o bagaglio; filtro bagaglio e stato Da preparare predefinito/Tutti/Pronti; nome bagaglio o categoria sotto riga, badge quantità, spunte condivise e avanzamento totale; messaggio Pronto per partire solo con almeno una riga e tutte pronte; nessun azzeramento collettivo. Filtri conservati nella sessione.
 - Template: elenco manuale, conteggio righe, creazione, modifica nome e righe, duplicazione e cancellazione con conferma; quantità facoltative e categorie personalizzate; copia indipendente con nuovi ID, importazione selettiva dal bagaglio/outfit con tutte le righe preselezionate e avviso non bloccante per nomi esistenti; Salva come template copia tutte le righe senza peso o stato preparazione. Nessuna ricerca o template precompilato. Backup integrale previsto 08G.
 - Moduli bag-selector.js, views/picklist.js, views/templates.js, cache 0.5.0. Collaudo effettivo e deployment da verificare. Testare aggiornamento senza perdita viaggi, nuovo tipo, spunte condivise e scroll, tutti i filtri, indipendenza copie, import selettivo e offline; iPad da collaudare.
+
+## 21. STEP 08G — Impostazioni e backup JSON (IN COLLAUDO)
+
+- Revisione 0.8.7: utente conferma 24/24 test STEP 08F superati. iPad da collaudare.
+- 0.6.0: Impostazioni definitive con riepilogo archivio locale, informazioni versione, attribuzione Open-Meteo e avviso sulla persistenza locale. Esportazione JSON completa con appId pack-manager, schemaVersion 1, exportedAt ISO e data contenente le sei collezioni; nome file datato. Download locale e condivisione file se supportata. Nessun upload, nessun cloud automatico, JSON non cifrato.
+- Importazione: selezione file, parsing, validazione schema e struttura, tipi, UUID e riferimenti, categorie, date, pesi, quantità, outfit, template e firma cache meteo. Anteprima conteggi e data backup; offerta backup preventivo; consenso esplicito alla sostituzione integrale. Transazione unica con controllo revisione attesa, nessuna fusione, rollback in caso di errore. File fino a 25 MB come limite prudenziale di importazione.
+- Eliminazione completa: backup preventivo offerto, prima conferma con checkbox e seconda tramite digitazione ELIMINA; sostituzione atomica con stato iniziale, mantenimento categorie standard e PWA. Nessun azzeramento collettivo spunte.
+- Moduli js/backup.js e js/views/settings.js; cache 0.6.0; schema IndexedDB invariato. Collaudo effettivo su Safari/PWA e iPad e deployment da verificare. Testare export in File, import valido/corrotto/incompatibile, annullamento, ripristino offline, concorrenza revisione, cancellazione e recupero; usare archivio di prova o backup verificato prima di operazioni distruttive.

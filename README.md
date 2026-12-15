@@ -1,2 +1,2 @@
 # Pack Manager
-Anteprima 0.5.0, STEP 08F. PWA statica, IndexedDB locale, Open-Meteo. Viaggi, bagagli personalizzati, outfit, oggetti, Picklist e Template disponibili; backup JSON nello STEP 08G. Non pubblicare dati personali o backup. Consultare MASTER.md.
+Anteprima 0.6.0, STEP 08G. PWA statica, IndexedDB locale, Open-Meteo. Funzioni V1.0 implementate, collaudo generale ancora necessario. Backup JSON locale non cifrato; non pubblicare dati personali o backup. GitHub Pages da main/root. Consultare MASTER.md.
