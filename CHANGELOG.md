@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+- STEP 08D approvato: 15/15 test iPhone.
+- Dettaglio bagagli/outfit, peso e limiti, categorie, oggetti, quantità, spunte, filtri, spostamento ed eliminazione.
+- Cache aggiornata; collaudo STEP 08E e iPad da effettuare.
+
 ## 0.3.0
 - STEP 08C approvato: 9/9 test iPhone. Diagnostica rimossa.
 - Home, archivio, CRUD viaggi, bagagli iniziali e outfit, dashboard e previsioni Open-Meteo con cache.

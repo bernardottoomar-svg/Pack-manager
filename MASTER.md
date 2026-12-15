@@ -1,8 +1,8 @@
 # PACK MANAGER — MASTER.md
 
-**Revisione:** 0.8.3 — 15 dicembre 2026  
+**Revisione:** 0.8.4 — 15 dicembre 2026  
 **Versione obiettivo:** V1.0  
-**Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D implementato, in collaudo.  
+**Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D approvato (iPhone 15/15); STEP 08E implementato, in collaudo.  
 **Identità:** progetto Pack Manager; distinto dall'attuale Travel Pocket documentale.
 
 ## 1. Obiettivo e principi
@@ -121,7 +121,7 @@ Armadio virtuale, catalogo autogenerato, bucato, calibratura automatica delle qu
 | 05 | Picklist e Outfit da viaggio | APPROVATO |
 | 06 | Template | APPROVATO |
 | 07 | Impostazioni | APPROVATO |
-| 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C APPROVATO; 08D IN COLLAUDO |
+| 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C APPROVATO; 08D APPROVATO; 08E IN COLLAUDO |
 
 Ogni step termina con CTA esplicite per approvare, modificare o passare allo step successivo. Aggiornare il MASTER dopo ogni approvazione. Quando inizierà lo sviluppo, fornire istruzioni precise e sequenziali per effettuare le operazioni su GitHub direttamente da iPhone. Nessun codice applicativo prima della conclusione della progettazione.
 
@@ -220,10 +220,17 @@ Creazione e modifica viaggi; più bagagli identici, outfit facoltativo; quantit�
 - Cache 0.2.0 include i nuovi moduli; aggiornamento controllato quando possibile, senza cancellazione database. Per passare dalla 0.1.0 chiudere tutte le finestre dell’app e riaprire online, se necessario ripetere dopo che il nuovo worker è stato installato.
 - Collaudo richiesto: versione 0.2.0, archivio iniziale vuoto, salvataggio diagnostico, chiusura e riapertura, lettura offline, eliminazione dato di prova e persistenza dell’eliminazione. Test effettivo IndexedDB e iPad non ancora eseguiti dall’assistente.
 
-## 18. STEP 08D — Viaggi e meteo (IN COLLAUDO)
+## 18. STEP 08D — Viaggi e meteo (APPROVATO)
 
 - Revisione 0.8.3: utente conferma 9/9 test IndexedDB su iPhone, inclusa persistenza offline e cancellazione dato diagnostico. Aggiornamento 0.2.0 confermato su Safari e PWA installata. iPad ancora da collaudare.
 - 0.3.0: Home, archivio automatico per data di ritorno, creazione/modifica/duplicazione/eliminazione viaggi, destinazioni e date facoltative, durata inclusiva, scelta quantità bagagli e outfit, dashboard, aggiunta contenitori, avanzamento derivato. Moduli ui.js, views/trips.js, weather.js. Nessun esempio personale nel repository.
 - Meteo Open-Meteo: ricerca località esplicita, scelta fra risultati, nome salvabile offline, cache separata per firma destinazione/date, copertura e timestamp, stato troppo presto/passato/offline/errore, aggiornamento manuale e all’apertura dashboard; attribuzione. La scelta esplicita della località evita omonimie.
 - Diagnostica temporanea rimossa da interfaccia e modulo database; schema e dati esistenti invariati. Cache 0.3.0 con attivazione dopo precache riuscita. Non cancellare i dati Safari per aggiornare.
 - Limite di sicurezza dell’inserimento iniziale: massimo 20 bagagli per tipo per singola creazione; ulteriori aggiungibili dalla dashboard. Dettaglio bagaglio, modifica peso e oggetti rimandati a 08E; picklist/template a 08F, backup a 08G. Collaudo browser reale e pubblicazione Pages da verificare.
+
+## 19. STEP 08E — Bagagli, outfit e oggetti (IN COLLAUDO)
+
+- Revisione 0.8.4: utente conferma 15/15 test STEP 08D su iPhone. Collaudo iPad ancora da effettuare.
+- 0.4.0: dashboard con apertura dettaglio bagaglio/outfit, avanzamento per righe, categorie espandibili non vuote, filtri Tutti/Da preparare/Pronti, inserimento e modifica oggetto, quantità facoltativa con controllo arrotondato e valore digitabile, badge pz, salvataggio consecutivo con categoria mantenuta, categorie personalizzate senza duplicati normalizzati. Modifica nome o quantità azzera spunta, sola categoria la conserva; spostamento fra contenitori dello stesso viaggio mantiene stato e quantità; eliminazione con conferma. Nessuna fusione duplicati.
+- Modifica nome, peso effettivo e limite facoltativi per bagaglio fisico; residuo/eccedenza; azzeramento spunte e rimozione contenitore con conferma e cancellazione a cascata. Outfit senza peso. Layout dettaglio con sidebar e griglia categorie su larghezze >=800px; editor dialog dal basso su iPhone e centrale su larghezze maggiori. Ultima categoria usata mantenuta durante la sessione, ripiego Altro. Picklist e Template (incluso import/salva template) riservati allo STEP 08F.
+- Modulo js/views/bags.js integrato nelle route; aggiornamento transazionale sul database già esistente, nessuna migrazione distruttiva, cache 0.4.0 con nuovo modulo. Collaudo effettivo su iPhone/iPad e deployment da verificare. Testare anche aggiornamento con viaggi già presenti, peso zero, quantità rimossa, categorie duplicate, spostamento con spunta, annullamento conferme e riapertura offline.
