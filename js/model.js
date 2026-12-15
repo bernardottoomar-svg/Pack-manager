@@ -1,5 +1,5 @@
 export const SCHEMA_VERSION=1;
-export const TYPES=['hold23','hold10','carryBackpack','travelBackpack','outfit'];
+export const TYPES=['hold23','hold10','carryBackpack','travelBackpack','custom','outfit'];
 const labels=['Abbigliamento','Calzature','Beauty','Farmacia','Elettronica','Documenti','Accessori','Sport','Altro','A portata di mano'];
 export const newId=()=>crypto.randomUUID();
 export function initialState(){return {schemaVersion:SCHEMA_VERSION,revision:0,trips:[],containers:[],items:[],categories:labels.map((name,i)=>({id:'base-'+i,name})),templates:[],weather:[]};}

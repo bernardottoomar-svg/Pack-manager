@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+- STEP 08E approvato, correzioni 0.4.1 confermate.
+- Selettore bagagli compatto, bagagli personalizzati e switch outfit.
+- Picklist condivisa, filtri, Template CRUD, import selettivo e Salva come template.
+- Cache aggiornata; collaudo 08F e iPad da effettuare.
+
 ## 0.4.1
 - STEP 08E: 23/23 test confermati dall’utente.
 - Correzione salto scroll durante cambio spunta; aggiornamento vista senza schermata intermedia.

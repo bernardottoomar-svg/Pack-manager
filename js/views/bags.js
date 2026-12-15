@@ -1,12 +1,13 @@
 import {el,button,panel,heading,progressBar,dateRange} from '../ui.js';
 import {newId,normalizeName,progress,removeContainer} from '../model.js';
 import {readState,mutateState} from '../db.js';
+import {importTemplate,saveBagTemplate} from './templates.js';
 
 const filters=new Map(),collapsed=new Map(),lastCategory=new Map();
 const getBag=(s,id)=>{const c=s.containers.find(x=>x.id===id);if(!c)throw Error('Bagaglio non trovato');return c};
 const getItem=(s,id,bagId)=>{const i=s.items.find(x=>x.id===id&&x.containerId===bagId);if(!i)throw Error('Oggetto non trovato o spostato');return i};
 const rows=(s,id)=>s.items.filter(i=>i.containerId===id);
-const icon=c=>c.type==='outfit'?'👕':c.type==='hold23'||c.type==='hold10'?'🧳':'🎒';
+const icon=c=>c.type==='custom'?'▢':c.type==='outfit'?'👕':c.type==='hold23'||c.type==='hold10'?'🧳':'🎒';
 const kg=n=>Number(n.toFixed(2)).toLocaleString('it-IT',{maximumFractionDigits:2})+' kg';
 const field=(label,input)=>el('label',{className:'field'},el('span',{},label),input);
 const rerender=()=>dispatchEvent(new Event('pack-render'));
@@ -82,7 +83,7 @@ export function bagView(root,s,c){
  side.append(heading('Bagagli del viaggio'));for(const other of s.containers.filter(x=>x.tripId===t.id).sort((a,b)=>Number(a.type==='outfit')-Number(b.type==='outfit'))){const b=button(icon(other)+' '+other.name,()=>location.hash='bagaglio/'+other.id,other.id===c.id?'selected-bag':'secondary');if(other.id===c.id)b.setAttribute('aria-current','page');side.append(b)}
  const hero=el('article',{className:'hero'+(c.type==='outfit'?' outfit-hero':'')},heading(icon(c)+' '+c.name),el('p',{},t.name),el('p',{},dateRange(t.startDate,t.endDate)),progressBar(p));
  detail.append(hero);
- const summary=panel(heading('Gestione '+(c.type==='outfit'?'outfit':'bagaglio')),c.type==='outfit'?el('p',{},'Contenitore virtuale · nessun peso'):weightSummary(c),el('div',{className:'actions'},button('Modifica '+(c.type==='outfit'?'outfit':'nome e peso'),()=>editBag(c,after),'secondary'),button('Elimina '+(c.type==='outfit'?'outfit':'bagaglio'),async()=>{if(!confirm('Eliminare “'+c.name+'” e tutti i suoi oggetti?'))return;try{await mutateState(v=>{getBag(v,c.id);removeContainer(v,c.id)});location.hash='viaggio/'+t.id}catch(e){alert(e.message)}},'danger-link')));detail.append(summary);
+ const summary=panel(heading('Gestione '+(c.type==='outfit'?'outfit':'bagaglio')),c.type==='outfit'?el('p',{},'Contenitore virtuale · nessun peso'):weightSummary(c),el('div',{className:'actions'},button('Modifica '+(c.type==='outfit'?'outfit':'nome e peso'),()=>editBag(c,after),'secondary'),button('Importa da template',()=>importTemplate(s,c,after),'secondary'),button('Salva come template',()=>saveBagTemplate(s,c),'secondary'),button('Elimina '+(c.type==='outfit'?'outfit':'bagaglio'),async()=>{if(!confirm('Eliminare “'+c.name+'” e tutti i suoi oggetti?'))return;try{await mutateState(v=>{getBag(v,c.id);removeContainer(v,c.id)});location.hash='viaggio/'+t.id}catch(e){alert(e.message)}},'danger-link')));detail.append(summary);
  const currentFilter=filters.get(c.id)||'all';const filterBar=el('div',{className:'filter-bar','aria-label':'Filtra oggetti'});for(const [v,label] of [['all','Tutti'],['todo','Da preparare'],['done','Pronti']]){const b=button(label,()=>{filters.set(c.id,v);after()},v===currentFilter?'filter-active':'secondary compact');b.setAttribute('aria-pressed',String(v===currentFilter));filterBar.append(b)}
  detail.append(heading('Oggetti'),filterBar,button('+ Aggiungi oggetto',()=>itemEditor(s,c,null,null,after),'primary'));
  const visible=all.filter(i=>currentFilter==='all'||(currentFilter==='done'?i.prepared:!i.prepared));

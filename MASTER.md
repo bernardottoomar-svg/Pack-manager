@@ -1,8 +1,8 @@
 # PACK MANAGER — MASTER.md
 
-**Revisione:** 0.8.5 — 15 dicembre 2026  
+**Revisione:** 0.8.6 — 15 dicembre 2026  
 **Versione obiettivo:** V1.0  
-**Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D approvato (iPhone 15/15); STEP 08E collaudo funzionale superato (23/23), verifica correzioni UX 0.4.1 pendente.  
+**Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D approvato (iPhone 15/15); STEP 08E approvato (23/23 e correzioni UX confermate); STEP 08F implementato, da collaudare.  
 **Identità:** progetto Pack Manager; distinto dall'attuale Travel Pocket documentale.
 
 ## 1. Obiettivo e principi
@@ -121,7 +121,7 @@ Armadio virtuale, catalogo autogenerato, bucato, calibratura automatica delle qu
 | 05 | Picklist e Outfit da viaggio | APPROVATO |
 | 06 | Template | APPROVATO |
 | 07 | Impostazioni | APPROVATO |
-| 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C APPROVATO; 08D APPROVATO; 08E IN COLLAUDO |
+| 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C APPROVATO; 08D APPROVATO; 08E APPROVATO; 08F IN COLLAUDO |
 
 Ogni step termina con CTA esplicite per approvare, modificare o passare allo step successivo. Aggiornare il MASTER dopo ogni approvazione. Quando inizierà lo sviluppo, fornire istruzioni precise e sequenziali per effettuare le operazioni su GitHub direttamente da iPhone. Nessun codice applicativo prima della conclusione della progettazione.
 
@@ -228,7 +228,7 @@ Creazione e modifica viaggi; più bagagli identici, outfit facoltativo; quantit�
 - Diagnostica temporanea rimossa da interfaccia e modulo database; schema e dati esistenti invariati. Cache 0.3.0 con attivazione dopo precache riuscita. Non cancellare i dati Safari per aggiornare.
 - Limite di sicurezza dell’inserimento iniziale: massimo 20 bagagli per tipo per singola creazione; ulteriori aggiungibili dalla dashboard. Dettaglio bagaglio, modifica peso e oggetti rimandati a 08E; picklist/template a 08F, backup a 08G. Collaudo browser reale e pubblicazione Pages da verificare.
 
-## 19. STEP 08E — Bagagli, outfit e oggetti (IN COLLAUDO)
+## 19. STEP 08E — Bagagli, outfit e oggetti (APPROVATO)
 
 - Revisione 0.8.4: utente conferma 15/15 test STEP 08D su iPhone. Collaudo iPad ancora da effettuare.
 - 0.4.0: dashboard con apertura dettaglio bagaglio/outfit, avanzamento per righe, categorie espandibili non vuote, filtri Tutti/Da preparare/Pronti, inserimento e modifica oggetto, quantità facoltativa con controllo arrotondato e valore digitabile, badge pz, salvataggio consecutivo con categoria mantenuta, categorie personalizzate senza duplicati normalizzati. Modifica nome o quantità azzera spunta, sola categoria la conserva; spostamento fra contenitori dello stesso viaggio mantiene stato e quantità; eliminazione con conferma. Nessuna fusione duplicati.
@@ -239,3 +239,11 @@ Creazione e modifica viaggi; più bagagli identici, outfit facoltativo; quantit�
 - Utente conferma tutti i 23 test STEP 08E superati su iPhone. Segnala salto a inizio pagina cambiando spunta e richiede rimozione azzeramento collettivo.
 - Rimossa definitivamente azione Azzera spunte per bagagli e outfit; la scelta prevale su ogni descrizione precedente. Nessun comando equivalente nella Picklist. Le singole spunte restano reversibili; duplicazione viaggio conserva la regola di azzeramento delle sole copie.
 - Aggiornamento vista senza schermata Caricamento durante mutazioni della stessa pagina, ricostruzione fuori DOM e ripristino posizione di scroll; filtri e categorie mantenuti. Verifica reale iPhone richiesta prima di 08F. Cache 0.4.1, nessuna modifica schema dati.
+
+## 20. STEP 08F — Picklist, Template e revisione bagagli (IN COLLAUDO)
+
+- Revisione 0.8.6: utente approva definitivamente STEP 08E e nuovo mockup bagagli, incluso tipo personalizzato. Collaudo iPad da effettuare.
+- 0.5.0: selezione bagagli compatta con icone monocromatiche, quantità a destra con −/+ e trattino al posto dello zero, nessuna tastiera, contatore selezionati. Quattro tipi standard invariati; bagaglio personalizzato con nome e limite positivo facoltativo, aggiunto alla lista e moltiplicabile. Outfit separato tramite switch; stesso selettore anche per aggiunta dalla dashboard. Tipo dati custom aggiunto al modello compatibile con archivi esistenti, nessuna cancellazione o migrazione distruttiva. Limite 20 per riga per singola aggiunta, come precedente limite tecnico.
+- Picklist: raggruppamento categoria predefinito o bagaglio; filtro bagaglio e stato Da preparare predefinito/Tutti/Pronti; nome bagaglio o categoria sotto riga, badge quantità, spunte condivise e avanzamento totale; messaggio Pronto per partire solo con almeno una riga e tutte pronte; nessun azzeramento collettivo. Filtri conservati nella sessione.
+- Template: elenco manuale, conteggio righe, creazione, modifica nome e righe, duplicazione e cancellazione con conferma; quantità facoltative e categorie personalizzate; copia indipendente con nuovi ID, importazione selettiva dal bagaglio/outfit con tutte le righe preselezionate e avviso non bloccante per nomi esistenti; Salva come template copia tutte le righe senza peso o stato preparazione. Nessuna ricerca o template precompilato. Backup integrale previsto 08G.
+- Moduli bag-selector.js, views/picklist.js, views/templates.js, cache 0.5.0. Collaudo effettivo e deployment da verificare. Testare aggiornamento senza perdita viaggi, nuovo tipo, spunte condivise e scroll, tutti i filtri, indipendenza copie, import selettivo e offline; iPad da collaudare.
