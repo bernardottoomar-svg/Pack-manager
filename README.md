@@ -1,2 +1,2 @@
 # Pack Manager
-Anteprima 0.2.0, STEP 08C. PWA statica, nessuna dipendenza. GitHub Pages da main/root. Database IndexedDB locale; diagnostica temporanea in Impostazioni. Creazione viaggi e altre funzioni ancora da implementare. Non pubblicare dati personali o backup. Per la specifica vedere MASTER.md.
+Anteprima 0.3.0, STEP 08D. PWA statica, IndexedDB locale, Open-Meteo per ricerca località e previsioni. GitHub Pages da main/root. Viaggi, dashboard e meteo in collaudo; oggetti, template e backup non ancora implementati. Non pubblicare dati personali o backup. Consultare MASTER.md.

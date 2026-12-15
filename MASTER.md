@@ -1,8 +1,8 @@
 # PACK MANAGER — MASTER.md
 
-**Revisione:** 0.8.2 — 15 dicembre 2026  
+**Revisione:** 0.8.3 — 15 dicembre 2026  
 **Versione obiettivo:** V1.0  
-**Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C implementato, da collaudare.  
+**Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D implementato, in collaudo.  
 **Identità:** progetto Pack Manager; distinto dall'attuale Travel Pocket documentale.
 
 ## 1. Obiettivo e principi
@@ -121,7 +121,7 @@ Armadio virtuale, catalogo autogenerato, bucato, calibratura automatica delle qu
 | 05 | Picklist e Outfit da viaggio | APPROVATO |
 | 06 | Template | APPROVATO |
 | 07 | Impostazioni | APPROVATO |
-| 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C IN COLLAUDO |
+| 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C APPROVATO; 08D IN COLLAUDO |
 
 Ogni step termina con CTA esplicite per approvare, modificare o passare allo step successivo. Aggiornare il MASTER dopo ogni approvazione. Quando inizierà lo sviluppo, fornire istruzioni precise e sequenziali per effettuare le operazioni su GitHub direttamente da iPhone. Nessun codice applicativo prima della conclusione della progettazione.
 
@@ -212,10 +212,18 @@ Creazione e modifica viaggi; più bagagli identici, outfit facoltativo; quantit�
 - Repository pubblico bernardottoomar-svg/Pack-manager, branch main, Pages attivato. Collaudo iPhone 9/9 dichiarato dall’utente il 15/12/2026; STEP 08B approvato. Collaudo iPad da effettuare prima del rilascio.
 - Palette: #263F38, #638C77, #A8D5B5, #E4EDE7, #F5F6F3, #FFFFFF, #26332D, #7A877E, #B91C1C. Testo secondario scurito ove necessario per contrasto.
 
-## 17. STEP 08C — Database e modello (IN COLLAUDO)
+## 17. STEP 08C — Database e modello (APPROVATO)
 
 - Anteprima 0.2.0: IndexedDB pack-manager-data v1, store archive, record state con schemaVersion 1 e revision incrementale, collezioni trips, containers, items, categories, templates, weather. Categorie iniziali predefinite, nessun viaggio dimostrativo. La scelta di un singolo record consente sostituzione atomica e lettura/modifica/scrittura serializzata; non confondere versione schema e versione PWA.
 - js/model.js: validazione tipi, date, riferimenti, categorie, peso, quantità, unicità outfit, template e cache meteo; funzioni conteggio, avanzamento e cancellazione a cascata. js/db.js: apertura, lettura, mutazione transazionale sincrona, sostituzione con revisione attesa. Le funzionalità CRUD UI e backup arriveranno nei rispettivi step; validazione da ampliare insieme ai modelli effettivi.
 - Impostazioni: diagnostica temporanea su chiave separata, non inclusa nell’archivio personale. Salva, verifica, elimina dato di prova. Da rimuovere dopo collaudo. Nessun dato trasmesso a GitHub.
 - Cache 0.2.0 include i nuovi moduli; aggiornamento controllato quando possibile, senza cancellazione database. Per passare dalla 0.1.0 chiudere tutte le finestre dell’app e riaprire online, se necessario ripetere dopo che il nuovo worker è stato installato.
 - Collaudo richiesto: versione 0.2.0, archivio iniziale vuoto, salvataggio diagnostico, chiusura e riapertura, lettura offline, eliminazione dato di prova e persistenza dell’eliminazione. Test effettivo IndexedDB e iPad non ancora eseguiti dall’assistente.
+
+## 18. STEP 08D — Viaggi e meteo (IN COLLAUDO)
+
+- Revisione 0.8.3: utente conferma 9/9 test IndexedDB su iPhone, inclusa persistenza offline e cancellazione dato diagnostico. Aggiornamento 0.2.0 confermato su Safari e PWA installata. iPad ancora da collaudare.
+- 0.3.0: Home, archivio automatico per data di ritorno, creazione/modifica/duplicazione/eliminazione viaggi, destinazioni e date facoltative, durata inclusiva, scelta quantità bagagli e outfit, dashboard, aggiunta contenitori, avanzamento derivato. Moduli ui.js, views/trips.js, weather.js. Nessun esempio personale nel repository.
+- Meteo Open-Meteo: ricerca località esplicita, scelta fra risultati, nome salvabile offline, cache separata per firma destinazione/date, copertura e timestamp, stato troppo presto/passato/offline/errore, aggiornamento manuale e all’apertura dashboard; attribuzione. La scelta esplicita della località evita omonimie.
+- Diagnostica temporanea rimossa da interfaccia e modulo database; schema e dati esistenti invariati. Cache 0.3.0 con attivazione dopo precache riuscita. Non cancellare i dati Safari per aggiornare.
+- Limite di sicurezza dell’inserimento iniziale: massimo 20 bagagli per tipo per singola creazione; ulteriori aggiungibili dalla dashboard. Dettaglio bagaglio, modifica peso e oggetti rimandati a 08E; picklist/template a 08F, backup a 08G. Collaudo browser reale e pubblicazione Pages da verificare.

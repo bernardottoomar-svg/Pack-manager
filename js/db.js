@@ -25,5 +25,3 @@ export async function mutateState(mutator){
  });
 }
 export async function replaceState(state,expectedRevision){const candidate=structuredClone(validateState(state));return mutateState(current=>{if(current.revision!==expectedRevision)throw new Error('Archivio modificato: riaprire l’anteprima');for(const key of ['trips','containers','items','categories','templates','weather'])current[key]=candidate[key]})}
-// Temporary diagnostic key, entirely separate from the personal archive.
-export async function diagnostic(action){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,action==='read'?'readonly':'readwrite'),store=tx.objectStore(STORE);const req=action==='save'?store.put({savedAt:new Date().toISOString()},'diagnostic'):action==='clear'?store.delete('diagnostic'):store.get('diagnostic');tx.oncomplete=()=>resolve(action==='read'?req.result??null:null);tx.onabort=()=>reject(tx.error||new Error('Test non riuscito'));tx.onerror=()=>{};})}

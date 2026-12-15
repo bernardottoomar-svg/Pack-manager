@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+- STEP 08C approvato: 9/9 test iPhone. Diagnostica rimossa.
+- Home, archivio, CRUD viaggi, bagagli iniziali e outfit, dashboard e previsioni Open-Meteo con cache.
+- Aggiornamento precache e attivazione nuova versione. Collaudo 08D e iPad da effettuare.
+
 ## 0.2.0
 - Database IndexedDB e modello dati iniziale, validazione e transazioni.
 - Diagnostica temporanea di persistenza in Impostazioni.
