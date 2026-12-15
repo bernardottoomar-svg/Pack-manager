@@ -1,8 +1,8 @@
 # PACK MANAGER — MASTER.md
 
-**Revisione:** 0.8.1 — 15 dicembre 2026  
+**Revisione:** 0.8.2 — 15 dicembre 2026  
 **Versione obiettivo:** V1.0  
-**Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B shell PWA predisposta, pubblicazione e collaudo da eseguire.  
+**Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C implementato, da collaudare.  
 **Identità:** progetto Pack Manager; distinto dall'attuale Travel Pocket documentale.
 
 ## 1. Obiettivo e principi
@@ -121,7 +121,7 @@ Armadio virtuale, catalogo autogenerato, bucato, calibratura automatica delle qu
 | 05 | Picklist e Outfit da viaggio | APPROVATO |
 | 06 | Template | APPROVATO |
 | 07 | Impostazioni | APPROVATO |
-| 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B IN CORSO |
+| 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C IN COLLAUDO |
 
 Ogni step termina con CTA esplicite per approvare, modificare o passare allo step successivo. Aggiornare il MASTER dopo ogni approvazione. Quando inizierà lo sviluppo, fornire istruzioni precise e sequenziali per effettuare le operazioni su GitHub direttamente da iPhone. Nessun codice applicativo prima della conclusione della progettazione.
 
@@ -209,5 +209,13 @@ Creazione e modifica viaggi; più bagagli identici, outfit facoltativo; quantit�
 
 - 0.8.1: approvato integralmente STEP 08A, incluso design system e decisioni operative. Outfit da viaggio mantenuto come contenitore virtuale.
 - Shell 0.1.0 predisposta: tre sezioni navigabili, design responsive, manifest e icone provvisorie locali, cache offline dedicata. Nessun database o CRUD ancora implementato.
-- Repository e pubblicazione da eseguire da iPhone; test Safari, installazione e modalità aereo da effettuare prima di approvare 08B.
+- Repository pubblico bernardottoomar-svg/Pack-manager, branch main, Pages attivato. Collaudo iPhone 9/9 dichiarato dall’utente il 15/12/2026; STEP 08B approvato. Collaudo iPad da effettuare prima del rilascio.
 - Palette: #263F38, #638C77, #A8D5B5, #E4EDE7, #F5F6F3, #FFFFFF, #26332D, #7A877E, #B91C1C. Testo secondario scurito ove necessario per contrasto.
+
+## 17. STEP 08C — Database e modello (IN COLLAUDO)
+
+- Anteprima 0.2.0: IndexedDB pack-manager-data v1, store archive, record state con schemaVersion 1 e revision incrementale, collezioni trips, containers, items, categories, templates, weather. Categorie iniziali predefinite, nessun viaggio dimostrativo. La scelta di un singolo record consente sostituzione atomica e lettura/modifica/scrittura serializzata; non confondere versione schema e versione PWA.
+- js/model.js: validazione tipi, date, riferimenti, categorie, peso, quantità, unicità outfit, template e cache meteo; funzioni conteggio, avanzamento e cancellazione a cascata. js/db.js: apertura, lettura, mutazione transazionale sincrona, sostituzione con revisione attesa. Le funzionalità CRUD UI e backup arriveranno nei rispettivi step; validazione da ampliare insieme ai modelli effettivi.
+- Impostazioni: diagnostica temporanea su chiave separata, non inclusa nell’archivio personale. Salva, verifica, elimina dato di prova. Da rimuovere dopo collaudo. Nessun dato trasmesso a GitHub.
+- Cache 0.2.0 include i nuovi moduli; aggiornamento controllato quando possibile, senza cancellazione database. Per passare dalla 0.1.0 chiudere tutte le finestre dell’app e riaprire online, se necessario ripetere dopo che il nuovo worker è stato installato.
+- Collaudo richiesto: versione 0.2.0, archivio iniziale vuoto, salvataggio diagnostico, chiusura e riapertura, lettura offline, eliminazione dato di prova e persistenza dell’eliminazione. Test effettivo IndexedDB e iPad non ancora eseguiti dall’assistente.
