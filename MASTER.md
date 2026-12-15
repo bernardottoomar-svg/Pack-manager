@@ -1,0 +1,213 @@
+# PACK MANAGER — MASTER.md
+
+**Revisione:** 0.8.1 — 15 dicembre 2026  
+**Versione obiettivo:** V1.0  
+**Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B shell PWA predisposta, pubblicazione e collaudo da eseguire.  
+**Identità:** progetto Pack Manager; distinto dall'attuale Travel Pocket documentale.
+
+## 1. Obiettivo e principi
+
+App personale per preparare e gestire bagagli di più viaggi, semplice, intuitiva e veloce. Sviluppabile e manutenibile interamente da iPhone. Preferire operazioni essenziali, pochi campi, nessuna configurazione obbligatoria superflua. Design minimalista, colori neutri, verde scuro principale, icone semplici, pulsanti grandi. Progettare e approvare le singole schermate prima di scrivere il codice. Nessuna estensione del perimetro senza approvazione.
+
+## 2. Requisiti tecnici
+
+- PWA pubblicata su GitHub Pages, installabile da Safari senza App Store; nessun costo ricorrente previsto.
+- iPhone e iPad, verticale e orizzontale, layout responsive; unica applicazione. Navigazione inferiore su iPhone; menu laterale e più colonne su iPad quando lo spazio lo consente.
+- Nessun backend o account obbligatorio per l'app V1.0. Persistenza locale; offline dopo la prima inizializzazione, eccetto aggiornamento del meteo.
+- Importazione/esportazione JSON; archivi indipendenti tra dispositivi in V1.0, trasferibili tramite backup; nessuna sincronizzazione automatica.
+- Architettura modulare, nessun dato personale pubblicato nel repository. Definire implementazione, gestione degli errori e collaudo nello STEP 08.
+
+## 3. Navigazione
+
+Viaggi · Template · Impostazioni. Le schermate di viaggio, bagaglio e oggetto sono livelli di dettaglio.
+
+## 4. STEP 01 — Home e creazione viaggio (APPROVATO)
+
+- Viaggi programmati, archivio viaggi precedenti, avanzamento della preparazione.
+- Creazione, modifica, duplicazione ed eliminazione dei viaggi.
+- Nome, una o più destinazioni, data di partenza e ritorno, durata calcolata automaticamente (giorni inclusivi).
+- Ogni nuovo viaggio nasce con liste vuote; nessuna scelta iniziale tra da zero/template/viaggio precedente. La duplicazione è un'azione separata.
+- Selezionare quantità per quattro tipi: Valigia stiva 23 kg, Valigia stiva 10 kg, Zaino (bagaglio a mano), Zaino da viaggio. Si possono selezionare più bagagli dello stesso tipo; nomi e limiti modificabili successivamente. Per gli zaini il limite è personalizzabile, senza presupporre le condizioni di una compagnia.
+
+## 5. STEP 02 — Dashboard viaggio e meteo (APPROVATO)
+
+- Nome, destinazioni, date, meteo sintetico, avanzamento complessivo, elenco bagagli con avanzamento, aggiunta bagagli, accesso alla picklist complessiva.
+- Preferire Open-Meteo, rispettandone condizioni e attribuzione. Per ogni destinazione, minima più bassa, massima più alta, condizioni generali prevalenti e icone per eventuali precipitazioni/neve nel periodo coperto.
+- Se nessuna previsione copre il viaggio futuro: «È troppo presto!». Se copertura parziale, mostrare date effettive; distinguere indisponibilità temporale da errore di connessione. Conservare offline l'ultimo aggiornamento disponibile. Aggiornare all'apertura con connessione.
+- Date per destinazione facoltative come definito nello STEP 08A. Non mostrare esempi di meteo come dati reali.
+
+## 6. STEP 03 — Gestione del singolo bagaglio (APPROVATO il 15/12/2026)
+
+### Schermata
+- Intestazione con nome bagaglio, viaggio, date e accesso alla modifica.
+- Indicatore percentuale e conteggio righe completate/totali. Ogni riga vale una spunta, anche se ha una quantità maggiore di uno. Nessun contatore parziale in V1.0.
+- Peso effettivo facoltativo, inserito manualmente dopo la pesatura del bagaglio. Limite modificabile; quando entrambi sono disponibili, peso residuo o eccedenza e relativo avviso. Nessuna pesatura dei singoli oggetti.
+- Contenuto raggruppato per categoria, con sezioni espandibili e conteggio righe pronte/totali. Mostrare soltanto categorie con almeno un oggetto. Filtri Tutti / Da preparare / Pronti.
+- Spunta singola per l'intera riga; quantità visibile soltanto quando specificata. Pulsante Aggiungi oggetto.
+
+### Categorie
+Abbigliamento, Calzature, Beauty, Farmacia, Elettronica, Documenti, Accessori, Sport, Altro. Possibilità di creare categorie personalizzate; dettagli operativi approvati nello STEP 08A. Nessuna sottocategoria.
+
+### Azioni bagaglio
+Rinomina, modifica limite di peso, importa da template (flusso approvato nello STEP 06), azzera spunte di preparazione (mantiene lista e quantità), elimina bagaglio. Conferma esplicita per azzeramento ed eliminazione.
+
+### Adattamento iPad
+Quando la larghezza lo consente, visualizzare elenco bagagli e dettaglio selezionato contemporaneamente, con preparazione e peso affiancati e categorie in più colonne. Stesse funzionalità della versione iPhone.
+
+## 7. STEP 04 — Gestione oggetti (APPROVATO il 15/12/2026)
+
+- Scheda compatta dal basso su iPhone, finestra centrale su iPad quando lo spazio lo consente. Nome obbligatorio e categoria selezionabile. Nessun campo aggiuntivo oltre alla quantità facoltativa.
+- Quantità disattivata di default; CTA «+ Aggiungi quantità» per attivarla con valore iniziale 1. Intero positivo, modificabile con +/− o digitazione diretta; CTA «Rimuovi quantità» per disattivarla anche dopo il salvataggio.
+- Design quantità approvato: opzione B, con piccola etichetta arrotondata verde tenue accanto al nome (es. 5 pz), senza colonna dedicata e visibile soltanto quando attiva. Il selettore di inserimento è un unico controllo arrotondato con pulsanti − e + e valore centrale digitabile. Una spunta completa tutta la riga, indipendentemente dalla quantità.
+- Categoria preselezionata se si parte da una categoria; altrimenti ultima usata nel bagaglio o Altro come ripiego, sempre modificabile. Categorie personalizzabili.
+- «Salva oggetto» e «Salva e aggiungi un altro»: nel secondo caso mantenere categoria, azzerare nome e disattivare quantità.
+- Tocco sulla spunta completa l’intera riga; tocco sul nome o menu apre modifica. Menu: modifica, sposta in altro bagaglio, elimina con conferma.
+- Spostamento dell’intera riga senza duplicarla, preservando categoria, quantità e stato; ricalcolare i conteggi. Nomi uguali consentiti, nessuna unione automatica. Modifica di nome o quantità su riga pronta la riporta da preparare; sola modifica categoria mantiene la spunta.
+- Stato vuoto con invito ad aggiungere il primo oggetto. Nessuna foto, nota individuale, peso unitario o catalogo automatico.
+
+## 8. STEP 05 — Picklist (APPROVATO il 15/12/2026)
+
+- Accesso dalla dashboard viaggio; lista unica con avanzamento complessivo per righe e spunte condivise con i singoli bagagli, aggiornate immediatamente anche offline.
+- Raggruppamento selezionabile per categoria (predefinito) o bagaglio; filtro bagaglio (tutti o uno specifico); filtro stato Tutti / Da preparare / Pronti, predefinito Da preparare.
+- In modalità categoria, indicare il bagaglio sotto il nome di ogni riga; in modalità bagaglio, indicare la categoria. Quantità come etichetta verde tenue accanto al nome, solo se attiva.
+- Una spunta per riga; nessuna duplicazione o modifica separata dei dati. Le righe completate scompaiono dal filtro Da preparare; sono recuperabili passando a Pronti o Tutti e togliendo la spunta. Mostrare stato vuoto appropriato e messaggio di completamento solo se tutte le righe del viaggio sono pronte e almeno una esiste.
+- Su iPad adattare larghezza e disposizione dei filtri; mantenere lista leggibile, senza nuove funzioni. Nessuna esportazione picklist o azzeramento globale nella V1.0.
+### Outfit da viaggio (APPROVATO)
+- Un solo contenitore virtuale facoltativo per viaggio, senza distinzione andata/ritorno. Attivabile alla creazione del viaggio (interruttore inizialmente disattivato) o successivamente dalla dashboard.
+- Scheda dopo i bagagli fisici, sfondo verde tenue, icona maglietta, avanzamento e accesso al dettaglio. Non conta come bagaglio fisico e non ha peso effettivo o limite di peso.
+- Riutilizza la gestione degli oggetti: categorie, quantità facoltative, spunte, modifica, spostamento da/verso bagagli fisici, importazione template. Categoria aggiuntiva «A portata di mano» per gli oggetti da tenere con sé.
+- Incluso nella picklist, nei filtri per contenitore e nell’avanzamento complessivo. Nessuna duplicazione dei dati. Nessuna composizione automatica di outfit, foto o armadio virtuale.
+- Eventuali rimozioni del contenitore con contenuto richiedono conferma, come per i bagagli; dettaglio UX da verificare in implementazione.
+
+## 9. STEP 06 — Template (APPROVATO il 15/12/2026)
+
+Liste riutilizzabili create e gestite manualmente, utilizzabili anche in viaggi già creati.
+
+Funzionalità approvate:
+- Tab Template: elenco con nome e numero di righe; ricerca non prevista inizialmente; creazione, modifica, duplicazione ed eliminazione con conferma. Stato vuoto con CTA Nuovo template.
+- Nome obbligatorio; oggetti con nome, categoria e quantità facoltativa attivabile e reversibile, stessa grafica e inserimento consecutivo dello STEP 04. Nessun peso, spunta di preparazione, destinazione o data nel template.
+- Importazione dal menu del bagaglio fisico o outfit: selezionare un template, mostrare anteprima con righe selezionabili (tutte inizialmente selezionate), confermare l’aggiunta. Copiare esclusivamente le righe selezionate come nuovi oggetti da preparare, con nuovi identificativi e senza alterare gli oggetti esistenti. Conservare categoria e quantità; nessuna unione automatica di duplicati; segnalare nomi uguali già presenti senza bloccare l’importazione.
+- Copie indipendenti: modifiche al template non alterano viaggi esistenti e viceversa. Nessuna sincronizzazione tra copie, catalogo o aggiornamento automatico.
+- Azione «Salva come template» dal bagaglio/outfit: copia manuale di tutte le righe senza stato di preparazione o peso, con nome scelto dall’utente.
+- Su iPad elenco e dettaglio affiancati quando possibile. Tutto offline e incluso nel backup JSON (regole di backup approvate nello STEP 07).
+
+## 10. STEP 07 — Impostazioni (APPROVATO il 15/12/2026)
+
+Funzionalità approvate:
+- Schermata unica con riepilogo locale (viaggi, template, bagagli fisici, oggetti), esportazione backup JSON, importazione backup JSON, eliminazione dati locali e informazioni sulla versione.
+- Esportazione completa di viaggi, bagagli, outfit, oggetti, spunte, categorie personalizzate, template e ultimo meteo disponibile; file datato, schema versionato. Salvataggio/condivisione tramite iOS/iPadOS, nessun invio automatico.
+- Importazione con validazione integrale prima di ogni scrittura, anteprima dei conteggi e conferma esplicita. Sostituzione completa anziché fusione; offrire esportazione dei dati attuali prima di confermare. Errori o annullamento non modificano i dati. Implementazione atomica da definire nello STEP 08.
+- Eliminazione di tutti i dati personali con doppia conferma esplicita e possibilità di esportare prima; app e categorie iniziali restano disponibili. Nessuna cancellazione automatica.
+- Spiegare che gli archivi iPhone/iPad sono indipendenti e che la cancellazione dei dati del browser o la perdita del dispositivo può causare perdita dei dati locali; backup manuali consigliati. Nessun account, cloud automatico o configurazione obbligatoria.
+- Su iPad layout centrato o a due colonne, medesime funzioni. Versione app e attribuzione Open-Meteo.
+- Dettagli da definire prima dello sviluppo: gestione delle date per destinazione, creazione/gestione categorie personalizzate, formato e validazione del backup, collaudo offline e importazione su dispositivi reali.
+
+## 11. V2.0 — Priorità 2
+
+Futura integrazione del progetto Travel Pocket: archivio documentale per viaggio, prenotazioni, biglietti, QR code e documenti importanti consultabili offline. Non sviluppare nella V1.0. Conservare dati personali fuori dal repository pubblico. Il MASTER di Travel Pocket esistente rimane distinto e invariato.
+
+## 12. Funzionalità escluse dalla V1.0
+
+Armadio virtuale, catalogo autogenerato, bucato, calibratura automatica delle quantità, gestione avanzata e composizione automatica degli outfit (escluso il contenitore Outfit da viaggio approvato), itinerari, sincronizzazione cloud automatica, peso e foto dei singoli oggetti, sottocategorie, contatori di preparazione parziale.
+
+## 13. Roadmap e metodo
+
+| STEP | Descrizione | Stato |
+| --- | --- | --- |
+| 01 | Home e creazione viaggio | APPROVATO |
+| 02 | Dashboard viaggio e meteo | APPROVATO |
+| 03 | Gestione singolo bagaglio | APPROVATO |
+| 04 | Gestione oggetti | APPROVATO |
+| 05 | Picklist e Outfit da viaggio | APPROVATO |
+| 06 | Template | APPROVATO |
+| 07 | Impostazioni | APPROVATO |
+| 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B IN CORSO |
+
+Ogni step termina con CTA esplicite per approvare, modificare o passare allo step successivo. Aggiornare il MASTER dopo ogni approvazione. Quando inizierà lo sviluppo, fornire istruzioni precise e sequenziali per effettuare le operazioni su GitHub direttamente da iPhone. Nessun codice applicativo prima della conclusione della progettazione.
+
+## 14. Registro revisioni
+
+- 0.3 (15/12/2026): consolidati STEP 01–03; aggiunta proposta STEP 04 separata dalle decisioni approvate; confermata gestione documentale come priorità 2.
+
+- 0.4 (15/12/2026): approvato STEP 04, quantità attivabile e reversibile con etichetta integrata; aggiunta proposta STEP 05.
+
+- 0.5 (15/12/2026): approvati STEP 05 e Outfit da viaggio; aggiornata esclusione outfit per distinguere il contenitore virtuale dalla gestione avanzata; aggiunta proposta STEP 06.
+
+- 0.6 (15/12/2026): approvato STEP 06, inclusa azione Salva come template; aggiunta proposta STEP 07.
+
+- 0.7 (15/12/2026): approvato STEP 07, backup con sostituzione integrale e doppia conferma di eliminazione; proposta architettura STEP 08.
+
+- 0.7.1 (15/12/2026): esplicitata approvazione grafica opzione B e selettore arrotondato nello STEP 04; conservate le decisioni successive già presenti nel documento.
+
+- 0.7.2 (15/12/2026): riconfermata esplicitamente la Picklist nello STEP 05, inclusi filtri, raggruppamenti e stato iniziale Da preparare. STEP 06 presentato nuovamente per revisione grafica, senza revocare le approvazioni già registrate nella specifica.
+
+- 0.7.3 (15/12/2026): riconfermato esplicitamente STEP 06, inclusa azione Salva come template, importazione selettiva e copie indipendenti. STEP 07 presentato per revisione grafica in questa conversazione.
+
+- 0.8.0 (15/12/2026): riconfermato STEP 07; congelato il perimetro funzionale degli STEP 01–07. Conservato Outfit da viaggio già registrato come approvato nel MASTER, da riconfermare in caso di divergenza con le istruzioni iniziali. STEP 08A resta proposta tecnica in attesa di approvazione; nessun repository creato.
+
+## 15. STEP 08A — Architettura tecnica (APPROVATA)
+
+### Stack e repository
+HTML5, CSS3 responsive, JavaScript ES modules nativi, IndexedDB, Service Worker e manifest PWA. Nessun framework, build, dipendenza CDN, backend o account applicativo. Repository pubblico `pack-manager` su GitHub Free, branch `main`, pubblicazione Pages dalla root, HTTPS e `.nojekyll`. Solo sorgenti e dati fittizi, mai backup personali. Percorsi relativi alla sottocartella del repository, navigazione hash, icone locali. Nome database e cache specifici per Pack Manager per evitare collisioni con altre app sullo stesso origin GitHub Pages.
+
+### Struttura proposta
+```
+pack-manager/
+  MASTER.md
+  README.md
+  CHANGELOG.md
+  .nojekyll
+  index.html
+  manifest.webmanifest
+  sw.js
+  assets/icons/ (192, 512, maskable, Apple touch icon)
+  css/styles.css
+  js/app.js
+  js/db.js
+  js/model.js
+  js/weather.js
+  js/backup.js
+  js/ui.js
+  js/views/trips.js
+  js/views/bags.js
+  js/views/picklist.js
+  js/views/templates.js
+  js/views/settings.js
+```
+
+### Dati e integrità
+Database IndexedDB dedicato, stato versionato con collezioni trips, containers, items, categories, templates, weather; identificativi stabili UUID. Viaggio contiene destinazioni con identificativi e date facoltative; contenitore riferito al viaggio, tipo fisico oppure outfit (massimo uno); riga riferita al contenitore e categoria, quantità null o intero positivo, prepared boolean. Template contiene copie indipendenti delle righe, senza prepared. Peso effettivo e limite null o numeri validi non negativi, solo per fisici (limite positivo se presente). Avanzamento derivato dalle righe, mai salvato come secondo dato. Viaggio vuoto 0% e non completato. Duplicazione viaggio crea nuovi ID e azzera spunte e peso rilevato. Scritture transazionali, cancellazioni a cascata, validazione riferimenti, versioni e migrazioni esplicite; visualizzare errori di scrittura, non simulare successo.
+
+### Decisioni operative approvate
+- Date destinazioni: per default intervallo del viaggio, con eventuali date facoltative per singola tappa modificabili nella scheda viaggio; validare inclusione nel viaggio e ordine delle date. Senza date specifiche mostrare chiaramente che il meteo copre l'intero intervallo disponibile, non la permanenza effettiva.
+- Destinazioni: nome manuale salvabile anche offline, geocoding Open-Meteo online con scelta località in caso di omonimia; memorizzare coordinate e fuso. Nessun GPS obbligatorio. Meteo: intersezione fra date locali della destinazione e giorni di previsione effettivamente restituiti (fino a 16 giorni); minima delle minime, massima delle massime, condizioni prevalenti e icone pioggia/neve; mostrare copertura e ultimo aggiornamento. Distinguere viaggio passato, troppo presto, località non risolta, errore rete e cache obsoleta. Non associare cache a destinazioni/date cambiate. Aggiornare all'apertura online con deduplicazione richieste; nessuna richiesta periodica in background. Solo località/coordinate e parametri meteo necessari inviati al fornitore; attribuzione e uso non commerciale.
+- Categorie: elenco globale locale, CTA Nuova categoria nel selettore, nome non vuoto, duplicati normalizzati non consentiti. Nessuna schermata aggiuntiva di amministrazione in V1.0; rinomina/eliminazione categorie non previste per ora. Categoria A portata di mano disponibile anche se un oggetto viene trasferito fuori dall'outfit.
+- Backup: oggetto con appId, schemaVersion, exportedAt e data; validazione completa di tipi, ID univoci, riferimenti, date, quantità, peso e vincoli prima di anteprima; rifiutare versioni sconosciute non migrabili; sostituzione atomica in unica transazione, annullamento senza modifiche. Offrire backup preventivo. Esportare con download/condivisione se supportata; nessun upload server. Eliminazione globale con doppia conferma, ripristino categorie iniziali.
+- Offline: precache versionata di tutti i file applicativi, incluse icone; indicatore pronto offline soltanto dopo inizializzazione riuscita. Cache app separata da IndexedDB. Aggiornamento controllato al cambio versione; non eliminare database o cache di altre app. Conservare ultima previsione valida in IndexedDB con timestamp. Non garantire persistenza assoluta: iOS può eliminare dati locali, backup manuale necessario.
+
+### Roadmap sviluppo
+08A architettura e decisioni residue; 08B repository e shell PWA; 08C database e modello; 08D viaggi e meteo; 08E bagagli, outfit e oggetti; 08F picklist e template; 08G impostazioni e backup; 08H test e rilascio V1.0. Ogni blocco con file completi, istruzioni GitHub da Safari, commit descrittivo, controllo e CTA. Nessun codice prodotto in 08A.
+
+### Collaudo minimo
+Creazione e modifica viaggi; più bagagli identici, outfit facoltativo; quantità attivabile e reversibile; spunte condivise e trasferimenti; filtri e stato vuoto; import/export template e indipendenza delle copie; peso e limiti; meteo troppo presto/parziale/offline/errore; backup valido, incompatibile e corrotto senza perdita dati; annullamento e doppia conferma eliminazione; aggiornamento app senza perdita dati; riapertura in modalità aereo dopo inizializzazione; installazione e layout Safari/PWA su iPhone e iPad in entrambi gli orientamenti. Test reali da eseguire prima del rilascio.
+
+### Precisazioni di implementazione (approvate)
+- Database e cache con prefisso pack-manager; le app sullo stesso origin non costituiscono un confine di sicurezza reciproco. Non pubblicare backup nemmeno temporaneamente.
+- Tutti i percorsi relativi alla root del progetto; manifest start_url e scope relativi, service worker limitato alla sottocartella. Nessuna risorsa CDN necessaria offline.
+- Renderizzare i nomi inseriti come testo, non HTML; validare anche i dati importati. Versione schema dati indipendente dalla versione applicativa. Backup JSON non cifrato: conservare privatamente.
+- Scritture confermate solo dopo completamento della transazione; evitare sovrascritture da stato obsoleto fra finestre aperte. Aggiornamenti app non devono cancellare i dati.
+- Testare offline e salvataggio file dalla PWA installata, non soltanto dalla scheda Safari. Nessun dato di esempio nell’archivio iniziale.
+
+### Fonti tecniche verificate
+- https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+- https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB
+- https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers
+- https://open-meteo.com/en/docs
+- https://open-meteo.com/en/terms
+
+## 16. STEP 08B — Shell PWA
+
+- 0.8.1: approvato integralmente STEP 08A, incluso design system e decisioni operative. Outfit da viaggio mantenuto come contenitore virtuale.
+- Shell 0.1.0 predisposta: tre sezioni navigabili, design responsive, manifest e icone provvisorie locali, cache offline dedicata. Nessun database o CRUD ancora implementato.
+- Repository e pubblicazione da eseguire da iPhone; test Safari, installazione e modalità aereo da effettuare prima di approvare 08B.
+- Palette: #263F38, #638C77, #A8D5B5, #E4EDE7, #F5F6F3, #FFFFFF, #26332D, #7A877E, #B91C1C. Testo secondario scurito ove necessario per contrasto.
