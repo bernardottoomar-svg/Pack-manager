@@ -1,8 +1,8 @@
 # PACK MANAGER — MASTER.md
 
-**Revisione:** 0.8.4 — 15 dicembre 2026  
+**Revisione:** 0.8.5 — 15 dicembre 2026  
 **Versione obiettivo:** V1.0  
-**Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D approvato (iPhone 15/15); STEP 08E implementato, in collaudo.  
+**Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D approvato (iPhone 15/15); STEP 08E collaudo funzionale superato (23/23), verifica correzioni UX 0.4.1 pendente.  
 **Identità:** progetto Pack Manager; distinto dall'attuale Travel Pocket documentale.
 
 ## 1. Obiettivo e principi
@@ -49,7 +49,7 @@ Viaggi · Template · Impostazioni. Le schermate di viaggio, bagaglio e oggetto 
 Abbigliamento, Calzature, Beauty, Farmacia, Elettronica, Documenti, Accessori, Sport, Altro. Possibilità di creare categorie personalizzate; dettagli operativi approvati nello STEP 08A. Nessuna sottocategoria.
 
 ### Azioni bagaglio
-Rinomina, modifica limite di peso, importa da template (flusso approvato nello STEP 06), azzera spunte di preparazione (mantiene lista e quantità), elimina bagaglio. Conferma esplicita per azzeramento ed eliminazione.
+Rinomina, modifica limite di peso, importa da template (flusso approvato nello STEP 06), elimina bagaglio con conferma esplicita. Nessun azzeramento collettivo delle spunte: modifica manuale per singola riga.
 
 ### Adattamento iPad
 Quando la larghezza lo consente, visualizzare elenco bagagli e dettaglio selezionato contemporaneamente, con preparazione e peso affiancati e categorie in più colonne. Stesse funzionalità della versione iPhone.
@@ -232,5 +232,10 @@ Creazione e modifica viaggi; più bagagli identici, outfit facoltativo; quantit�
 
 - Revisione 0.8.4: utente conferma 15/15 test STEP 08D su iPhone. Collaudo iPad ancora da effettuare.
 - 0.4.0: dashboard con apertura dettaglio bagaglio/outfit, avanzamento per righe, categorie espandibili non vuote, filtri Tutti/Da preparare/Pronti, inserimento e modifica oggetto, quantità facoltativa con controllo arrotondato e valore digitabile, badge pz, salvataggio consecutivo con categoria mantenuta, categorie personalizzate senza duplicati normalizzati. Modifica nome o quantità azzera spunta, sola categoria la conserva; spostamento fra contenitori dello stesso viaggio mantiene stato e quantità; eliminazione con conferma. Nessuna fusione duplicati.
-- Modifica nome, peso effettivo e limite facoltativi per bagaglio fisico; residuo/eccedenza; azzeramento spunte e rimozione contenitore con conferma e cancellazione a cascata. Outfit senza peso. Layout dettaglio con sidebar e griglia categorie su larghezze >=800px; editor dialog dal basso su iPhone e centrale su larghezze maggiori. Ultima categoria usata mantenuta durante la sessione, ripiego Altro. Picklist e Template (incluso import/salva template) riservati allo STEP 08F.
+- Modifica nome, peso effettivo e limite facoltativi per bagaglio fisico; residuo/eccedenza; rimozione contenitore con conferma e cancellazione a cascata. Outfit senza peso. Layout dettaglio con sidebar e griglia categorie su larghezze >=800px; editor dialog dal basso su iPhone e centrale su larghezze maggiori. Ultima categoria usata mantenuta durante la sessione, ripiego Altro. Picklist e Template (incluso import/salva template) riservati allo STEP 08F.
 - Modulo js/views/bags.js integrato nelle route; aggiornamento transazionale sul database già esistente, nessuna migrazione distruttiva, cache 0.4.0 con nuovo modulo. Collaudo effettivo su iPhone/iPad e deployment da verificare. Testare anche aggiornamento con viaggi già presenti, peso zero, quantità rimossa, categorie duplicate, spostamento con spunta, annullamento conferme e riapertura offline.
+
+### Correzione 0.4.1 (revisione 0.8.5)
+- Utente conferma tutti i 23 test STEP 08E superati su iPhone. Segnala salto a inizio pagina cambiando spunta e richiede rimozione azzeramento collettivo.
+- Rimossa definitivamente azione Azzera spunte per bagagli e outfit; la scelta prevale su ogni descrizione precedente. Nessun comando equivalente nella Picklist. Le singole spunte restano reversibili; duplicazione viaggio conserva la regola di azzeramento delle sole copie.
+- Aggiornamento vista senza schermata Caricamento durante mutazioni della stessa pagina, ricostruzione fuori DOM e ripristino posizione di scroll; filtri e categorie mantenuti. Verifica reale iPhone richiesta prima di 08F. Cache 0.4.1, nessuna modifica schema dati.

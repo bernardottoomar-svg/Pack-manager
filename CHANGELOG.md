@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+- STEP 08E: 23/23 test confermati dall’utente.
+- Correzione salto scroll durante cambio spunta; aggiornamento vista senza schermata intermedia.
+- Rimossa azione Azzera spunte da bagagli e outfit, su richiesta utente.
+- Verifica regressione su iPhone ancora necessaria.
+
 ## 0.4.0
 - STEP 08D approvato: 15/15 test iPhone.
 - Dettaglio bagagli/outfit, peso e limiti, categorie, oggetti, quantità, spunte, filtri, spostamento ed eliminazione.
