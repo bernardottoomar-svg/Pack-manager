@@ -1,13 +1,17 @@
-import {initialState,validateState} from './model.js';
-const DB_NAME='pack-manager-data',DB_VERSION=1,STORE='archive',KEY='state';
+import {initialState,validateState,migrateState,STATE_COLLECTIONS} from './model.js';
+const DB_NAME='pack-manager-data',DB_VERSION=2,STORE='archive',KEY='state';
 let pending;
 export function openDB(){
  if(pending)return pending;
  pending=new Promise((resolve,reject)=>{
   const req=indexedDB.open(DB_NAME,DB_VERSION);
-  let blocked=false;
-  req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(STORE)){const store=db.createObjectStore(STORE);store.add(initialState(),KEY)}};
-  req.onerror=()=>reject(req.error||new Error('Database non disponibile'));
+  let blocked=false,upgradeError;
+  req.onupgradeneeded=event=>{const db=req.result,tx=req.transaction;
+   if(event.oldVersion===0){const store=db.createObjectStore(STORE);store.add(initialState(),KEY);return}
+   // Upgrade only inside the atomic versionchange transaction. No reset/fallback on invalid data.
+   try{const store=tx.objectStore(STORE),read=store.get(KEY);read.onsuccess=()=>{try{store.put(migrateState(read.result),KEY)}catch(e){upgradeError=e;tx.abort()}}}catch(e){upgradeError=e;tx.abort()}
+  };
+  req.onerror=()=>reject(upgradeError||req.error||new Error('Database non disponibile'));
   req.onblocked=()=>{blocked=true;reject(new Error('Chiudi le altre finestre di Pack Manager e riprova'))};
   req.onsuccess=()=>{const db=req.result;if(blocked){db.close();return}db.onversionchange=()=>{db.close();pending=undefined};db.onclose=()=>{pending=undefined};resolve(db)};
  }).catch(e=>{pending=undefined;throw e});
@@ -24,4 +28,4 @@ export async function mutateState(mutator){
  tx.oncomplete=()=>resolve(next);tx.onabort=()=>reject(error||tx.error||new Error('Salvataggio annullato'));tx.onerror=()=>{};
  });
 }
-export async function replaceState(state,expectedRevision){const candidate=structuredClone(validateState(state));return mutateState(current=>{if(current.revision!==expectedRevision)throw new Error('Archivio modificato: riaprire l’anteprima');for(const key of ['trips','containers','items','categories','templates','weather'])current[key]=candidate[key]})}
+export async function replaceState(state,expectedRevision){const candidate=structuredClone(validateState(state));return mutateState(current=>{if(current.revision!==expectedRevision)throw new Error('Archivio modificato: riaprire l’anteprima');for(const key of STATE_COLLECTIONS)current[key]=candidate[key]})}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0-dev.2 (ramo v2.0-documents)
+- STEP 09B approvato (collaudo reale Safari/PWA pendente); STEP 09C implementato.
+- Record multipli nelle sei categorie: creazione, modifica, spostamento, cancellazione con conferma; conteggi reali e offline.
+- Migrazione IndexedDB/schema 1 → 2 atomica, backup JSON inclusivo dei record e import V1 compatibile; cancellazione a cascata, controllo delle modifiche concorrenti.
+- 29/29 test automatici da ciascuna base V1.0 e 09B (58 esecuzioni); nessuna pubblicazione. PDF e repliche non ancora disponibili.
+
 ## 2.0.0-dev.1 (ramo v2.0-documents)
 - STEP 09A approvato integralmente; avvio isolato STEP 09B.
 - Tab Documenti, anagrafica viaggi condivisa, archivio, collegamento dashboard e sei categorie espandibili.

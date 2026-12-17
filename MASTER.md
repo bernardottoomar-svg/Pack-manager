@@ -1,11 +1,11 @@
 # PACK MANAGER — MASTER.md
 
-**Revisione:** 0.9.0 — 17 dicembre 2026
+**Revisione:** 0.9.1 — 17 dicembre 2026
 
 **Versione obiettivo:** V2.0 (sviluppo isolato dalla V1.0)
 **Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D approvato (iPhone 15/15); STEP 08E approvato (23/23 e correzioni UX confermate); STEP 08F approvato (24/24); STEP 08G approvato dall’utente; STEP 08H candidato al rilascio, collaudo finale pendente.  
 **Identità:** Pack Manager integra le funzioni documentali Travel Pocket nella V2.0. Il progetto Travel Pocket separato e la V1.0 pubblicata restano invariati.
-**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B implementato sul ramo di sviluppo, 15/15 test automatici Chromium superati, collaudo Safari/PWA reale pendente; 09C–09H da completare.
+**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B APPROVATO sulla base dei 15/15 test automatici, collaudo Safari/PWA reale pendente; 09C IMPLEMENTATO sul ramo di sviluppo (29/29 test automatici da ciascuna delle due basi V1.0/09B), approvazione utente e collaudo reale pendenti; 09D–09H da completare.
 
 ## 1. Obiettivo e principi
 
@@ -124,7 +124,7 @@ Armadio virtuale, catalogo autogenerato, bucato, calibratura automatica delle qu
 | 06 | Template | APPROVATO |
 | 07 | Impostazioni | APPROVATO |
 | 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C APPROVATO; 08D APPROVATO; 08E APPROVATO; 08F APPROVATO; 08G APPROVATO; 08H IN COLLAUDO |
-| 09 | V2.0 – Integrazione documentale | 09A APPROVATO; 09B IMPLEMENTATO (15/15 AUTOMATICI; SAFARI/PWA PENDENTE); 09C–09H DA AVVIARE |
+| 09 | V2.0 – Integrazione documentale | 09A APPROVATO; 09B APPROVATO (15/15 AUTOMATICI; SAFARI/PWA PENDENTE); 09C IMPLEMENTATO (29/29 × 2 BASI; SAFARI/PWA PENDENTE); 09D–09H DA AVVIARE |
 
 Ogni step termina con CTA esplicite per approvare, modificare o passare allo step successivo. Aggiornare il MASTER dopo ogni approvazione. Quando inizierà lo sviluppo, fornire istruzioni precise e sequenziali per effettuare le operazioni su GitHub direttamente da iPhone. Nessun codice applicativo prima della conclusione della progettazione.
 
@@ -286,15 +286,15 @@ Fonte: approvazione esplicita dell'utente di mockup, funzionalità e decisioni a
 | STEP | Descrizione | Stato |
 | --- | --- | --- |
 | 09A | Progettazione funzionale e grafica | APPROVATO |
-| 09B | Navigazione e collegamento ai viaggi | IMPLEMENTATO · 15/15 AUTOMATICI · SAFARI/PWA PENDENTE |
-| 09C | Categorie e gestione record | DA AVVIARE |
+| 09B | Navigazione e collegamento ai viaggi | APPROVATO · 15/15 AUTOMATICI · SAFARI/PWA PENDENTE |
+| 09C | Categorie e gestione record | IMPLEMENTATO · 29/29 AUTOMATICI SU CIASCUNA BASE · SAFARI/PWA PENDENTE |
 | 09D | Importazione e consultazione PDF offline | DA AVVIARE |
 | 09E | Replica record tra viaggi | DA AVVIARE |
 | 09F | Backup, ripristino e migrazione V1.0 | DA AVVIARE |
 | 09G | Collaudo completo | DA AVVIARE |
 | 09H | Pubblicazione V2.0 | DA APPROVARE DOPO COLLAUDO |
 
-### 09B — Avvio sviluppo isolato (2.0.0-dev.1)
+### 09B — Avvio sviluppo isolato (2.0.0-dev.1, APPROVATO)
 
 - Ramo GitHub `v2.0-documents`, derivato dal commit `8b1ac3372e74fc99dea4650bd416a67f57b53c04` di `main` (1.0.0-rc.1). Nessun merge, modifica alla sorgente Pages o deploy del ramo senza successiva approvazione. Progetto pubblico: solo codice e dati fittizi nei test. Collaudo V1.0 finale e iPad rimangono aperti.
 - Quarta voce di navigazione; elenco viaggi programmati e archivio documentale, stessa funzione di partizione/ordinamento usata da Viaggi; accesso e ritorno alla dashboard, fallback per viaggio non più esistente. Sei accordion indipendenti, tutti disponibili anche se vuoti. Interfaccia vuota esplicitamente marcata 09B: inserimento record, PDF, replica e backup documenti non ancora implementati. Nessuna CTA inerte per tali funzioni.
@@ -304,3 +304,18 @@ Fonte: approvazione esplicita dell'utente di mockup, funzionalità e decisioni a
 - Esito collaudo automatico 17/12/2026: 15/15 PASS con Chromium headless e dati sintetici. Aggiornamento reale Service Worker dalla RC V1.0 con confronto integrale prima/dopo dello stato IndexedDB e backup V1 validato; navigazione, rinomina, archivio, accordion, offline e assenza errori; cinque viewport (320×568, 390×844, 844×390, 768×1024, 1024×768) senza overflow orizzontale. Script ripetibile `tests/step-09b.mjs`, istruzioni `tests/README.md`. Nessun collaudo effettuato su dati reali o Safari/iPhone/iPad fisici.
 
 - Revisione 0.9.0 (17/12/2026): approvato integralmente STEP 09A e avviato STEP 09B su ramo separato; nessun rilascio o migrazione dati reali.
+
+
+### 09C — Categorie e gestione record (2.0.0-dev.2, IMPLEMENTATO)
+
+- Il 17/12/2026 l'utente approva espressamente lo STEP 09B sulla base dei test automatici (15/15), mantiene pendente il collaudo reale Safari/PWA e autorizza lo sviluppo 09C sullo stesso ramo `v2.0-documents`, senza pubblicazione. Base del nuovo commit: `b484c2bedb662f42f147eb778ea1ff27b960b5cc`. `main` e Travel Pocket separato restano invariati.
+- Sei categorie fisse condivise tra modello e UI, con conteggi derivati in tempo reale per viaggio e categoria; accordion indipendenti mantenuti durante le mutazioni. CTA Aggiungi record; form con nome obbligatorio (anche senza descrizione), descrizione facoltativa e categoria. Limiti tecnici scelti per questa implementazione: 120 caratteri per nome e 4.000 per descrizione, spazi esterni rimossi; nomi uguali ammessi perché l'identità è l'UUID. Testo mostrato sempre come testo, mai HTML. Record visibili nei viaggi programmati e archiviati, con anteprima compatta e dettaglio completo nell'editor.
+- Menu per record: Modifica, Sposta (cambio categoria nel medesimo viaggio, mantenendo identificativo e contenuto), Elimina con conferma esplicita. Tocco sul nome apre l'editor; nessuna conferma aggiuntiva per creazione/modifica/spostamento; annullamento senza scritture. Le modifiche concorrenti sullo stesso record sono rifiutate invece di sovrascrivere. In caso di errore di scrittura mostrare errore, senza simulare successo. Funzionamento offline dopo l'inizializzazione della cache.
+- `documentRecords`: nuova collezione nello stato IndexedDB, record `{id, tripId, categoryId, name, description}`. Nome non vuoto, descrizione stringa (vuota ammessa), UUID univoco non collidente con altre entità, verifica esistenza del viaggio e categoria fissa. Nessuna collezione/gestione PDF ancora attiva; il contatore PDF è zero e l'interfaccia esplicita la disponibilità futura nello STEP 09D. Replica e condivisione rimandate ai rispettivi step, senza controlli inerti.
+- Migrazione additiva schema di stato 1 → 2 e database IndexedDB 1 → 2, transazione `versionchange` atomica. Mantiene identici dati e revisione esistenti, aggiunge soltanto `documentRecords: []` e aggiorna la versione. Archivio precedente illeggibile o non valido: abort della migrazione, nessun reset, dati originali preservati. La duplicazione ordinaria di un viaggio non copia i record; l'eliminazione definitiva del viaggio avverte anche dei record e rimuove soltanto quelli collegati. Le copie di altri viaggi restano inalterate.
+- Protezione anticipata nello STEP 09C: backup JSON schema 2 già comprensivo dei record testuali e delle sei collezioni V1; importazione validata schema 1 (migrazione con record vuoti) e schema 2, conteggi nella preview, ripristino atomico/revisione attesa e doppia conferma per cancellazione globale. L'import esplicito sostituisce integralmente l'archivio, quindi un backup V1 non contiene record documentali e li sostituirebbe con un elenco vuoto: valgono anteprima, consenso e backup preventivo già previsti. Un backup schema 2 non è leggibile dall'app V1.0; conservare un backup V1 prima del futuro upgrade. Nessuna scrittura o migrazione su dispositivi reali. Lo STEP 09F resta necessario per backup/ripristino con PDF e riferimenti.
+- Build `2.0.0-dev.2`, cache shell aggiornata. Nessun deploy, merge o cambio configurazione Pages. Il ramo non costituisce un ambiente di collaudo pubblico. Prima del rilascio, collaudare su iPhone/iPad reali e usare soltanto dati fittizi nell'ambiente di prova.
+
+**Collaudo automatico 09C (17/12/2026):** 29/29 PASS partendo da 1.0.0-rc.1 e 29/29 PASS partendo da 2.0.0-dev.1 (58 esecuzioni complessive). Test in Chromium su due ambienti locali isolati con dati sintetici, aggiornamento reale del service worker e migrazione IndexedDB. Confronto integrale archivio prima/dopo comprese categorie personalizzate, outfit, meteo, spunte e template; backup V1/V2, rollback import e record non validi, record multipli, nome obbligatorio/descrizione facoltativa, conteggi, modifica e spostamento ID invariato, conferma/annullamento, viaggi archiviati, isolamento, concorrenza, offline, duplicazione viaggio senza documenti, cancellazione a cascata, ripristino, installazione nuova, migrazione non valida annullata con database V1 intatto. Cinque viewport senza overflow orizzontale, nessun errore JavaScript non gestito. Script ripetibile `tests/step-09c.mjs`, istruzioni `tests/README.md`. Safari e PWA su dispositivi fisici ancora da collaudare; 09C in attesa di approvazione.
+
+- Revisione 0.9.1 (17/12/2026): registrata approvazione 09B e implementazione 09C. Il prossimo step è 09D – importazione, apertura offline e rimozione PDF; conservare il perimetro di sicurezza e backup già definito, nessuna pubblicazione prima di 09H.

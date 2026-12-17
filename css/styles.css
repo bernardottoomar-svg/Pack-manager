@@ -35,3 +35,18 @@ main>header{padding-bottom:12px;border-bottom:1px solid var(--line);margin-botto
 .document-category-body{padding:10px 16px 14px;border-top:1px solid var(--line)}
 @media(max-width:370px){nav{gap:2px}nav a{min-width:0;padding:10px 2px}nav span{font-size:10px;overflow-wrap:normal}}
 @media(min-width:1000px){.document-categories{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+
+/* STEP 09C – Record documentali */
+.document-record{display:flex;align-items:flex-start;gap:8px;min-width:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.document-record-open{flex:1;min-width:0;background:transparent;border:0;text-align:left;color:var(--text);padding:8px 4px;display:grid;gap:4px;white-space:normal;overflow-wrap:anywhere;box-shadow:none}
+.document-record-description{font-size:13px;font-weight:400;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.document-record-menu{position:relative;flex:0 0 auto;min-width:44px}
+.document-record-menu>summary{list-style:none;display:grid;place-items:center;min-width:44px;min-height:44px;padding:4px;font-size:23px;border-radius:12px;color:var(--accent)}
+.document-record-menu>summary::-webkit-details-marker{display:none}
+.document-record-menu>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.document-record-menu[open]>summary{background:#E8D8C0}
+.document-record-actions{display:grid;gap:4px;margin:2px 0 4px;max-width:100%;min-width:92px}
+.document-record-actions button{margin:0;text-align:left}
+.document-add-record{width:100%;margin:12px 0 0;min-height:44px}
+.record-dialog textarea{display:block;width:100%;min-width:0;min-height:100px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;padding:12px;resize:vertical;box-sizing:border-box}
+.record-dialog .field{min-width:0;max-width:100%}.record-dialog .editor-body{min-width:0}
