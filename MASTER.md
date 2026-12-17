@@ -1,11 +1,11 @@
 # PACK MANAGER — MASTER.md
 
-**Revisione:** 0.9.5 — 17 dicembre 2026
+**Revisione:** 0.9.6 — 17 dicembre 2026
 
 **Versione obiettivo:** V2.0 (sviluppo isolato dalla V1.0)
 **Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D approvato (iPhone 15/15); STEP 08E approvato (23/23 e correzioni UX confermate); STEP 08F approvato (24/24); STEP 08G approvato dall’utente; STEP 08H candidato al rilascio, collaudo finale pendente.  
 **Identità:** Pack Manager integra le funzioni documentali Travel Pocket nella V2.0. Il progetto Travel Pocket separato e la V1.0 pubblicata restano invariati.
-**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B APPROVATO sulla base dei 15/15 test automatici, collaudo Safari/PWA reale pendente; 09C APPROVATO sulla base dei 58 test automatici, collaudo reale pendente; 09D APPROVATO sulla base dei 102 test automatici, collaudo Safari/PWA reale pendente; 09E APPROVATO sulla base delle 124 esecuzioni automatiche, collaudo Safari/PWA reale pendente; 09F IMPLEMENTATO E COLLAUDATO (83/83 test browser reali, 16/16 verifiche logiche isolate; archivio da 50 MiB superato), approvazione utente e collaudo Safari/PWA reale pendenti; 09G–09H da avviare.
+**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B APPROVATO sulla base dei 15/15 test automatici, collaudo Safari/PWA reale pendente; 09C APPROVATO sulla base dei 58 test automatici, collaudo reale pendente; 09D APPROVATO sulla base dei 102 test automatici, collaudo Safari/PWA reale pendente; 09E APPROVATO sulla base delle 124 esecuzioni automatiche, collaudo Safari/PWA reale pendente; 09F APPROVATO (83/83 test browser reali, 16/16 verifiche isolate, 50 MiB PASS); 09G AVVIATO, collaudo generale in corso; Safari/PWA reale resta pendente; 09H da autorizzare.
 
 ## 1. Obiettivo e principi
 
@@ -124,7 +124,7 @@ Armadio virtuale, catalogo autogenerato, bucato, calibratura automatica delle qu
 | 06 | Template | APPROVATO |
 | 07 | Impostazioni | APPROVATO |
 | 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C APPROVATO; 08D APPROVATO; 08E APPROVATO; 08F APPROVATO; 08G APPROVATO; 08H IN COLLAUDO |
-| 09 | V2.0 – Integrazione documentale | 09A APPROVATO; 09B APPROVATO (15/15 AUTOMATICI; SAFARI/PWA PENDENTE); 09C APPROVATO (29/29 × 2 BASI; SAFARI/PWA PENDENTE); 09D APPROVATO (34/34 × 3 BASI; SAFARI/PWA PENDENTE); 09E APPROVATO (31/31 × 4 BASI; SAFARI/PWA PENDENTE); 09F IMPLEMENTATO (83/83 BROWSER + 16/16 ISOLATI; SAFARI/PWA PENDENTE); 09G–09H DA AVVIARE |
+| 09 | V2.0 – Integrazione documentale | 09A APPROVATO; 09B APPROVATO (15/15 AUTOMATICI; SAFARI/PWA PENDENTE); 09C APPROVATO (29/29 × 2 BASI; SAFARI/PWA PENDENTE); 09D APPROVATO (34/34 × 3 BASI; SAFARI/PWA PENDENTE); 09E APPROVATO (31/31 × 4 BASI; SAFARI/PWA PENDENTE); 09F APPROVATO (83/83 BROWSER + 16/16 ISOLATI; SAFARI/PWA PENDENTE); 09G IN COLLAUDO; 09H DA AUTORIZZARE |
 
 Ogni step termina con CTA esplicite per approvare, modificare o passare allo step successivo. Aggiornare il MASTER dopo ogni approvazione. Quando inizierà lo sviluppo, fornire istruzioni precise e sequenziali per effettuare le operazioni su GitHub direttamente da iPhone. Nessun codice applicativo prima della conclusione della progettazione.
 
@@ -290,8 +290,8 @@ Fonte: approvazione esplicita dell'utente di mockup, funzionalità e decisioni a
 | 09C | Categorie e gestione record | APPROVATO · 29/29 AUTOMATICI SU CIASCUNA BASE · SAFARI/PWA PENDENTE |
 | 09D | Importazione e consultazione PDF offline | APPROVATO · 34/34 AUTOMATICI SU CIASCUNA BASE · SAFARI/PWA PENDENTE |
 | 09E | Replica record tra viaggi | APPROVATO · 31/31 AUTOMATICI SU CIASCUNA BASE · SAFARI/PWA PENDENTE |
-| 09F | Backup, ripristino e migrazione V1.0 | IMPLEMENTATO · 83/83 BROWSER + 16/16 ISOLATI · 50 MiB PASS · SAFARI/PWA PENDENTE |
-| 09G | Collaudo completo | DA AVVIARE |
+| 09F | Backup, ripristino e migrazione V1.0 | APPROVATO · 83/83 BROWSER + 16/16 ISOLATI · 50 MiB PASS · SAFARI/PWA PENDENTE |
+| 09G | Collaudo completo | IN CORSO · SAFARI/PWA PENDENTE |
 | 09H | Pubblicazione V2.0 | DA APPROVARE DOPO COLLAUDO |
 
 ### 09B — Avvio sviluppo isolato (2.0.0-dev.1, APPROVATO)
@@ -375,3 +375,8 @@ Fonte: approvazione esplicita dell'utente di mockup, funzionalità e decisioni a
 Totale esecuzione definitiva: 99/99 gruppi di verifica, dei quali 83 browser reali e 16 simulati. Verifiche: preservazione di tutte le collezioni, ID, revisione e Blob delle fixture di migrazione; backup precedenti importabili, riferimenti condivisi, export/download JSON reale offline, dimensione UTF-8 esatta, backup preventivo, annullamento, ripristino confermato offline, rifiuto digest alterati e input vuoti/sovradimensionati, protezione revisione concorrente, avvisi schemi legacy, codifica canonica, zero errori JS non gestiti. Nel test esteso 4 PDF sintetici (15+15+15+5 MiB = 50 MiB), esportazione sotto 80 MiB, decodifica e SHA-256 nativi, ripristino atomico nel database IndexedDB temporaneo, rilettura e nuova verifica hash e metadati di ogni PDF, recupero completo dell'archivio precedente byte per byte. Il test di carico è di integrità/storage, non del viewer. Non è stato utilizzato alcun archivio reale. Il candidato applicativo resta 2.0.0-dev.5, schema 3, invariato rispetto all'implementazione.
 
 - Revisione 0.9.5 (17/12/2026): chiuso il collaudo automatico 09F con tutti gli esiti positivi; in attesa di approvazione utente per passare a 09G. Safari e PWA installata su iPhone/iPad reali, viewer e condivisione nativa, memoria/quota dei dispositivi restano pendenti. Nessuna pubblicazione o modifica al ramo main; rilascio 09H solo dopo autorizzazione esplicita.
+
+### 09G — Collaudo integrato della V2.0 (AVVIATO)
+
+- Approvazione esplicita di 09F del 17/12/2026, 83/83 test browser e 16/16 verifiche isolate, incluso round-trip IndexedDB da 50 MiB e recupero archivio precedente. Utente autorizza l'avvio di 09G. Limiti prudenziali invariati (15 MiB per PDF, 50 MiB unici, 80 MiB backup); nessun automatismo di eliminazione a fine viaggio. I viaggi conclusi e relativi documenti restano consultabili, copie con Blob condivisi contano una volta. Eventuale aumento dei limiti da valutare dopo collaudo Safari su dispositivo reale; non autorizzato in questo step.
+- Collaudo della stessa build 2.0.0-dev.5, schema 3: scenario integrato da installazione nuova attraverso viaggi/meteo (risposte API simulate), bagagli, outfit, oggetti, picklist, template, documenti, backup/ripristino offline, archiviazione e cancellazione reference-aware. Regression test 09D/09E/09F sul candidato attuale e verifica responsive. Nessun dato personale, nessun accesso all'archivio di produzione. CI isolata sul ramo `v2.0-documents`; nessuna pubblicazione. Esiti da registrare dopo esecuzione.
