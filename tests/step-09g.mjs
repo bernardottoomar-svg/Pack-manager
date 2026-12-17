@@ -13,11 +13,11 @@ copy(candidate);
 const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.png':'image/png','.webmanifest':'application/manifest+json'};
 const server=createServer((req,res)=>{try{const pathname=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);let path=resolve(preview,'.'+pathname);if(path!==preview&&!path.startsWith(preview+sep))throw Error('Invalid path');if(statSync(path).isDirectory())path=join(path,'index.html');res.writeHead(200,{'Content-Type':mime[extname(path)]||'application/octet-stream','Cache-Control':'no-store'});res.end(readFileSync(path))}catch{res.writeHead(404);res.end()}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
-let browser;
+let browser,activePage;
 try {
  browser=await chromium.launch(process.env.PACK_CHROMIUM?{executablePath:process.env.PACK_CHROMIUM}:{});
 const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,timezoneId:'Europe/Rome'});
-const page=await context.newPage();page.setDefaultTimeout(10000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+const page=await context.newPage();activePage=page;page.setDefaultTimeout(10000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
 
 const url='http://127.0.0.1:'+server.address().port+'/';let checks=0;
 const pass=name=>console.log('PASS '+(++checks)+' '+name);
@@ -28,8 +28,8 @@ const normalized=s=>({...s,revision:0});
 const waitState=async predicate=>{for(let i=0;i<100;i++){const s=await state();if(predicate(s))return s;await new Promise(r=>setTimeout(r,25))}throw Error('state not updated')};
 const open=async(hash,locator)=>{await page.goto(url+'#'+hash);await locator.waitFor()};
 const finish=async(name)=>{await btn(name,dialog).click();await dialog.waitFor({state:'hidden'})};
-const row=name=>content.locator('.item-row').filter({has:content.getByText(name,{exact:true})});
-const doc=name=>content.locator('.document-record').filter({has:content.getByText(name,{exact:true})});
+const row=name=>content.locator('.item-row').filter({has:page.getByText(name,{exact:true})});
+const doc=name=>content.locator('.document-record').filter({has:page.getByText(name,{exact:true})});
 const cat=id=>content.locator('[data-category="'+id+'"]');
 const showCat=async id=>{if(await cat(id).getAttribute('open')===null)await cat(id).locator(':scope > summary').click()};
  // Synthetic, structurally valid one-page PDF with offsets and xref table; no personal data.
@@ -106,7 +106,7 @@ await doc('Passaporto Test').locator('.document-record-open').click();const dl=p
 await open('viaggio/'+a,btn('Documenti di viaggio'));await content.getByText(/Offline · ultimo aggiornamento disponibile/).waitFor();assert.deepEqual((await state()).weather,cachedWeather);pass('Cached weather persists offline after navigation and reload');
 await context.setOffline(false);await btn('Duplica').click();await page.getByLabel('Nome viaggio').fill('Viaggio Duplicato G');await page.getByLabel('Partenza',{exact:true}).first().fill(dates.futureStart);await page.getByLabel('Ritorno',{exact:true}).fill(dates.futureEnd);await btn('Duplica viaggio').click();await page.waitForURL(/#viaggio\//);await btn('Documenti di viaggio').waitFor();
 s=await state();const d=s.trips.find(t=>t.name==='Viaggio Duplicato G').id,dupe=s.containers.filter(x=>x.tripId===d);assert.equal(dupe.length,5);assert.ok(dupe.every(x=>x.weightKg===null));assert.equal(s.items.filter(i=>dupe.some(x=>x.id===i.containerId)).length,4);assert.ok(s.items.filter(i=>dupe.some(x=>x.id===i.containerId)).every(i=>!i.prepared));assert.equal(s.documentRecords.filter(r=>r.tripId===d).length,0);pass('Trip duplication preserves bags/items independently, resets weights/checks and does not copy documents');
-await open('bagaglio/'+custom,btn('Elimina bagaglio'));page.once('dialog',d=>d.accept());await btn('Elimina bagaglio').click();await page.waitForURL('**/#viaggio/'+a);s=await state();assert.ok(!s.containers.some(x=>x.id===custom));assert.ok(!s.items.some(x=>x.containerId===custom));assert.equal(s.documentRecords.length,3);assert.equal(s.documentFiles.length,1);pass('Bag deletion cascades only its items; document archive unaffected');
+await open('bagaglio/'+custom,btn('Elimina bagaglio'));page.once('dialog',d=>d.accept());await btn('Elimina bagaglio').click();await page.waitForURL('**/#viaggio/'+a);await btn('Documenti di viaggio').waitFor();await content.getByText('Aggiornamento…',{exact:true}).waitFor({state:'detached'});s=await state();assert.ok(!s.containers.some(x=>x.id===custom));assert.ok(!s.items.some(x=>x.containerId===custom));assert.equal(s.documentRecords.length,3);assert.equal(s.documentFiles.length,1);pass('Bag deletion cascades only its items; document archive unaffected');
 await context.setOffline(true);await open('impostazioni',btn('Esporta backup JSON'));const beforeBackup=await state();await btn('Esporta backup JSON').click();await btn('Scarica file JSON',dialog).waitFor();const exp=page.waitForEvent('download');await btn('Scarica file JSON',dialog).click();const backup=JSON.parse(readFileSync(await (await exp).path(),'utf8'));await btn('Chiudi',dialog).last().click();assert.equal(backup.data.documentFiles.length,1);assert.equal(backup.data.documentRecords.length,3);assert.equal(backup.data.items.length,beforeBackup.items.length);assert.equal(backup.data.weather.length,1);assert.equal(backup.data.templates.length,2);pass('End-to-end offline backup includes all V1 and V2 collections');
 for(const [w,h] of [[320,568],[390,844],[844,390],[768,1024],[1024,768]]){await page.setViewportSize({width:w,height:h});for(const [hash,locator] of [['viaggi',btn('+ Nuovo viaggio')],['viaggio/'+a,btn('Documenti di viaggio')],['bagaglio/'+bag,btn('Modifica nome e peso')],['picklist/'+a,btn('Tutti')],['template/'+template.id,btn('Rinomina')],['documenti/'+a,cat('identity')],['impostazioni',btn('Esporta backup JSON')]]){await open(hash,locator);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,hash+' '+w+'x'+h)}}
 pass('Seven core views in five phone/tablet orientations fit viewport offline');
@@ -114,4 +114,4 @@ await open('viaggio/'+a,btn('Elimina'));page.once('dialog',d=>d.accept());await 
 await open('impostazioni',btn('Importa backup JSON'));await content.locator('input[type=file][accept=".json,application/json"]').setInputFiles({name:'fixture-g.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});await dialog.getByText('Dati da importare',{exact:true}).waitFor();await dialog.getByLabel('Ho compreso che i dati attuali verranno sostituiti.').check();page.once('dialog',d=>d.accept());await finish('Sostituisci archivio');assert.deepEqual(normalized(await state()),normalized(beforeBackup));pass('Full UI restore reproduces combined archive byte-for-byte, all IDs and state');
 await page.reload();await btn('Esporta backup JSON').waitFor();assert.deepEqual(normalized(await state()),normalized(beforeBackup));assert.deepEqual(errors,[]);pass('Offline reload after restore, no uncaught application JavaScript errors');
 await context.close();console.log('TOTAL '+checks+' PASS');
-} finally {await browser?.close();await new Promise(r=>server.close(r));rmSync(preview,{recursive:true,force:true})}
+} catch(e){if(activePage){console.log('FAIL navigation:',activePage.url());console.log('FAIL page:',(await activePage.locator('body').innerText().catch(()=>'' )).slice(0,6000));}throw e} finally {await browser?.close();await new Promise(r=>server.close(r));rmSync(preview,{recursive:true,force:true})}
