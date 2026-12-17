@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0-dev.5 (ramo v2.0-documents)
+- STEP 09E approvato su 124 esecuzioni automatiche; STEP 09F implementato, non ancora collaudato nel browser.
+- Backup schema 3 a blocchi con preflight dimensione, codifica canonica, verifica riferimenti e integrità; compatibilità schemi precedenti; verifica finale prima del ripristino atomico.
+- Anteprima con schema e conteggi fisici/riferimenti, avvisi per backup precedenti, progresso e blocco operazioni concorrenti in Impostazioni.
+- 16/16 verifiche logiche isolate con API simulate; suite browser e archivio 50 MiB predisposte ma non eseguite (ambiente indisponibile). Nessuna pubblicazione.
+
 ## 2.0.0-dev.4 (ramo v2.0-documents)
 - STEP 09D approvato su 102 esecuzioni automatiche; STEP 09E implementato.
 - Replica singola o multipla tra viaggi programmati e archiviati, nuovi ID record, PDF immutabili condivisi; copie modificabili ed eliminabili indipendentemente.
