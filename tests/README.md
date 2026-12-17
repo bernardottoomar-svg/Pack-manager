@@ -17,7 +17,7 @@ PACK_EXPECTED_VERSION=2.0.0-dev.5 node tests/step-09d.mjs /tmp/pack-09c
 PACK_EXPECTED_VERSION=2.0.0-dev.5 node tests/step-09e.mjs /tmp/pack-09d
 ```
 
-Attesi rispettivamente 27, 16, 16, 16, 16, 16, 19, 34, 34 e 31 PASS. Il nuovo scenario verifica installazione, viaggi, meteo con risposte API simulate, bagagli, outfit, oggetti, picklist, template, documenti replicati e conservati in archivio, operazioni offline, eliminazione reference-aware e ripristino completo di metadati e byte. Nessun dato reale. Il collaudo automatico non certifica Safari/PWA installata, viewer PDF, share/File nativi, memoria/quota reali o rete meteo live; restano da collaudare in modo isolato su iPhone/iPad prima del rilascio. Il parametro PACK_EXPECTED_VERSION ha il default storico nelle suite 09D e 09E; le asserzioni funzionali sono invariate.
+Attesi rispettivamente 27, 16, 16, 16, 16, 16, 19, 34, 34 e 31 PASS. Il nuovo scenario verifica installazione, viaggi, meteo con risposte API simulate, bagagli, outfit, oggetti, picklist, template, documenti replicati e conservati in archivio, operazioni offline, eliminazione reference-aware e ripristino completo di metadati e byte. Nessun dato reale. Il collaudo automatico non certifica Safari/PWA installata, viewer PDF, share/File nativi, memoria/quota reali o rete meteo live. STEP 09G approvato; [banco prova privato](https://pack-manager-collaudo-iphone-v2.feymangrove8.chatgpt.site/) predisposto con protocollo in `tests/safari-09g.md`. Esiti reali pendenti; nessun rilascio. Il parametro PACK_EXPECTED_VERSION ha il default storico nelle suite 09D e 09E; le asserzioni funzionali sono invariate.
 
 ## STEP 09F – backup e ripristino
 
