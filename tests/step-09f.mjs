@@ -83,16 +83,23 @@ function pass(name){console.log('PASS '+(++checks)+' '+name)}
  const codec=await page.evaluate(async()=>{const b=await import('./js/backup.js');for(const len of [1,2,3,24575,24576,24577,65537]){const bytes=Uint8Array.from({length:len},(_,i)=>(i*31)%256),encoded=[...b.encodeBase64Parts(bytes)].join(''),decoded=b.decodeBase64(encoded,len);if(decoded.some((n,i)=>n!==bytes[i]))return false}for(const [v,s] of [['AB==',1],['A===',1],['AAAA',1],['AAA=',3]]){let failed=false;try{b.decodeBase64(v,s)}catch{failed=true}if(!failed)return false}return true});assert.equal(codec,true);pass('Chunk boundaries and canonical Base64 verified using browser APIs');
  const limits=await page.evaluate(async()=>{const {parseBackup,BACKUP_FILE_LIMIT}=await import('./js/backup.js');let reads=0,failures=0;for(const size of [0,BACKUP_FILE_LIMIT+1])try{await parseBackup({size,text:async()=>{reads++;return '{}'}})}catch{failures++}return {reads,failures}});assert.deepEqual(limits,{reads:0,failures:2});pass('Oversize and empty input rejected before reading');
  if(process.env.PACK_LARGE==='1'){
-  // Synthetic 50 MiB of PDF bytes; native File, WebCrypto and Blob paths; no data saved.
-  const large=await page.evaluate(async()=>{const m=await import('./js/model.js'),p=await import('./js/pdf.js'),b=await import('./js/backup.js'),db=await import('./js/db.js');const s=await db.readState(),t=s.trips[0];s.documentFiles=[];s.documentRecords=[];
+  // Synthetic 50 MiB of PDF bytes; native File, WebCrypto, Blob and isolated IndexedDB.
+  const large=await page.evaluate(async()=>{const m=await import('./js/model.js'),p=await import('./js/pdf.js'),b=await import('./js/backup.js'),db=await import('./js/db.js');const original=await db.readState(),originalBackup=await b.makeBackup(original),s=await db.readState(),t=s.trips[0];s.documentFiles=[];s.documentRecords=[];
    for(const mib of [15,15,15,5]){
     const bytes=new Uint8Array(mib*1024*1024);bytes.fill(32);bytes.set(new TextEncoder().encode('%PDF-1.4\n'));bytes.set(new TextEncoder().encode('\n%%EOF\n'),bytes.length-7);
     const f=await p.preparePdf(new File([bytes],'fixture-'+mib+'.pdf',{type:'application/pdf'}));m.saveDocumentRecord(s,t.id,{categoryId:'other',name:'Fixture',description:''},null,[f]);
    }
    const file=await b.backupFile(s),restored=(await b.parseBackup(file)).state;const hashes=await Promise.all(restored.documentFiles.map(async f=>await p.hashPdf(new Uint8Array(await f.blob.arrayBuffer()))===f.sha256));
-   const size=m.pdfBytes(restored);return {size,backupSize:file.size,hashes,unique:restored.documentFiles.length};
+   const size=m.pdfBytes(restored),metadata=state=>JSON.stringify({...state,revision:0,documentFiles:state.documentFiles.map(({blob,...fields})=>fields)});
+   await b.importBackup(restored,original.revision);
+   const persisted=await db.readState(),persistedHashes=await Promise.all(persisted.documentFiles.map(async f=>await p.hashPdf(new Uint8Array(await f.blob.arrayBuffer()))===f.sha256));
+   const persistedSize=m.pdfBytes(persisted),persistedMetadata=metadata(persisted)===metadata(restored),revisionAdvanced=persisted.revision===original.revision+1;
+   await b.importBackup(await b.validateBackup(originalBackup),persisted.revision);
+   const recovered=await db.readState(),recoveryMetadata=metadata(recovered)===metadata(original),recoveredRevision=recovered.revision===original.revision+2;
+   return {size,backupSize:file.size,hashes,unique:restored.documentFiles.length,persistedSize,persistedHashes,persistedMetadata,revisionAdvanced,recoveryMetadata,recoveredRevision};
   },null);assert.equal(large.size,50*1024*1024);assert.equal(large.unique,4);assert.ok(large.hashes.every(Boolean));assert.ok(large.backupSize<80*1024*1024);pass('50 MiB archive round-trip with native SHA-256, exact bytes and unique payloads');
-  assert.deepEqual(await state(),newer);
+  assert.equal(large.persistedSize,50*1024*1024);assert.ok(large.persistedHashes.every(Boolean));assert.ok(large.persistedMetadata);assert.ok(large.revisionAdvanced);pass('50 MiB archive committed to real IndexedDB and verified by reading every PDF hash and metadata');
+  assert.ok(large.recoveryMetadata);assert.ok(large.recoveredRevision);assert.deepEqual({...await state(),revision:0},{...newer,revision:0});pass('Original isolated archive recovered after 50 MiB restore with exact PDF bytes and metadata');
  }
  await restore(oldBackup);assert.deepEqual({...await state(),revision:0},{...migrated,revision:0});pass('Pre-upgrade backup restore preserves all original collections and bytes');
  assert.deepEqual(errors,[]);pass('No uncaught JavaScript errors');
