@@ -1,5 +1,24 @@
 # Collaudo STEP 09
 
+## STEP 09G – collaudo integrato e regressioni complete
+
+[CI definitiva 50032225374](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50032225374), commit `b549d3de832198bdf979d2448b904e44b2c1d9cd`: 225/225 gruppi PASS, di cui 209 browser reali Chromium e 16 verifiche logiche isolate. Workflow `.github/workflows/step-09g-tests.yml` con Ubuntu 24.04, Node 22, Playwright 1.51.1; solo ramo v2.0-documents, nessuna pubblicazione. App 2.0.0-dev.5 invariata. Preparare i cinque checkout indicati in 09F; dal checkout del candidato eseguire:
+
+```sh
+node tests/step-09g.mjs
+node tests/step-09f-logic.mjs
+node tests/step-09f.mjs /tmp/pack-v1
+node tests/step-09f.mjs /tmp/pack-09b
+node tests/step-09f.mjs /tmp/pack-09c
+node tests/step-09f.mjs /tmp/pack-09d
+PACK_LARGE=1 node tests/step-09f.mjs /tmp/pack-09e
+PACK_EXPECTED_VERSION=2.0.0-dev.5 node tests/step-09d.mjs /tmp/pack-v1
+PACK_EXPECTED_VERSION=2.0.0-dev.5 node tests/step-09d.mjs /tmp/pack-09c
+PACK_EXPECTED_VERSION=2.0.0-dev.5 node tests/step-09e.mjs /tmp/pack-09d
+```
+
+Attesi rispettivamente 27, 16, 16, 16, 16, 16, 19, 34, 34 e 31 PASS. Il nuovo scenario verifica installazione, viaggi, meteo con risposte API simulate, bagagli, outfit, oggetti, picklist, template, documenti replicati e conservati in archivio, operazioni offline, eliminazione reference-aware e ripristino completo di metadati e byte. Nessun dato reale. Il collaudo automatico non certifica Safari/PWA installata, viewer PDF, share/File nativi, memoria/quota reali o rete meteo live; restano da collaudare in modo isolato su iPhone/iPad prima del rilascio. Il parametro PACK_EXPECTED_VERSION ha il default storico nelle suite 09D e 09E; le asserzioni funzionali sono invariate.
+
 ## STEP 09F – backup e ripristino
 
 Verifiche logiche isolate (16 PASS osservati in JavaScript con API simulate, non una certificazione browser):

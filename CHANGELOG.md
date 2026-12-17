@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2.0.0-dev.5 (ramo v2.0-documents)
+- STEP 09F approvato; STEP 09G collaudo automatico integrato completato: 225/225 (209 browser reali + 16 verifiche isolate), [run 50032225374](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50032225374). Nuovo percorso integrato di 27 gruppi, regressioni dei PDF, replica, migrazione e backup/ripristino da 50 MiB. Solo test/CI/documentazione, codice applicativo invariato. Approvazione 09G, Safari/PWA reale e collaudo delle API native pendenti. Nessuna pubblicazione.
 - STEP 09E approvato su 124 esecuzioni automatiche; STEP 09F implementato e collaudato automaticamente.
 - Backup schema 3 a blocchi con preflight dimensione, codifica canonica, verifica riferimenti e integrità; compatibilità schemi precedenti; verifica finale prima del ripristino atomico.
 - Anteprima con schema e conteggi fisici/riferimenti, avvisi per backup precedenti, progresso e blocco operazioni concorrenti in Impostazioni.
