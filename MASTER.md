@@ -1,11 +1,11 @@
 # PACK MANAGER — MASTER.md
 
-**Revisione:** 0.9.4 — 17 dicembre 2026
+**Revisione:** 0.9.5 — 17 dicembre 2026
 
 **Versione obiettivo:** V2.0 (sviluppo isolato dalla V1.0)
 **Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D approvato (iPhone 15/15); STEP 08E approvato (23/23 e correzioni UX confermate); STEP 08F approvato (24/24); STEP 08G approvato dall’utente; STEP 08H candidato al rilascio, collaudo finale pendente.  
 **Identità:** Pack Manager integra le funzioni documentali Travel Pocket nella V2.0. Il progetto Travel Pocket separato e la V1.0 pubblicata restano invariati.
-**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B APPROVATO sulla base dei 15/15 test automatici, collaudo Safari/PWA reale pendente; 09C APPROVATO sulla base dei 58 test automatici, collaudo reale pendente; 09D APPROVATO sulla base dei 102 test automatici, collaudo Safari/PWA reale pendente; 09E APPROVATO sulla base delle 124 esecuzioni automatiche, collaudo Safari/PWA reale pendente; 09F IMPLEMENTATO, verifica isolata 16/16 con API simulate, collaudo automatico browser/IndexedDB non eseguito per indisponibilità ambiente; 09G–09H da avviare dopo verifica.
+**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B APPROVATO sulla base dei 15/15 test automatici, collaudo Safari/PWA reale pendente; 09C APPROVATO sulla base dei 58 test automatici, collaudo reale pendente; 09D APPROVATO sulla base dei 102 test automatici, collaudo Safari/PWA reale pendente; 09E APPROVATO sulla base delle 124 esecuzioni automatiche, collaudo Safari/PWA reale pendente; 09F IMPLEMENTATO E COLLAUDATO (83/83 test browser reali, 16/16 verifiche logiche isolate; archivio da 50 MiB superato), approvazione utente e collaudo Safari/PWA reale pendenti; 09G–09H da avviare.
 
 ## 1. Obiettivo e principi
 
@@ -124,7 +124,7 @@ Armadio virtuale, catalogo autogenerato, bucato, calibratura automatica delle qu
 | 06 | Template | APPROVATO |
 | 07 | Impostazioni | APPROVATO |
 | 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C APPROVATO; 08D APPROVATO; 08E APPROVATO; 08F APPROVATO; 08G APPROVATO; 08H IN COLLAUDO |
-| 09 | V2.0 – Integrazione documentale | 09A APPROVATO; 09B APPROVATO (15/15 AUTOMATICI; SAFARI/PWA PENDENTE); 09C APPROVATO (29/29 × 2 BASI; SAFARI/PWA PENDENTE); 09D APPROVATO (34/34 × 3 BASI; SAFARI/PWA PENDENTE); 09E APPROVATO (31/31 × 4 BASI; SAFARI/PWA PENDENTE); 09F IMPLEMENTATO (16/16 ISOLATI; BROWSER/SAFARI PENDENTI); 09G–09H DA AVVIARE |
+| 09 | V2.0 – Integrazione documentale | 09A APPROVATO; 09B APPROVATO (15/15 AUTOMATICI; SAFARI/PWA PENDENTE); 09C APPROVATO (29/29 × 2 BASI; SAFARI/PWA PENDENTE); 09D APPROVATO (34/34 × 3 BASI; SAFARI/PWA PENDENTE); 09E APPROVATO (31/31 × 4 BASI; SAFARI/PWA PENDENTE); 09F IMPLEMENTATO (83/83 BROWSER + 16/16 ISOLATI; SAFARI/PWA PENDENTE); 09G–09H DA AVVIARE |
 
 Ogni step termina con CTA esplicite per approvare, modificare o passare allo step successivo. Aggiornare il MASTER dopo ogni approvazione. Quando inizierà lo sviluppo, fornire istruzioni precise e sequenziali per effettuare le operazioni su GitHub direttamente da iPhone. Nessun codice applicativo prima della conclusione della progettazione.
 
@@ -290,7 +290,7 @@ Fonte: approvazione esplicita dell'utente di mockup, funzionalità e decisioni a
 | 09C | Categorie e gestione record | APPROVATO · 29/29 AUTOMATICI SU CIASCUNA BASE · SAFARI/PWA PENDENTE |
 | 09D | Importazione e consultazione PDF offline | APPROVATO · 34/34 AUTOMATICI SU CIASCUNA BASE · SAFARI/PWA PENDENTE |
 | 09E | Replica record tra viaggi | APPROVATO · 31/31 AUTOMATICI SU CIASCUNA BASE · SAFARI/PWA PENDENTE |
-| 09F | Backup, ripristino e migrazione V1.0 | IMPLEMENTATO · 16/16 LOGICA CON API SIMULATE · COLLAUDO BROWSER/INDEXEDDB E SAFARI PENDENTE |
+| 09F | Backup, ripristino e migrazione V1.0 | IMPLEMENTATO · 83/83 BROWSER + 16/16 ISOLATI · 50 MiB PASS · SAFARI/PWA PENDENTE |
 | 09G | Collaudo completo | DA AVVIARE |
 | 09H | Pubblicazione V2.0 | DA APPROVARE DOPO COLLAUDO |
 
@@ -348,7 +348,7 @@ Fonte: approvazione esplicita dell'utente di mockup, funzionalità e decisioni a
 
 - Revisione 0.9.3 (17/12/2026): STEP 09D approvato su test automatici, STEP 09E implementato in attesa di approvazione; prossimo STEP 09F – backup, ripristino e migrazione V1.0. Nessuna pubblicazione prima di 09H e approvazione esplicita.
 
-### 09F — Consolidamento backup, ripristino e migrazione (2.0.0-dev.5, IMPLEMENTATO; COLLAUDO IN SOSPESO)
+### 09F — Consolidamento backup, ripristino e migrazione (2.0.0-dev.5, IMPLEMENTATO E COLLAUDATO AUTOMATICAMENTE)
 
 - Approvazione 09E del 17/12/2026 sulla base delle 124 esecuzioni automatiche, Safari/PWA reale pendente. Autorizzata implementazione 09F soltanto su `v2.0-documents`, senza pubblicazione. Schema dati, IndexedDB e backup JSON restano 3: nessuna nuova migrazione rispetto a 09D, compatibilità in ingresso con schema 1, 2 e 3.
 - Esportazione da snapshot validato: verifica della struttura e delle associazioni prima della preparazione, controllo SHA-256 per ogni PDF, Base64 canonico a blocchi; costruzione File per parti senza serializzare l'intero archivio Base64 in una singola stringa JSON. Verifica preventiva della dimensione UTF-8 finale inclusi metadati e spazi Base64; controllo della dimensione effettiva del file. Riduce i picchi di memoria, ma non garantisce il comportamento a pieno carico su Safari. Un PDF condiviso compare una sola volta nel backup e tutti i riferimenti indipendenti sono mantenuti.
@@ -356,6 +356,22 @@ Fonte: approvazione esplicita dell'utente di mockup, funzionalità e decisioni a
 - Impostazioni: conteggio distinto dei riferimenti PDF, file unici e spazio fisico, indicazione dimensione e progressione verifica in export/backup preventivo; condivisione gestita con fallback download se non supportata. Anteprima import con schema sorgente e avviso specifico se schema 1 privo di documenti/PDF o schema 2 privo di PDF. Il ripristino sostituisce tutto, non fonde. Backup preventivo preparato prima dell'anteprima e disponibile per salvataggio/condivisione; se fallisce la preparazione, nessuna operazione distruttiva viene proposta. Salvataggio preventivo consigliato, non dichiarato automaticamente completato. Conferma esplicita e doppia conferma per cancellazione globale conservate; pulsanti e chiusura del dialogo bloccati durante operazioni in corso, errori inline e ripristino dei controlli, nessuna conferma ridondante.
 - Nessun dato personale usato, nessun invio al repository di backup/PDF reali. Invariati `main` e produzione; cache PWA 2.0.0-dev.5. I backup non sono cifrati; la verifica SHA-256 controlla l'integrità dei byte, non autentica il mittente né rileva malware. Importazione Travel Pocket separata non inclusa, come da 09A.
 
-**Verifica 09F (17/12/2026):** 16/16 gruppi di verifica logica isolata PASS, eseguiti sul codice effettivo con API Blob/File, digest, structuredClone e transazione simulate. Verificati confini Base64, byte/Unicode, riferimenti, conteggi, compatibilità schemi, rifiuto grafi corrotti, limiti in ingresso, snapshot e delega revisione. Il digest simulato NON è SHA-256 e il mock NON certifica IndexedDB/Service Worker. Ripetibili con `tests/step-09f-logic.mjs`. Ambiente esecutivo non disponibile (avvio fallito); suite `tests/step-09f.mjs` predisposta, non eseguita: aggiornamenti da cinque basi, Blob/File/SHA-256/IndexedDB/SW reali, UI export/import/rollback, backup preventivo, offline, integrità e archivio sintetico al limite 50 MiB (opzionale PACK_LARGE=1). Prima di approvare 09F eseguire tale suite nel browser, con configurazione isolata; Safari/PWA su iPhone/iPad resta pendente anche dopo i test Chromium. Non equiparare le 16 verifiche isolate al precedente collaudo automatico browser.
+**Verifica preliminare 09F (17/12/2026, storico):** 16/16 gruppi di verifica logica isolata PASS, eseguiti sul codice effettivo con API Blob/File, digest, structuredClone e transazione simulate. Verificati confini Base64, byte/Unicode, riferimenti, conteggi, compatibilità schemi, rifiuto grafi corrotti, limiti in ingresso, snapshot e delega revisione. Il digest simulato NON è SHA-256 e il mock NON certifica IndexedDB/Service Worker. Ripetibili con `tests/step-09f-logic.mjs`. Ambiente esecutivo non disponibile (avvio fallito); suite `tests/step-09f.mjs` predisposta, non eseguita: aggiornamenti da cinque basi, Blob/File/SHA-256/IndexedDB/SW reali, UI export/import/rollback, backup preventivo, offline, integrità e archivio sintetico al limite 50 MiB (opzionale PACK_LARGE=1). Prima di approvare 09F eseguire tale suite nel browser, con configurazione isolata; Safari/PWA su iPhone/iPad resta pendente anche dopo i test Chromium. Non equiparare le 16 verifiche isolate al precedente collaudo automatico browser.
 
 - Revisione 0.9.4 (17/12/2026): 09E approvato su test automatici; 09F implementato ma con collaudo browser da eseguire. Completare il collaudo automatico 09F prima di 09G; 09H esclusivamente dopo approvazione esplicita.
+
+**Collaudo automatico definitivo 09F (17/12/2026):** SUCCESS tramite GitHub Actions [run 50029746850](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50029746850), commit certificato `acd2e977e70f54a9ccafd5a11a36d4ab1ce1f442`, runner Ubuntu 24.04, Node 22 e Playwright 1.51.1/Chromium. Ambiente locale non disponibile; workflow isolato `.github/workflows/step-09f-tests.yml` limitato al ramo `v2.0-documents`, permessi contents: read, senza deployment o scritture su produzione. Primo tentativo interrotto per incompatibilità del runner Ubuntu 26.04 con Playwright; runner fissato a 24.04. Prima suite browser 81/81 PASS, poi estesa con due verifiche reali di persistenza e recupero dell'archivio da 50 MiB. Il confronto aggiuntivo dei metadati inizialmente effettuato con JSON.stringify ha evidenziato la differenza di ordine delle proprietà; sostituito con confronto strutturale ricorsivo esatto (array ordinati, proprietà confrontate indipendentemente dall'ordine), senza modificare il codice dell'app o ridurre la verifica dei dati.
+
+| Base iniziale | Esito browser |
+| --- | ---: |
+| V1.0 (1.0.0-rc.1) | 16/16 |
+| 09B (2.0.0-dev.1) | 16/16 |
+| 09C (2.0.0-dev.2) | 16/16 |
+| 09D (2.0.0-dev.3) | 16/16 |
+| 09E (2.0.0-dev.4), esteso 50 MiB | 19/19 |
+| **Totale browser reale** | **83/83** |
+| Verifiche logiche isolate (API simulate, separate) | 16/16 |
+
+Totale esecuzione definitiva: 99/99 gruppi di verifica, dei quali 83 browser reali e 16 simulati. Verifiche: preservazione di tutte le collezioni, ID, revisione e Blob delle fixture di migrazione; backup precedenti importabili, riferimenti condivisi, export/download JSON reale offline, dimensione UTF-8 esatta, backup preventivo, annullamento, ripristino confermato offline, rifiuto digest alterati e input vuoti/sovradimensionati, protezione revisione concorrente, avvisi schemi legacy, codifica canonica, zero errori JS non gestiti. Nel test esteso 4 PDF sintetici (15+15+15+5 MiB = 50 MiB), esportazione sotto 80 MiB, decodifica e SHA-256 nativi, ripristino atomico nel database IndexedDB temporaneo, rilettura e nuova verifica hash e metadati di ogni PDF, recupero completo dell'archivio precedente byte per byte. Il test di carico è di integrità/storage, non del viewer. Non è stato utilizzato alcun archivio reale. Il candidato applicativo resta 2.0.0-dev.5, schema 3, invariato rispetto all'implementazione.
+
+- Revisione 0.9.5 (17/12/2026): chiuso il collaudo automatico 09F con tutti gli esiti positivi; in attesa di approvazione utente per passare a 09G. Safari e PWA installata su iPhone/iPad reali, viewer e condivisione nativa, memoria/quota dei dispositivi restano pendenti. Nessuna pubblicazione o modifica al ramo main; rilascio 09H solo dopo autorizzazione esplicita.

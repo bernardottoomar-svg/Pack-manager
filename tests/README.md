@@ -18,7 +18,7 @@ node tests/step-09f.mjs /tmp/pack-09d
 PACK_LARGE=1 node tests/step-09f.mjs /tmp/pack-09e
 ```
 
-`PACK_CHROMIUM` facoltativa. La suite browser è predisposta ma non eseguita (ambiente non avviato). Controllare output e correggere eventuali regressioni prima di approvare 09F. La prova opzionale genera 50 MiB di byte PDF sintetici con header/trailer per la verifica di integrità, non per il viewer; richiede memoria sufficiente. Nessun dato reale o sito di produzione. Safari/PWA installata, viewer, condivisione nativa e memoria/quota reale da collaudare separatamente.
+`PACK_CHROMIUM` facoltativa. Collaudo eseguito con GitHub Actions, [run definitivo 50029746850](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50029746850), commit `acd2e977e70f54a9ccafd5a11a36d4ab1ce1f442`: 16/16 PASS ciascuno V1/09B/09C/09D, 19/19 da 09E con PACK_LARGE=1; 83/83 browser più 16/16 isolati. La prova opzionale genera 50 MiB di byte PDF sintetici con header/trailer per la verifica di integrità, non per il viewer, esporta e ripristina in IndexedDB temporaneo, verifica hash e metadati riletti, e recupera l’archivio precedente. Richiede memoria sufficiente. Workflow `.github/workflows/step-09f-tests.yml` con Ubuntu 24.04, Node 22, Playwright 1.51.1, limitato a v2.0-documents e senza deployment. Nessun dato reale o sito di produzione. Safari/PWA installata, viewer, condivisione nativa e memoria/quota reale da collaudare separatamente.
 
 
 ## STEP 09E – replica record

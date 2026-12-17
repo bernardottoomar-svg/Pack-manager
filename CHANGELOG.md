@@ -1,10 +1,10 @@
 # Changelog
 
 ## 2.0.0-dev.5 (ramo v2.0-documents)
-- STEP 09E approvato su 124 esecuzioni automatiche; STEP 09F implementato, non ancora collaudato nel browser.
+- STEP 09E approvato su 124 esecuzioni automatiche; STEP 09F implementato e collaudato automaticamente.
 - Backup schema 3 a blocchi con preflight dimensione, codifica canonica, verifica riferimenti e integrità; compatibilità schemi precedenti; verifica finale prima del ripristino atomico.
 - Anteprima con schema e conteggi fisici/riferimenti, avvisi per backup precedenti, progresso e blocco operazioni concorrenti in Impostazioni.
-- 16/16 verifiche logiche isolate con API simulate; suite browser e archivio 50 MiB predisposte ma non eseguite (ambiente indisponibile). Nessuna pubblicazione.
+- 83/83 test browser reali (cinque basi, incluso export/import e persistenza IndexedDB da 50 MiB e recupero archivio precedente), più 16/16 verifiche logiche isolate. CI definitiva [run 50029746850](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50029746850). Safari/PWA reale pendenti. Nessuna pubblicazione.
 
 ## 2.0.0-dev.4 (ramo v2.0-documents)
 - STEP 09D approvato su 102 esecuzioni automatiche; STEP 09E implementato.
