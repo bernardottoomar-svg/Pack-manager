@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0-dev.1 (ramo v2.0-documents)
+- STEP 09A approvato integralmente; avvio isolato STEP 09B.
+- Tab Documenti, anagrafica viaggi condivisa, archivio, collegamento dashboard e sei categorie espandibili.
+- Cache PWA aggiornata; schema IndexedDB e backup V1.0 invariati.
+- 15/15 test automatici Chromium superati; collaudo Safari/PWA reale pendente. Record, PDF, replica e backup documentali non ancora attivi; nessuna pubblicazione.
+
 ## 1.0.0-rc.1
 - STEP 08G approvato dall’utente.
 - Redesign espresso, cuoio, sabbia, lino e oro; nuove icone PWA e navigazione lineare.

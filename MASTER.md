@@ -1,9 +1,11 @@
 # PACK MANAGER — MASTER.md
 
-**Revisione:** 0.8.8 — 15 dicembre 2026  
-**Versione obiettivo:** V1.0  
+**Revisione:** 0.9.0 — 17 dicembre 2026
+
+**Versione obiettivo:** V2.0 (sviluppo isolato dalla V1.0)
 **Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D approvato (iPhone 15/15); STEP 08E approvato (23/23 e correzioni UX confermate); STEP 08F approvato (24/24); STEP 08G approvato dall’utente; STEP 08H candidato al rilascio, collaudo finale pendente.  
-**Identità:** progetto Pack Manager; distinto dall'attuale Travel Pocket documentale.
+**Identità:** Pack Manager integra le funzioni documentali Travel Pocket nella V2.0. Il progetto Travel Pocket separato e la V1.0 pubblicata restano invariati.
+**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B implementato sul ramo di sviluppo, 15/15 test automatici Chromium superati, collaudo Safari/PWA reale pendente; 09C–09H da completare.
 
 ## 1. Obiettivo e principi
 
@@ -19,7 +21,7 @@ App personale per preparare e gestire bagagli di più viaggi, semplice, intuitiv
 
 ## 3. Navigazione
 
-Viaggi · Template · Impostazioni. Le schermate di viaggio, bagaglio e oggetto sono livelli di dettaglio.
+V1.0: Viaggi · Template · Impostazioni. V2.0 (approvata): Viaggi · Documenti · Template · Impostazioni. Le schermate di viaggio, bagaglio, oggetto e archivio documentale sono livelli di dettaglio.
 
 ## 4. STEP 01 — Home e creazione viaggio (APPROVATO)
 
@@ -104,7 +106,7 @@ Funzionalità approvate:
 
 ## 11. V2.0 — Priorità 2
 
-Futura integrazione del progetto Travel Pocket: archivio documentale per viaggio, prenotazioni, biglietti, QR code e documenti importanti consultabili offline. Non sviluppare nella V1.0. Conservare dati personali fuori dal repository pubblico. Il MASTER di Travel Pocket esistente rimane distinto e invariato.
+Integrazione Travel Pocket approvata integralmente nello STEP 09A il 17/12/2026. Archivio documentale per viaggio, inclusi prenotazioni, biglietti, QR code in PDF e documenti importanti consultabili offline. Non sviluppare nella V1.0. Conservare dati personali fuori dal repository pubblico. Il progetto Travel Pocket separato rimane invariato. Specifica, roadmap e criteri nella sezione 23.
 
 ## 12. Funzionalità escluse dalla V1.0
 
@@ -122,6 +124,7 @@ Armadio virtuale, catalogo autogenerato, bucato, calibratura automatica delle qu
 | 06 | Template | APPROVATO |
 | 07 | Impostazioni | APPROVATO |
 | 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C APPROVATO; 08D APPROVATO; 08E APPROVATO; 08F APPROVATO; 08G APPROVATO; 08H IN COLLAUDO |
+| 09 | V2.0 – Integrazione documentale | 09A APPROVATO; 09B IMPLEMENTATO (15/15 AUTOMATICI; SAFARI/PWA PENDENTE); 09C–09H DA AVVIARE |
 
 Ogni step termina con CTA esplicite per approvare, modificare o passare allo step successivo. Aggiornare il MASTER dopo ogni approvazione. Quando inizierà lo sviluppo, fornire istruzioni precise e sequenziali per effettuare le operazioni su GitHub direttamente da iPhone. Nessun codice applicativo prima della conclusione della progettazione.
 
@@ -261,3 +264,43 @@ Creazione e modifica viaggi; più bagagli identici, outfit facoltativo; quantit�
 - Revisione 0.8.8: utente approva STEP 08G e integralmente il redesign. Palette approvata sostituisce quella verde in tutte le schermate: espresso #493528, cuoio #84634B, oro #BC985B, sabbia #E8D8C0, lino #F5EFE6, panna #FFFDF9; oro chiaro #D9B979 per contrasto su hero. Rosso per errori e cancellazioni. Icona valigia sabbia con dettagli oro, cuoio e spunta.
 - 1.0.0-rc.1: palette, icone lineari navigazione e intestazioni, card, badge, progressi, meteo in griglia, selettore e riepilogo impostazioni rifiniti. Valori nulli/undefined/booleani omessi nella creazione elementi; eliminato append nativo di null quando outfit esiste già. Contatore singolare corretto. Nessuna nuova funzionalità.
 - Cache e manifest aggiornati; database/schema e backup invariati. Icona Home iOS già installata potrebbe restare quella precedente per comportamento del sistema; non disinstallare prima di backup verificato. Collaudo finale Safari/PWA, iPad verticale/orizzontale, regressione scroll, backup e offline ancora necessario; non dichiarare V1.0 finale prima della conferma.
+
+
+## 23. STEP 09 — Integrazione documentale Travel Pocket (V2.0)
+
+### 09A — Progettazione funzionale e grafica (APPROVATA INTEGRALMENTE il 17/12/2026)
+
+Fonte: approvazione esplicita dell'utente di mockup, funzionalità e decisioni aggiuntive. Applicare la palette calda già approvata in 08H (espresso, cuoio, sabbia, lino e oro), icone lineari e layout responsive. Nessuna modifica alla V1.0 pubblicata e nessun dato personale nel repository.
+
+- Quarta voce «Documenti» tra Viaggi e Template. Unica anagrafica dei viaggi: la schermata eredita automaticamente i viaggi programmati e quelli archiviati, con la stessa classificazione per data e gli stessi ID. Nessuna creazione separata. Accesso anche dalla dashboard viaggio; card con nome, date, conteggi record/PDF e ritorno alla dashboard.
+- Sei categorie fisse, tutte visibili ed espandibili/comprimibili anche se vuote, con icone e conteggio record: Trasporti, Documenti, Alloggi, Prenotazioni, Farmaci, Altro. Nessuna sottocategoria; categorie documentali separate da quelle degli oggetti.
+- Record multipli per categoria. Nome obbligatorio, descrizione facoltativa, zero o più allegati PDF (aggiungibili anche dopo il salvataggio). Creazione/modifica, spostamento tra categorie, eliminazione con conferma; menu record con modifica, replica, condivisione allegati ed eliminazione. Nessuna conferma ridondante per azioni non distruttive.
+- PDF importabili anche in selezione multipla da File/iCloud Drive su iPhone/iPad e da PC. Conservazione locale persistente in IndexedDB, apertura e consultazione offline, rimozione singola, condivisione mediante menu nativo quando supportato; download locale come alternativa. Solo PDF, non upload al repository o server. Gestire in modo esplicito errori file e quota; non simulare successo.
+- Replica in uno o più viaggi selezionati, mantenendo categoria, nome, descrizione e tutti i PDF. Nuovi ID record indipendenti; modifiche/eliminazioni in una copia non incidono sulle altre. Evitare duplicazione fisica non necessaria dei PDF tramite riferimenti a contenuti immutabili, mantenendo validità delle copie; rimuovere un contenuto solo quando non esistono più riferimenti. Nessuna sincronizzazione tra copie.
+- Eliminazione definitiva del viaggio: conferma esplicita comprendente documenti, record e allegati associati; cancellazione a cascata, senza eliminare PDF ancora referenziati da altri record. Archivio passato consultabile. La duplicazione ordinaria del viaggio conserva la funzione V1.0 per bagagli/oggetti; i documenti vengono replicati mediante azione dedicata.
+- Backup JSON integrale anche dei PDF e dei riferimenti, schema versionato e compatibilità in ingresso con backup V1.0; importazione validata prima di ogni scrittura, anteprima, backup preventivo, conferma di sostituzione integrale e operazione atomica. Migrazione non distruttiva dell'archivio IndexedDB esistente. Nessun caricamento di documenti reali durante sviluppo/collaudo. I backup non sono cifrati; indicare che contengono dati riservati e che Safari può rimuovere dati locali. Prima di ampliare il limite di importazione V1.0 definire un limite coerente di export/import e gestire spazio disponibile e file grandi.
+- Nessun account, backend, costo ricorrente, cloud automatico, OCR, integrazione email, scadenze documentali, itinerario o altri automatismi. Il progetto Travel Pocket separato non viene modificato; eventuale recupero di dati già presenti in quella app richiede verifica del formato e decisione esplicita prima di migrare o cancellare alcunché.
+
+### Roadmap approvata
+
+| STEP | Descrizione | Stato |
+| --- | --- | --- |
+| 09A | Progettazione funzionale e grafica | APPROVATO |
+| 09B | Navigazione e collegamento ai viaggi | IMPLEMENTATO · 15/15 AUTOMATICI · SAFARI/PWA PENDENTE |
+| 09C | Categorie e gestione record | DA AVVIARE |
+| 09D | Importazione e consultazione PDF offline | DA AVVIARE |
+| 09E | Replica record tra viaggi | DA AVVIARE |
+| 09F | Backup, ripristino e migrazione V1.0 | DA AVVIARE |
+| 09G | Collaudo completo | DA AVVIARE |
+| 09H | Pubblicazione V2.0 | DA APPROVARE DOPO COLLAUDO |
+
+### 09B — Avvio sviluppo isolato (2.0.0-dev.1)
+
+- Ramo GitHub `v2.0-documents`, derivato dal commit `8b1ac3372e74fc99dea4650bd416a67f57b53c04` di `main` (1.0.0-rc.1). Nessun merge, modifica alla sorgente Pages o deploy del ramo senza successiva approvazione. Progetto pubblico: solo codice e dati fittizi nei test. Collaudo V1.0 finale e iPad rimangono aperti.
+- Quarta voce di navigazione; elenco viaggi programmati e archivio documentale, stessa funzione di partizione/ordinamento usata da Viaggi; accesso e ritorno alla dashboard, fallback per viaggio non più esistente. Sei accordion indipendenti, tutti disponibili anche se vuoti. Interfaccia vuota esplicitamente marcata 09B: inserimento record, PDF, replica e backup documenti non ancora implementati. Nessuna CTA inerte per tali funzioni.
+- Nuovo modulo `js/views/documents.js`, aggiornamento route, icone, stili e precache. Cache shell `2.0.0-dev.1`; IndexedDB e backup V1.0 invariati (schema 1). La navigazione documentale è in sola lettura rispetto ai dati dei viaggi: non aggiunge o modifica alcuna collezione. Non alterare procedure di cancellazione o duplicazione dei viaggi finché il modello documentale non è implementato. La V2.0 non sarà pubblicata prima di modello, replica, backup e collaudo integrati.
+- Collaudo previsto: aggiornamento su archivio V1.0 sintetico, stesso contenuto prima/dopo; quattro tab e highlight, viaggi programmati e passati, nome/date aggiornati, collegamenti dashboard e navigazione, viaggio inesistente, sei accordion indipendenti, assenza di scritture, funzionamento offline e layout iPhone/iPad verticale/orizzontale. Il collaudo Safari/PWA reale va eseguito su ambiente isolato con dati fittizi, senza cambiare Pages di produzione.
+
+- Esito collaudo automatico 17/12/2026: 15/15 PASS con Chromium headless e dati sintetici. Aggiornamento reale Service Worker dalla RC V1.0 con confronto integrale prima/dopo dello stato IndexedDB e backup V1 validato; navigazione, rinomina, archivio, accordion, offline e assenza errori; cinque viewport (320×568, 390×844, 844×390, 768×1024, 1024×768) senza overflow orizzontale. Script ripetibile `tests/step-09b.mjs`, istruzioni `tests/README.md`. Nessun collaudo effettuato su dati reali o Safari/iPhone/iPad fisici.
+
+- Revisione 0.9.0 (17/12/2026): approvato integralmente STEP 09A e avviato STEP 09B su ramo separato; nessun rilascio o migrazione dati reali.
