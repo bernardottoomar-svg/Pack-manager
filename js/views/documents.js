@@ -1,10 +1,10 @@
 import {el,button,panel,heading,sectionIcon,dateRange,partitionTrips,localDate} from '../ui.js';
-import {DOCUMENT_CATEGORIES,DOCUMENT_NAME_LIMIT,DOCUMENT_DESCRIPTION_LIMIT,documentRecordsForTrip,saveDocumentRecord,removeDocumentRecord,pdfsForRecord,pdfCountForTrip,pdfBytes,PDF_ARCHIVE_LIMIT} from '../model.js';
+import {DOCUMENT_CATEGORIES,DOCUMENT_NAME_LIMIT,DOCUMENT_DESCRIPTION_LIMIT,documentRecordsForTrip,saveDocumentRecord,replicateDocumentRecord,removeDocumentRecord,pdfsForRecord,pdfCountForTrip,pdfBytes,PDF_ARCHIVE_LIMIT} from '../model.js';
 import {mutateState} from '../db.js';
 import {preparePdfBatch,humanBytes,openOrDownloadPdf,canSharePdfs,sharePdfs} from '../pdf.js';
 
 // Keep accordion state while the view is re-rendered after a mutation.
-const openByTrip=new Map();
+const openByTrip=new Map(),noticeByTrip=new Map();
 const opened=tripId=>{if(!openByTrip.has(tripId))openByTrip.set(tripId,new Set());return openByTrip.get(tripId)};
 const recordCount=n=>n===1?'1 record':n+' record';
 const pdfCount=n=>n+' PDF';
@@ -101,11 +101,51 @@ function recordDialog(state,trip,categoryId,original=null,moveOnly=false){
  document.body.append(d);d.showModal();
 }
 
+function replicateDialog(state,trip,original){
+ const d=el('dialog',{className:'editor-dialog replica-dialog','aria-labelledby':'replica-title'});
+ const form=el('form',{className:'editor-body'});
+ const {active,archived}=partitionTrips(state.trips.filter(t=>t.id!==trip.id));
+ const close=button('Chiudi',()=>d.close(),'secondary compact'),cancel=button('Annulla',()=>d.close(),'secondary');
+ const save=el('button',{type:'submit',className:'primary',disabled:true},'Replica');
+ const status=el('p',{className:'error',role:'alert'});
+ const inputs=[];
+ let busy=false;
+ const selected=()=>inputs.filter(i=>i.checked).map(i=>i.value);
+ function update(){const n=selected().length;save.disabled=busy||!n;save.textContent=n?'Replica in '+n+(n===1?' viaggio':' viaggi'):'Replica'}
+ function setBusy(value){busy=value;cancel.disabled=close.disabled=value;for(const input of inputs)input.disabled=value;update()}
+ function group(label,trips){
+  if(!trips.length)return null;
+  return el('fieldset',{className:'replica-group'},el('legend',{},label),
+   trips.map(t=>{
+    const input=el('input',{type:'checkbox',value:t.id,onChange:update});inputs.push(input);
+    return el('label',{className:'replica-target'},input,el('span',{},el('strong',{},t.name),el('span',{className:'small'},dateRange(t.startDate,t.endDate))));
+   }));
+ }
+ form.append(el('div',{className:'replica-source'},el('strong',{},original.name),el('span',{className:'small'},DOCUMENT_CATEGORIES.find(c=>c.id===original.categoryId).label+' · '+pdfCount(original.attachmentIds.length))),
+  active.length||archived.length?el('p',{},'Seleziona i viaggi di destinazione. Le copie mantengono categoria, descrizione e PDF, e sono modificabili separatamente.'):el('p',{},'Non ci sono altri viaggi in cui replicare questo record.'),
+  group('Viaggi programmati',active),group('Viaggi precedenti',archived),status,
+  inputs.length?save:null,inputs.length?cancel:null);
+ d.append(el('div',{className:'editor-header'},el('h2',{id:'replica-title'},'Replica in altri viaggi'),close),form);
+ d.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+ d.addEventListener('close',()=>d.remove(),{once:true});
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();if(busy||!selected().length)return;
+  const targets=selected();setBusy(true);status.textContent='';
+  try{
+   await mutateState(s=>replicateDocumentRecord(s,original,targets));
+   noticeByTrip.set(trip.id,'Record replicato in '+targets.length+(targets.length===1?' viaggio.':' viaggi.'));
+   d.close();refresh();
+  }catch(err){status.textContent=err.message;setBusy(false)}
+ });
+ document.body.append(d);d.showModal();
+}
+
 function recordRow(state,trip,r){
  const menu=el('details',{className:'document-record-menu'});
  const files=pdfsForRecord(state,r);
  const edit=()=>{menu.open=false;recordDialog(state,trip,r.categoryId,r)};
  const move=()=>{menu.open=false;recordDialog(state,trip,r.categoryId,r,true)};
+ const replicate=()=>{menu.open=false;replicateDialog(state,trip,r)};
  const remove=async()=>{
   menu.open=false;
   if(!confirm('Eliminare il record «'+r.name+'»'+(files.length?' e i PDF allegati':'')+'?'))return;
@@ -113,7 +153,7 @@ function recordRow(state,trip,r){
  };
  // Names/descriptions always use text nodes (never HTML).
  const title=el('button',{type:'button',className:'document-record-open',onClick:edit},el('strong',{},r.name),r.description?el('span',{className:'document-record-description'},r.description):null,files.length?el('span',{className:'pdf-count-badge'},pdfCount(files.length)):null);
- const actions=el('div',{className:'document-record-actions'},button('Modifica',edit,'secondary compact'),button('Sposta',move,'secondary compact'));
+ const actions=el('div',{className:'document-record-actions'},button('Modifica',edit,'secondary compact'),button('Sposta',move,'secondary compact'),button('Replica',replicate,'secondary compact'));
  if(files.length&&canSharePdfs(files))actions.append(button('Condividi PDF',()=>{menu.open=false;sharePdfs(files).catch(e=>{if(e.name!=='AbortError')alert(e.message)})},'secondary compact'));
  actions.append(button('Elimina',remove,'danger-link compact'));
  menu.append(el('summary',{'aria-label':'Azioni record '+r.name},'⋯'),actions);
@@ -126,6 +166,8 @@ export function documentsTrip(root,state,trip){
  const expanded=opened(trip.id);
  root.append(el('div',{className:'actions'},button('← '+(isArchived?'Archivio documenti':'Documenti di viaggio'),()=>location.hash=isArchived?'documenti-archivio':'documenti','secondary'),button('Dashboard viaggio',()=>location.hash='viaggio/'+trip.id,'secondary')),
   el('article',{className:'hero document-hero'},el('h2',{},sectionIcon('documents'),trip.name),el('p',{},dateRange(trip.startDate,trip.endDate)),el('div',{className:'document-stats'},el('div',{},el('strong',{},records.length),el('span',{},'Record')),el('div',{},el('strong',{},pdfCountForTrip(state,trip.id)),el('span',{},'PDF allegati')))));
+ const notice=noticeByTrip.get(trip.id);
+ if(notice){noticeByTrip.delete(trip.id);root.append(el('p',{className:'replica-notice',role:'status'},notice))}
  const categories=el('div',{className:'document-categories'});
  for(const c of DOCUMENT_CATEGORIES){
   const rows=records.filter(r=>r.categoryId===c.id);

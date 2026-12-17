@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0-dev.4 (ramo v2.0-documents)
+- STEP 09D approvato su 102 esecuzioni automatiche; STEP 09E implementato.
+- Replica singola o multipla tra viaggi programmati e archiviati, nuovi ID record, PDF immutabili condivisi; copie modificabili ed eliminabili indipendentemente.
+- Transazione unica, controllo record e destinazioni concorrenti; schema dati/backup 3 invariato.
+- 31/31 test automatici da ciascuna base V1.0, 09B, 09C e 09D (124 esecuzioni); collaudo Safari/PWA reale pendente. Nessuna pubblicazione.
+
 ## 2.0.0-dev.3 (ramo v2.0-documents)
 - STEP 09C approvato (collaudo reale Safari/PWA pendente); STEP 09D implementato.
 - Importazione PDF multipla, Blob locali con SHA-256, conteggi, apertura/download offline, condivisione nativa se supportata, rimozione singola.

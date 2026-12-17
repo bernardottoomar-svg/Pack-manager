@@ -1,11 +1,11 @@
 # PACK MANAGER — MASTER.md
 
-**Revisione:** 0.9.2 — 17 dicembre 2026
+**Revisione:** 0.9.3 — 17 dicembre 2026
 
 **Versione obiettivo:** V2.0 (sviluppo isolato dalla V1.0)
 **Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D approvato (iPhone 15/15); STEP 08E approvato (23/23 e correzioni UX confermate); STEP 08F approvato (24/24); STEP 08G approvato dall’utente; STEP 08H candidato al rilascio, collaudo finale pendente.  
 **Identità:** Pack Manager integra le funzioni documentali Travel Pocket nella V2.0. Il progetto Travel Pocket separato e la V1.0 pubblicata restano invariati.
-**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B APPROVATO sulla base dei 15/15 test automatici, collaudo Safari/PWA reale pendente; 09C APPROVATO sulla base dei 58 test automatici, collaudo reale pendente; 09D IMPLEMENTATO (34/34 test automatici da ciascuna delle tre basi V1.0/09B/09C), approvazione utente e collaudo Safari/PWA reale pendenti; 09E–09H da completare.
+**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B APPROVATO sulla base dei 15/15 test automatici, collaudo Safari/PWA reale pendente; 09C APPROVATO sulla base dei 58 test automatici, collaudo reale pendente; 09D APPROVATO sulla base dei 102 test automatici, collaudo Safari/PWA reale pendente; 09E IMPLEMENTATO (31/31 test automatici su ciascuna delle quattro basi V1.0/09B/09C/09D), approvazione utente e collaudo Safari/PWA reale pendenti; 09F–09H da completare.
 
 ## 1. Obiettivo e principi
 
@@ -124,7 +124,7 @@ Armadio virtuale, catalogo autogenerato, bucato, calibratura automatica delle qu
 | 06 | Template | APPROVATO |
 | 07 | Impostazioni | APPROVATO |
 | 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C APPROVATO; 08D APPROVATO; 08E APPROVATO; 08F APPROVATO; 08G APPROVATO; 08H IN COLLAUDO |
-| 09 | V2.0 – Integrazione documentale | 09A APPROVATO; 09B APPROVATO (15/15 AUTOMATICI; SAFARI/PWA PENDENTE); 09C APPROVATO (29/29 × 2 BASI; SAFARI/PWA PENDENTE); 09D IMPLEMENTATO (34/34 × 3 BASI; SAFARI/PWA PENDENTE); 09E–09H DA AVVIARE |
+| 09 | V2.0 – Integrazione documentale | 09A APPROVATO; 09B APPROVATO (15/15 AUTOMATICI; SAFARI/PWA PENDENTE); 09C APPROVATO (29/29 × 2 BASI; SAFARI/PWA PENDENTE); 09D APPROVATO (34/34 × 3 BASI; SAFARI/PWA PENDENTE); 09E IMPLEMENTATO (31/31 × 4 BASI; SAFARI/PWA PENDENTE); 09F–09H DA AVVIARE |
 
 Ogni step termina con CTA esplicite per approvare, modificare o passare allo step successivo. Aggiornare il MASTER dopo ogni approvazione. Quando inizierà lo sviluppo, fornire istruzioni precise e sequenziali per effettuare le operazioni su GitHub direttamente da iPhone. Nessun codice applicativo prima della conclusione della progettazione.
 
@@ -288,8 +288,8 @@ Fonte: approvazione esplicita dell'utente di mockup, funzionalità e decisioni a
 | 09A | Progettazione funzionale e grafica | APPROVATO |
 | 09B | Navigazione e collegamento ai viaggi | APPROVATO · 15/15 AUTOMATICI · SAFARI/PWA PENDENTE |
 | 09C | Categorie e gestione record | APPROVATO · 29/29 AUTOMATICI SU CIASCUNA BASE · SAFARI/PWA PENDENTE |
-| 09D | Importazione e consultazione PDF offline | IMPLEMENTATO · 34/34 AUTOMATICI SU CIASCUNA BASE · SAFARI/PWA PENDENTE |
-| 09E | Replica record tra viaggi | DA AVVIARE |
+| 09D | Importazione e consultazione PDF offline | APPROVATO · 34/34 AUTOMATICI SU CIASCUNA BASE · SAFARI/PWA PENDENTE |
+| 09E | Replica record tra viaggi | IMPLEMENTATO · 31/31 AUTOMATICI SU CIASCUNA BASE · SAFARI/PWA PENDENTE |
 | 09F | Backup, ripristino e migrazione V1.0 | DA AVVIARE |
 | 09G | Collaudo completo | DA AVVIARE |
 | 09H | Pubblicazione V2.0 | DA APPROVARE DOPO COLLAUDO |
@@ -321,7 +321,7 @@ Fonte: approvazione esplicita dell'utente di mockup, funzionalità e decisioni a
 - Revisione 0.9.1 (17/12/2026): registrata approvazione 09B e implementazione 09C. Il prossimo step è 09D – importazione, apertura offline e rimozione PDF; conservare il perimetro di sicurezza e backup già definito, nessuna pubblicazione prima di 09H.
 
 
-### 09D — Allegati PDF e consultazione offline (2.0.0-dev.3, IMPLEMENTATO)
+### 09D — Allegati PDF e consultazione offline (2.0.0-dev.3, APPROVATO SU TEST AUTOMATICI)
 
 - Il 17/12/2026 l'utente approva espressamente STEP 09C sulla base dei 58 test automatici e mantiene pendente il collaudo Safari. Autorizzata implementazione sul ramo `v2.0-documents`, nessuna pubblicazione. Base del commit: `9fe2f0b4b8e2d5112d3aecafdd4aa6697550419b`. `main`, GitHub Pages e Travel Pocket separato restano invariati.
 - Editor dei record con selettore nativo multiplo (`accept=.pdf,application/pdf`), utilizzabile da File/PC; record testuale e modifiche ai PDF vengono preparati nella scheda e salvati con un'unica transazione mediante Salva record. Annulla non modifica il database; una selezione mista con file non valido viene respinta interamente, senza alterare la selezione precedente. Lo stesso PDF (nome e SHA-256 uguali) non viene inserito due volte nella stessa scheda. Nome file, dimensione e conteggi per record/categoria/viaggio sono reali. Aggiunta anche in record nuovo o già esistente, inclusi viaggi archiviati. Nessun PDF obbligatorio. Rimozione singola con conferma e successivo salvataggio; eliminazione del record avverte dei PDF.
@@ -334,3 +334,16 @@ Fonte: approvazione esplicita dell'utente di mockup, funzionalità e decisioni a
 **Collaudo automatico 09D (17/12/2026):** 34/34 PASS per ciascuna base distinta 1.0.0-rc.1, 2.0.0-dev.1 e 2.0.0-dev.2 (102 esecuzioni complessive). Test in Chromium headless e dati/PDF sintetici: Service Worker e IndexedDB reali; migrazione, rollback archivio non valido, selezione multipla, annullamento, file non validi, duplicati, limiti, contatori, rimozione, spostamento, concorrenza, apertura URL Blob con integrità byte verificata offline, download PDF e JSON reali, Web Share con API simulata (non interfaccia nativa), fallback, salvataggio/restore byte per byte, rifiuto backup corrotto, cancellazione reference-aware con fixture di riferimenti condivisi, 5 viewport e zero errori JS non gestiti. `tests/step-09d.mjs` ripetibile, `tests/README.md` istruzioni. Il viewer PDF effettivo (inclusi PDF multipagina e QR leggibili) e il menu Condivisione/File nativo di iOS non sono stati collaudati; Safari/PWA reale resta pendente. Nessun sito di prova pubblicato o dato reale caricato.
 
 - Revisione 0.9.2 (17/12/2026): approvato 09C, implementato 09D; prossimo step 09E (replica record in più viaggi con riferimenti indipendenti e Blob condivisi). Nessun merge/deploy prima di 09H.
+
+### 09E — Replica record tra viaggi (2.0.0-dev.4, IMPLEMENTATO)
+
+- Approvazione 09D del 17/12/2026: utente approva sulla base delle 102 esecuzioni automatiche; collaudo Safari/PWA installata resta pendente. Autorizzata implementazione 09E sul ramo esclusivo `v2.0-documents`, senza pubblicazione.
+- Nel menu di ogni record, «Replica» apre un selettore a scelta multipla con nome, categoria e conteggio PDF del record. Viaggi programmati e precedenti distinti, ordinati come in Viaggi, con nome e date; il viaggio sorgente è escluso. Nessuna preselezione, CTA con conteggio dinamico, una sola conferma operativa, annullamento senza modifiche. Se non esistono altri viaggi, messaggio e chiusura. Feedback di successo solo dopo commit della transazione.
+- Tutte le copie mantengono categoria, nome, descrizione (anche vuota) e riferimenti ordinati ai PDF; funzionano anche senza PDF e offline. Ogni replica ha un nuovo UUID e un array di riferimenti indipendente. Una nuova replica esplicita nello stesso viaggio crea un ulteriore record, senza sovrascrivere quello omonimo. Nessuna sincronizzazione tra copie.
+- Replica multipla atomica in IndexedDB: verifica del record sorgente (anche modifiche o cancellazioni concorrenti) e di tutte le destinazioni prima della scrittura; rifiuto di selezione vuota, duplicata, sorgente o non più esistente. Una revisione per operazione completa e rollback integrale in caso di errore. Controlli del dialogo bloccati durante il salvataggio per evitare invii ripetuti.
+- Nessun nuovo Blob o duplicazione di byte in replica. Il limite complessivo resta riferito ai PDF unici, non alla somma degli allegati visualizzati per viaggio. Le modifiche di nome, descrizione, categoria o riferimenti e la cancellazione di un record o viaggio non incidono sulle altre copie. Rimozione del Blob solo all'ultimo riferimento. La duplicazione ordinaria del viaggio conserva solo bagagli/oggetti come definito in 09A.
+- Schema dati, versione IndexedDB e backup JSON restano 3 (nessuna nuova migrazione rispetto a 09D); compatibilità in ingresso da backup schema 1–3. Backup unico per Blob con più riferimenti, ripristino atomico; 09F resta dedicato al consolidamento, in particolare limiti e archivi grandi, ripristino e verifica finale. Versione/cache PWA aggiornata a 2.0.0-dev.4. Nessun upload, deployment, merge o modifica ai dati reali.
+
+**Collaudo automatico 09E (17/12/2026):** 31/31 PASS su ciascuna delle quattro basi 1.0.0-rc.1, 2.0.0-dev.1, 2.0.0-dev.2, 2.0.0-dev.3 (124 esecuzioni complessive). Test in Chromium headless, server e profili browser temporanei, IndexedDB e Service Worker reali; fixture sintetiche inclusi PDF preesistenti su 09D: verifica conservazione di collezioni, ID, revisione e byte; selezioni e annullamento, replica singola/multipla/archiviata, ripetizioni, record senza PDF, modifiche indipendenti, conteggi, download offline reale, persistenza, rollback per concorrenza sorgente e destinazioni, garbage collection, backup e ripristino con riferimenti condivisi, duplicazione viaggio senza documenti, cinque viewport, zero errori JS non gestiti. Test ripetibili in `tests/step-09e.mjs`, istruzioni in `tests/README.md`. Collaudi Safari/PWA reale su iPhone/iPad, viewer PDF e share sheet nativo, archivi grandi e limiti storage restano da completare; nessun dato personale usato.
+
+- Revisione 0.9.3 (17/12/2026): STEP 09D approvato su test automatici, STEP 09E implementato in attesa di approvazione; prossimo STEP 09F – backup, ripristino e migrazione V1.0. Nessuna pubblicazione prima di 09H e approvazione esplicita.

@@ -106,6 +106,17 @@ export function saveDocumentRecord(s,tripId,fields,original=null,attachments=nul
  collectUnusedPdfs(s);
  return record;
 }
+// Replicate metadata and reference lists, never the immutable PDF payloads.
+export function replicateDocumentRecord(s,original,targetTripIds){
+ const current=assertUnchangedRecord(s,original);
+ assert(Array.isArray(targetTripIds)&&targetTripIds.length>0,'Seleziona almeno un viaggio');
+ const targets=new Set(targetTripIds);
+ assert(targets.size===targetTripIds.length&&!targets.has(current.tripId),'Selezione viaggi non valida');
+ assert([...targets].every(id=>s.trips.some(t=>t.id===id)),'Un viaggio selezionato non esiste più: riapri la scheda');
+ const copies=[...targets].map(tripId=>({...current,id:newId(),tripId,attachmentIds:[...current.attachmentIds]}));
+ s.documentRecords.push(...copies);
+ return copies;
+}
 export function removeDocumentRecord(s,original){const current=assertUnchangedRecord(s,original);s.documentRecords=s.documentRecords.filter(r=>r.id!==current.id);collectUnusedPdfs(s)}
 export function progress(rows){const total=rows.length,done=rows.filter(x=>x.prepared===true).length;return {total,done,percent:total?Math.round(done/total*100):0,complete:total>0&&done===total}}
 export function removeContainer(s,id){s.items=s.items.filter(i=>i.containerId!==id);s.containers=s.containers.filter(c=>c.id!==id)}

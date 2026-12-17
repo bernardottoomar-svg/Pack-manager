@@ -1,8 +1,21 @@
 # Collaudo STEP 09
 
+## STEP 09E – replica record
+
+Dal checkout 09E, con Node e Playwright disponibili, preparare quattro checkout separati: V1.0 `8b1ac3372e74fc99dea4650bd416a67f57b53c04`, 09B `b484c2bedb662f42f147eb778ea1ff27b960b5cc`, 09C `9fe2f0b4b8e2d5112d3aecafdd4aa6697550419b`, 09D `a041a3427d6db933caf6e2152e2adcc7b0e41450`. Eseguire:
+
+```sh
+node tests/step-09e.mjs /tmp/pack-v1
+node tests/step-09e.mjs /tmp/pack-09b
+node tests/step-09e.mjs /tmp/pack-09c
+node tests/step-09e.mjs /tmp/pack-09d
+```
+
+Attesi 31 PASS per ciascuna base, 124 esecuzioni totali. `PACK_CHROMIUM` facoltativa per un eseguibile Chromium compatibile. Test con soli dati e PDF sintetici, inclusi PDF già memorizzati nella base 09D; aggiornamento reale SW/IndexedDB, replica offline, byte originali, indipendenza, versioni concorrenti, eliminazione reference-aware, backup/restore, viewport e mantenimento della duplicazione viaggio V1. Nessun sito/archivio di produzione. Non sostituisce Safari/PWA installata su iPhone/iPad.
+
 ## STEP 09D – allegati PDF
 
-Dal checkout 09D, con Node e Playwright disponibili, preparare tre checkout separati: V1.0 `8b1ac3372e74fc99dea4650bd416a67f57b53c04`, 09B `b484c2bedb662f42f147eb778ea1ff27b960b5cc`, 09C `9fe2f0b4b8e2d5112d3aecafdd4aa6697550419b`. Eseguire:
+Dal checkout esatto 09D (`a041a3427d6db933caf6e2152e2adcc7b0e41450`), con Node e Playwright disponibili, preparare tre checkout separati: V1.0 `8b1ac3372e74fc99dea4650bd416a67f57b53c04`, 09B `b484c2bedb662f42f147eb778ea1ff27b960b5cc`, 09C `9fe2f0b4b8e2d5112d3aecafdd4aa6697550419b`. Eseguire:
 
 ```sh
 node tests/step-09d.mjs /tmp/pack-v1
