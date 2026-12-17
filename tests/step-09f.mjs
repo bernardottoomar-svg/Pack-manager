@@ -90,16 +90,16 @@ function pass(name){console.log('PASS '+(++checks)+' '+name)}
     const f=await p.preparePdf(new File([bytes],'fixture-'+mib+'.pdf',{type:'application/pdf'}));m.saveDocumentRecord(s,t.id,{categoryId:'other',name:'Fixture',description:''},null,[f]);
    }
    const file=await b.backupFile(s),restored=(await b.parseBackup(file)).state;const hashes=await Promise.all(restored.documentFiles.map(async f=>await p.hashPdf(new Uint8Array(await f.blob.arrayBuffer()))===f.sha256));
-   const size=m.pdfBytes(restored),metadata=state=>JSON.stringify({...state,revision:0,documentFiles:state.documentFiles.map(({blob,...fields})=>fields)});
+   const size=m.pdfBytes(restored),metadata=state=>({...state,revision:0,documentFiles:state.documentFiles.map(({blob,...fields})=>fields)});
    await b.importBackup(restored,original.revision);
    const persisted=await db.readState(),persistedHashes=await Promise.all(persisted.documentFiles.map(async f=>await p.hashPdf(new Uint8Array(await f.blob.arrayBuffer()))===f.sha256));
-   const persistedSize=m.pdfBytes(persisted),persistedMetadata=metadata(persisted)===metadata(restored),revisionAdvanced=persisted.revision===original.revision+1;
+   const persistedSize=m.pdfBytes(persisted),persistedMetadata=metadata(persisted),expectedPersistedMetadata=metadata(restored),revisionAdvanced=persisted.revision===original.revision+1;
    await b.importBackup(await b.validateBackup(originalBackup),persisted.revision);
-   const recovered=await db.readState(),recoveryMetadata=metadata(recovered)===metadata(original),recoveredRevision=recovered.revision===original.revision+2;
-   return {size,backupSize:file.size,hashes,unique:restored.documentFiles.length,persistedSize,persistedHashes,persistedMetadata,revisionAdvanced,recoveryMetadata,recoveredRevision};
+   const recovered=await db.readState(),recoveryMetadata=metadata(recovered),expectedRecoveryMetadata=metadata(original),recoveredRevision=recovered.revision===original.revision+2;
+   return {size,backupSize:file.size,hashes,unique:restored.documentFiles.length,persistedSize,persistedHashes,persistedMetadata,expectedPersistedMetadata,revisionAdvanced,recoveryMetadata,expectedRecoveryMetadata,recoveredRevision};
   },null);assert.equal(large.size,50*1024*1024);assert.equal(large.unique,4);assert.ok(large.hashes.every(Boolean));assert.ok(large.backupSize<80*1024*1024);pass('50 MiB archive round-trip with native SHA-256, exact bytes and unique payloads');
-  assert.equal(large.persistedSize,50*1024*1024);assert.ok(large.persistedHashes.every(Boolean));assert.ok(large.persistedMetadata);assert.ok(large.revisionAdvanced);pass('50 MiB archive committed to real IndexedDB and verified by reading every PDF hash and metadata');
-  assert.ok(large.recoveryMetadata);assert.ok(large.recoveredRevision);assert.deepEqual({...await state(),revision:0},{...newer,revision:0});pass('Original isolated archive recovered after 50 MiB restore with exact PDF bytes and metadata');
+  assert.equal(large.persistedSize,50*1024*1024);assert.ok(large.persistedHashes.every(Boolean));assert.deepEqual(large.persistedMetadata,large.expectedPersistedMetadata);assert.ok(large.revisionAdvanced);pass('50 MiB archive committed to real IndexedDB and verified by reading every PDF hash and metadata');
+  assert.deepEqual(large.recoveryMetadata,large.expectedRecoveryMetadata);assert.ok(large.recoveredRevision);assert.deepEqual({...await state(),revision:0},{...newer,revision:0});pass('Original isolated archive recovered after 50 MiB restore with exact PDF bytes and metadata');
  }
  await restore(oldBackup);assert.deepEqual({...await state(),revision:0},{...migrated,revision:0});pass('Pre-upgrade backup restore preserves all original collections and bytes');
  assert.deepEqual(errors,[]);pass('No uncaught JavaScript errors');
