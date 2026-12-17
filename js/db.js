@@ -1,5 +1,5 @@
 import {initialState,validateState,migrateState,STATE_COLLECTIONS} from './model.js';
-const DB_NAME='pack-manager-data',DB_VERSION=2,STORE='archive',KEY='state';
+const DB_NAME='pack-manager-data',DB_VERSION=3,STORE='archive',KEY='state';
 let pending;
 export function openDB(){
  if(pending)return pending;
@@ -25,7 +25,7 @@ export async function mutateState(mutator){
  const db=await openDB();return new Promise((resolve,reject)=>{
  const tx=db.transaction(STORE,'readwrite'),store=tx.objectStore(STORE),req=store.get(KEY);let next,error;
  req.onsuccess=()=>{try{next=validateState(req.result);const oldRevision=next.revision;const result=mutator(next);if(result&&typeof result.then==='function')throw new Error('Mutazione asincrona non consentita');next.revision=oldRevision+1;validateState(next);store.put(next,KEY)}catch(e){error=e;tx.abort()}};
- tx.oncomplete=()=>resolve(next);tx.onabort=()=>reject(error||tx.error||new Error('Salvataggio annullato'));tx.onerror=()=>{};
+ tx.oncomplete=()=>resolve(next);tx.onabort=()=>{const reason=error||tx.error;reject(reason?.name==='QuotaExceededError'?new Error('Spazio locale insufficiente: nessun dato è stato modificato.'):reason||new Error('Salvataggio annullato'))};tx.onerror=()=>{};
  });
 }
 export async function replaceState(state,expectedRevision){const candidate=structuredClone(validateState(state));return mutateState(current=>{if(current.revision!==expectedRevision)throw new Error('Archivio modificato: riaprire l’anteprima');for(const key of STATE_COLLECTIONS)current[key]=candidate[key]})}

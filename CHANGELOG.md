@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0-dev.3 (ramo v2.0-documents)
+- STEP 09C approvato (collaudo reale Safari/PWA pendente); STEP 09D implementato.
+- Importazione PDF multipla, Blob locali con SHA-256, conteggi, apertura/download offline, condivisione nativa se supportata, rimozione singola.
+- Schema IndexedDB 3, migrazione additiva 1/2 → 3, backup JSON con PDF e riferimenti, raccolta contenuti solo se non referenziati. Limiti provvisori 15/50/80 MiB.
+- 34/34 test automatici da ciascuna base V1.0, 09B, 09C (102 esecuzioni); viewer e share sheet iOS reali non collaudati. Nessuna pubblicazione. Replica rinviata a 09E.
+
 ## 2.0.0-dev.2 (ramo v2.0-documents)
 - STEP 09B approvato (collaudo reale Safari/PWA pendente); STEP 09C implementato.
 - Record multipli nelle sei categorie: creazione, modifica, spostamento, cancellazione con conferma; conteggi reali e offline.

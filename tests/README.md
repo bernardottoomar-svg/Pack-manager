@@ -1,8 +1,20 @@
 # Collaudo STEP 09
 
+## STEP 09D – allegati PDF
+
+Dal checkout 09D, con Node e Playwright disponibili, preparare tre checkout separati: V1.0 `8b1ac3372e74fc99dea4650bd416a67f57b53c04`, 09B `b484c2bedb662f42f147eb778ea1ff27b960b5cc`, 09C `9fe2f0b4b8e2d5112d3aecafdd4aa6697550419b`. Eseguire:
+
+```sh
+node tests/step-09d.mjs /tmp/pack-v1
+node tests/step-09d.mjs /tmp/pack-09b
+node tests/step-09d.mjs /tmp/pack-09c
+```
+
+Attesi 34 PASS per ciascuna base. `PACK_CHROMIUM` facoltativa per un eseguibile Chromium compatibile. Generazione PDF sintetici con xref, browser e server temporanei locali; verifica migrazioni e rollback, contenuto reale Blob e download, offline, integrità e backup, limiti, condivisione con API host simulata, riferimenti condivisi fittizi, layout responsive. Il test URL Blob non certifica il viewer PDF nativo né la UI di condivisione: questi richiedono Safari e PWA installata su dispositivi reali.
+
 ## STEP 09C – gestione record
 
-Con Node e Playwright disponibili, preparare le due copie separate dei commit `8b1ac3372e74fc99dea4650bd416a67f57b53c04` (V1.0) e `b484c2bedb662f42f147eb778ea1ff27b960b5cc` (09B), ad esempio tramite `git worktree add --detach /tmp/pack-v1 <commit>` e `git worktree add --detach /tmp/pack-09b <commit>`. Dal checkout 09C, eseguire:
+Con Node e Playwright disponibili, preparare le due copie separate dei commit `8b1ac3372e74fc99dea4650bd416a67f57b53c04` (V1.0) e `b484c2bedb662f42f147eb778ea1ff27b960b5cc` (09B), ad esempio tramite `git worktree add --detach /tmp/pack-v1 <commit>` e `git worktree add --detach /tmp/pack-09b <commit>`. Dal checkout esatto 09C (`9fe2f0b4b8e2d5112d3aecafdd4aa6697550419b`), eseguire:
 
 ```sh
 node tests/step-09c.mjs /tmp/pack-v1

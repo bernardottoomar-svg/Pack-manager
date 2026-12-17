@@ -1,4 +1,8 @@
-export const SCHEMA_VERSION=2;
+export const SCHEMA_VERSION=3;
+export const PDF_FILE_LIMIT=15*1024*1024;
+export const PDF_ARCHIVE_LIMIT=50*1024*1024;
+export const PDF_NAME_LIMIT=180;
+export const PDF_MIME='application/pdf';
 export const DOCUMENT_CATEGORIES=Object.freeze([
  {id:'transport',label:'Trasporti',icon:'transport'},
  {id:'identity',label:'Documenti',icon:'identity'},
@@ -10,11 +14,12 @@ export const DOCUMENT_CATEGORIES=Object.freeze([
 export const DOCUMENT_NAME_LIMIT=120,DOCUMENT_DESCRIPTION_LIMIT=4000;
 const documentCategoryIds=new Set(DOCUMENT_CATEGORIES.map(c=>c.id));
 export const LEGACY_COLLECTIONS=Object.freeze(['trips','containers','items','categories','templates','weather']);
-export const STATE_COLLECTIONS=Object.freeze([...LEGACY_COLLECTIONS,'documentRecords']);
+export const RECORD_COLLECTIONS=Object.freeze([...LEGACY_COLLECTIONS,'documentRecords']);
+export const STATE_COLLECTIONS=Object.freeze([...RECORD_COLLECTIONS,'documentFiles']);
 export const TYPES=['hold23','hold10','carryBackpack','travelBackpack','custom','outfit'];
 const labels=['Abbigliamento','Calzature','Beauty','Farmacia','Elettronica','Documenti','Accessori','Sport','Altro','A portata di mano'];
 export const newId=()=>crypto.randomUUID();
-export function initialState(){return {schemaVersion:SCHEMA_VERSION,revision:0,trips:[],containers:[],items:[],categories:labels.map((name,i)=>({id:'base-'+i,name})),templates:[],weather:[],documentRecords:[]};}
+export function initialState(){return {schemaVersion:SCHEMA_VERSION,revision:0,trips:[],containers:[],items:[],categories:labels.map((name,i)=>({id:'base-'+i,name})),templates:[],weather:[],documentRecords:[],documentFiles:[]};}
 const fail=m=>{throw new Error(m)};
 const assert=(ok,m)=>{if(!ok)fail(m)};
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
@@ -36,43 +41,73 @@ function validateStateVersion(s,version){
  for(const i of items.values()){row(i);assert(containers.has(i.containerId)&&typeof i.prepared==='boolean','Riferimento o spunta non validi')}
  for(const t of templates.values()){assert(name(t.name),'Template non valido');for(const i of index(t.items,'Righe template').values()){row(i);assert(!('prepared' in i)&&!('containerId' in i),'Riga template non indipendente')}}
  for(const w of weather.values()){const d=dests.get(w.destinationId);assert(d&&d.trip.id===w.tripId&&typeof w.updatedAt==='string'&&Number.isFinite(Date.parse(w.updatedAt)),'Cache meteo non valida');assert(date(w.startDate)&&date(w.endDate)&&w.startDate<=w.endDate&&w.startDate>=(d.d.startDate??d.trip.startDate)&&w.endDate<=(d.d.endDate??d.trip.endDate),'Copertura meteo non valida');assert(Number.isFinite(w.min)&&Number.isFinite(w.max)&&w.min<=w.max&&Number.isInteger(w.code)&&typeof w.rain==='boolean'&&typeof w.snow==='boolean','Valori meteo non validi')}
- if(version===2){
+ if(version>=2){
   const records=index(s.documentRecords,'Record documentali');
   const existingIds=new Set([...trips.keys(),...containers.keys(),...items.keys(),...cats.keys(),...templates.keys(),...weather.keys(),...dests.keys()]);
   for(const t of templates.values())for(const i of t.items)existingIds.add(i.id);
   for(const r of records.values()){
-   assert(Object.keys(r).every(k=>['id','tripId','categoryId','name','description'].includes(k)),'Campi record documentale non validi');
+   assert(Object.keys(r).every(k=>(version>=3?['id','tripId','categoryId','name','description','attachmentIds']:['id','tripId','categoryId','name','description']).includes(k)),'Campi record documentale non validi');
    assert(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(r.id)&&!existingIds.has(r.id),'ID record documentale non valido o duplicato');
    assert(trips.has(r.tripId)&&documentCategoryIds.has(r.categoryId),'Viaggio o categoria documentale non validi');
    assert(typeof r.name==='string'&&r.name===r.name.trim()&&r.name.length>0&&r.name.length<=DOCUMENT_NAME_LIMIT,'Nome record non valido');
    assert(typeof r.description==='string'&&r.description===r.description.trim()&&r.description.length<=DOCUMENT_DESCRIPTION_LIMIT,'Descrizione record non valida');
   }
+  if(version>=3){
+   const files=index(s.documentFiles,'Allegati PDF'),referenced=new Set();let total=0;
+   for(const f of files.values()){
+    assert(Object.keys(f).every(k=>['id','name','size','sha256','blob'].includes(k)),'Campi allegato non validi');
+    assert(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(f.id)&&!existingIds.has(f.id)&&!records.has(f.id),'ID allegato non valido o duplicato');
+    assert(validPdfName(f.name)&&Number.isSafeInteger(f.size)&&f.size>0&&f.size<=PDF_FILE_LIMIT&&typeof f.sha256==='string'&&/^[a-f0-9]{64}$/.test(f.sha256),'Metadati PDF non validi');
+    assert(f.blob instanceof Blob&&f.blob.type===PDF_MIME&&f.blob.size===f.size,'Contenuto PDF assente o non coerente');
+    total+=f.size;
+   }
+   assert(total<=PDF_ARCHIVE_LIMIT,'Limite archivio PDF di 50 MiB superato');
+   for(const r of records.values()){
+    assert(Array.isArray(r.attachmentIds)&&new Set(r.attachmentIds).size===r.attachmentIds.length&&r.attachmentIds.every(id=>files.has(id)),'Riferimento allegato mancante o duplicato');
+    for(const id of r.attachmentIds)referenced.add(id);
+   }
+   assert(referenced.size===files.size,'Allegato senza record collegato');
+  }
  }
  return s;
 }
+export function validPdfName(name){return typeof name==='string'&&name===name.trim()&&name.length>4&&name.length<=PDF_NAME_LIMIT&&/\.pdf$/i.test(name)&&!/[\x00-\x1f\x7f/\\]/.test(name)}
 export function validateState(s){return validateStateVersion(s,SCHEMA_VERSION)}
-// Add only the new collection, preserving every legacy collection and revision.
+// Add only PDF collections/references, preserving existing objects and revision.
 export function migrateState(s){
  if(s?.schemaVersion===SCHEMA_VERSION)return validateState(s);
- validateStateVersion(s,1);
- assert(!Object.prototype.hasOwnProperty.call(s,'documentRecords'),'Schema precedente con record inattesi: migrazione annullata');
- return validateState({...s,schemaVersion:SCHEMA_VERSION,documentRecords:[]});
+ if(s?.schemaVersion===1){validateStateVersion(s,1);assert(!Object.prototype.hasOwnProperty.call(s,'documentRecords')&&!Object.prototype.hasOwnProperty.call(s,'documentFiles'),'Schema precedente con record inattesi: migrazione annullata');s={...s,schemaVersion:2,documentRecords:[]}}
+ validateStateVersion(s,2);
+ assert(!Object.prototype.hasOwnProperty.call(s,'documentFiles'),'Schema precedente con PDF inattesi: migrazione annullata');
+ return validateState({...s,schemaVersion:SCHEMA_VERSION,documentRecords:s.documentRecords.map(r=>({...r,attachmentIds:[]})),documentFiles:[]});
 }
 export const documentRecordsForTrip=(s,tripId)=>s.documentRecords.filter(r=>r.tripId===tripId);
+export const pdfsForRecord=(s,r)=>r.attachmentIds.map(id=>s.documentFiles.find(f=>f.id===id));
+export const pdfBytes=s=>s.documentFiles.reduce((n,f)=>n+f.size,0);
+export const pdfCountForTrip=(s,tripId)=>documentRecordsForTrip(s,tripId).reduce((n,r)=>n+r.attachmentIds.length,0);
 function assertUnchangedRecord(s,original){
  const current=s.documentRecords.find(r=>r.id===original.id);
- assert(current&&['id','tripId','categoryId','name','description'].every(k=>current[k]===original[k]),'Record modificato o eliminato altrove: riapri la scheda');
+ assert(current&&['id','tripId','categoryId','name','description'].every(k=>current[k]===original[k])&&JSON.stringify(current.attachmentIds)===JSON.stringify(original.attachmentIds),'Record modificato o eliminato altrove: riapri la scheda');
  return current;
 }
-export function saveDocumentRecord(s,tripId,fields,original=null){
+// Payloads are immutable, with independent references per record. Remove only unreferenced blobs.
+export function collectUnusedPdfs(s){const used=new Set(s.documentRecords.flatMap(r=>r.attachmentIds));s.documentFiles=s.documentFiles.filter(f=>used.has(f.id))}
+export function saveDocumentRecord(s,tripId,fields,original=null,attachments=null){
  assert(s.trips.some(t=>t.id===tripId),'Viaggio non trovato');
  assert(!original||original.tripId===tripId,'Record appartenente a un altro viaggio');
- const record={id:original?.id??newId(),tripId,categoryId:fields.categoryId,name:fields.name.trim(),description:fields.description.trim()};
- if(original){const current=assertUnchangedRecord(s,original);s.documentRecords[s.documentRecords.indexOf(current)]=record;}else s.documentRecords.push(record);
+ const current=original?assertUnchangedRecord(s,original):null;
+ const ids=attachments===null?(current?.attachmentIds??[]):attachments.map(f=>f.id);
+ if(attachments!==null){
+  const allowed=new Set(current?.attachmentIds??[]);
+  for(const f of attachments){const live=s.documentFiles.find(x=>x.id===f.id);if(live){assert(allowed.has(f.id)&&live.sha256===f.sha256&&live.size===f.size&&live.name===f.name,'Allegato modificato o non appartenente al record')}else s.documentFiles.push(f)}
+ }
+ const record={id:original?.id??newId(),tripId,categoryId:fields.categoryId,name:fields.name.trim(),description:fields.description.trim(),attachmentIds:[...ids]};
+ if(current)s.documentRecords[s.documentRecords.indexOf(current)]=record;else s.documentRecords.push(record);
+ collectUnusedPdfs(s);
  return record;
 }
-export function removeDocumentRecord(s,original){const current=assertUnchangedRecord(s,original);s.documentRecords=s.documentRecords.filter(r=>r.id!==current.id)}
+export function removeDocumentRecord(s,original){const current=assertUnchangedRecord(s,original);s.documentRecords=s.documentRecords.filter(r=>r.id!==current.id);collectUnusedPdfs(s)}
 export function progress(rows){const total=rows.length,done=rows.filter(x=>x.prepared===true).length;return {total,done,percent:total?Math.round(done/total*100):0,complete:total>0&&done===total}}
 export function removeContainer(s,id){s.items=s.items.filter(i=>i.containerId!==id);s.containers=s.containers.filter(c=>c.id!==id)}
-export function removeTrip(s,id){for(const c of s.containers.filter(c=>c.tripId===id))removeContainer(s,c.id);s.weather=s.weather.filter(w=>w.tripId!==id);s.documentRecords=s.documentRecords.filter(r=>r.tripId!==id);s.trips=s.trips.filter(t=>t.id!==id)}
+export function removeTrip(s,id){for(const c of s.containers.filter(c=>c.tripId===id))removeContainer(s,c.id);s.weather=s.weather.filter(w=>w.tripId!==id);s.documentRecords=s.documentRecords.filter(r=>r.tripId!==id);collectUnusedPdfs(s);s.trips=s.trips.filter(t=>t.id!==id)}
 export function counts(s){return {trips:s.trips.length,bags:s.containers.filter(c=>c.type!=='outfit').length,items:s.items.length,templates:s.templates.length}}
