@@ -1,5 +1,5 @@
 # STEP 09G — Collaudo Safari/PWA isolato (iPhone)
-**Stato: predisposto, nessuna verifica nativa ancora dichiarata PASS.** 17 dicembre 2026.
+**Stato al 18 dicembre 2026: 13 PASS / 1 FAIL dichiarati dall'utente iPhone (S11). Retest del carico e conferma S12 da 50 MiB pendenti.**
 
 - [Banco prova privato](https://pack-manager-collaudo-iphone-v2.feymangrove8.chatgpt.site/). Accesso tramite il proprio account ChatGPT; non è il sito di produzione.
 - Candidato 2.0.0-dev.5, schema 3, commit `b549d3de832198bdf979d2448b904e44b2c1d9cd`; tutti i 22 file app corrispondono al commit certificato tramite Git blob SHA. Entrare nella PWA usando il pulsante Apri il candidato V2.0.
@@ -29,3 +29,15 @@ Il PDF grande è un PDF sintetico con stream di contenuto testuale e padding; la
 **Nota:** l'import legacy è un test del percorso backup su dispositivo; non sostituisce la migrazione in-place della PWA da 1.0, già provata in Chromium e da valutare in ambiente isolato per Safari se necessaria. Non modificare la produzione. iPad resta pendente. 09H richiede approvazione esplicita separata.
 
 Quando completato, usa «Copia esiti per ChatGPT» nel banco prova e incolla in chat; l'approvazione finale resta dell'utente.
+
+## Esiti del 18/12/2026 e retest mirato
+
+Esito riportato: S01–S10 PASS, S11 FAIL, S12–S14 PASS. S12 è dichiarato PASS dall'utente, ma non è confermato il round-trip a pieno carico dopo il FAIL S11. Nota: PDF visualizzati come 15,7 MB, limite "15". Il limite tecnico di 15 MiB equivale a 15.728.640 byte (circa 15,73 MB) ed è inclusivo. Il parser effettivo in Node accetta le quattro fixture originali al limite e rifiuta limite + 1 byte; non è una prova Safari. Il messaggio esatto e i byte del file selezionato non sono noti.
+
+Retest consegnato tramite ZIP (non utilizzare copie PDF singole potenzialmente ricodificate):
+1. Aprire solo Pack Manager TEST, salvare backup sintetico delle prove precedenti.
+2. Partire da zero PDF fisici (per esempio ripristinando esclusivamente il backup V1 sintetico in TEST).
+3. Facoltativamente importare il PDF della cartella limite-singolo, che misura esattamente 15 MiB. Se respinto, annotare messaggio esatto e dimensione da File; se accettato, rimuoverlo dal solo TEST prima del carico.
+4. Importare i cinque PDF distinti della cartella archivio-50MiB, da 10 MiB ciascuno, controllando salvataggio e conteggi. Attesi 5 file unici e 50.0 MiB fisici; rifiuto di un ulteriore piccolo PDF. Non importare il PDF limite-singolo insieme ai cinque.
+5. Con 50 MiB effettivi ripetere S12 e ripristinare il backup sintetico precedente; annotare memoria, errori, riapertura, conteggi.
+6. Riferire il risultato, oppure screenshot del messaggio esatto se un file è rifiutato. Non aumentare i limiti o eseguire operazioni sulla V1.0 di produzione. S11 e verifica pieno carico S12 restano aperti.
