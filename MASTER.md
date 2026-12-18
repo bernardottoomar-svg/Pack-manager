@@ -1,11 +1,11 @@
 # PACK MANAGER — MASTER.md
 
-**Revisione:** 0.9.13 — 18 dicembre 2026
+**Revisione:** 0.9.14 — 18 dicembre 2026
 
-**Versione obiettivo:** V2.0 (sviluppo isolato dalla V1.0)
+**Versione in produzione:** V2.0.0 (18 dicembre 2026)
 **Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D approvato (iPhone 15/15); STEP 08E approvato (23/23 e correzioni UX confermate); STEP 08F approvato (24/24); STEP 08G approvato dall’utente; STEP 08H candidato al rilascio, collaudo finale pendente.  
 **Identità:** Pack Manager integra le funzioni documentali Travel Pocket nella V2.0. Il progetto Travel Pocket separato resta invariato; la base V1.0 è preservata sul ramo v1.0-preserved.
-**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B APPROVATO sulla base dei 15/15 test automatici, collaudo Safari/PWA reale pendente; 09C APPROVATO sulla base dei 58 test automatici, collaudo reale pendente; 09D APPROVATO sulla base dei 102 test automatici, collaudo Safari/PWA reale pendente; 09E APPROVATO sulla base delle 124 esecuzioni automatiche, collaudo Safari/PWA reale pendente; 09F APPROVATO (83/83 test browser reali, 16/16 verifiche isolate, 50 MiB PASS); 09G APPROVATO SUL COLLAUDO AUTOMATICO (209/209 browser reali + 16/16 isolati = 225/225); collaudo iPhone 14/14 dichiarato dall'utente dopo retest S11/S12; iPad e migrazione in-place Safari pendenti; 09H AUTORIZZATO, release 2.0.0 CI PASS 225/225, backup preventivo confermato dall'utente; promozione e verifica Pages in corso.
+**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B APPROVATO sulla base dei 15/15 test automatici, collaudo Safari/PWA reale pendente; 09C APPROVATO sulla base dei 58 test automatici, collaudo reale pendente; 09D APPROVATO sulla base dei 102 test automatici, collaudo Safari/PWA reale pendente; 09E APPROVATO sulla base delle 124 esecuzioni automatiche, collaudo Safari/PWA reale pendente; 09F APPROVATO (83/83 test browser reali, 16/16 verifiche isolate, 50 MiB PASS); 09G APPROVATO SUL COLLAUDO AUTOMATICO (209/209 browser reali + 16/16 isolati = 225/225); collaudo iPhone 14/14 dichiarato dall'utente dopo retest S11/S12; iPad e migrazione in-place Safari pendenti; 09H PUBBLICATO, V2.0.0 certificata 225/225, backup V1 confermato, post-rilascio remoto 27/27; verifica locale dati su iPhone/iPad pendente.
 
 ## 1. Obiettivo e principi
 
@@ -124,7 +124,7 @@ Armadio virtuale, catalogo autogenerato, bucato, calibratura automatica delle qu
 | 06 | Template | APPROVATO |
 | 07 | Impostazioni | APPROVATO |
 | 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C APPROVATO; 08D APPROVATO; 08E APPROVATO; 08F APPROVATO; 08G APPROVATO; 08H IN COLLAUDO |
-| 09 | V2.0 – Integrazione documentale | 09A APPROVATO; 09B APPROVATO (15/15 AUTOMATICI; SAFARI/PWA PENDENTE); 09C APPROVATO (29/29 × 2 BASI; SAFARI/PWA PENDENTE); 09D APPROVATO (34/34 × 3 BASI; SAFARI/PWA PENDENTE); 09E APPROVATO (31/31 × 4 BASI; SAFARI/PWA PENDENTE); 09F APPROVATO (83/83 BROWSER + 16/16 ISOLATI; SAFARI/PWA PENDENTE); 09G APPROVATO SU 225/225 AUTOMATICI; IPHONE 14/14 DOPO RETEST (ESITI UTENTE); IPAD PENDENTE; 09H AUTORIZZATO — CI PASS 225/225; BACKUP CONFERMATO; PROMOZIONE IN CORSO |
+| 09 | V2.0 – Integrazione documentale | 09A APPROVATO; 09B APPROVATO (15/15 AUTOMATICI; SAFARI/PWA PENDENTE); 09C APPROVATO (29/29 × 2 BASI; SAFARI/PWA PENDENTE); 09D APPROVATO (34/34 × 3 BASI; SAFARI/PWA PENDENTE); 09E APPROVATO (31/31 × 4 BASI; SAFARI/PWA PENDENTE); 09F APPROVATO (83/83 BROWSER + 16/16 ISOLATI; SAFARI/PWA PENDENTE); 09G APPROVATO SU 225/225 AUTOMATICI; IPHONE 14/14 DOPO RETEST (ESITI UTENTE); IPAD PENDENTE; 09H PUBBLICATO — CI PASS 225/225; BACKUP CONFERMATO; POST-RILASCIO REMOTO 27/27; VERIFICA DATI LOCALI PENDENTE |
 
 Ogni step termina con CTA esplicite per approvare, modificare o passare allo step successivo. Aggiornare il MASTER dopo ogni approvazione. Quando inizierà lo sviluppo, fornire istruzioni precise e sequenziali per effettuare le operazioni su GitHub direttamente da iPhone. Nessun codice applicativo prima della conclusione della progettazione.
 
@@ -292,7 +292,7 @@ Fonte: approvazione esplicita dell'utente di mockup, funzionalità e decisioni a
 | 09E | Replica record tra viaggi | APPROVATO · 31/31 AUTOMATICI SU CIASCUNA BASE · SAFARI/PWA PENDENTE |
 | 09F | Backup, ripristino e migrazione V1.0 | APPROVATO · 83/83 BROWSER + 16/16 ISOLATI · 50 MiB PASS · SAFARI/PWA PENDENTE |
 | 09G | Collaudo completo | AUTOMATICO APPROVATO 225/225 · IPHONE 14/14 DOPO RETEST (ESITI UTENTE) · IPAD PENDENTE |
-| 09H | Pubblicazione V2.0 | AUTORIZZATA · CI RELEASE PASS 225/225 · BACKUP CONFERMATO · PROMOZIONE IN CORSO |
+| 09H | Pubblicazione V2.0 | PUBBLICATO · CI RELEASE 225/225 · POST-RILASCIO REMOTO 27/27 · VERIFICA LOCALE PENDENTE |
 
 ### 09B — Avvio sviluppo isolato (2.0.0-dev.1, APPROVATO)
 
@@ -436,7 +436,7 @@ Predisposto archivio ZIP separato per retest (senza alterare i PDF tramite event
 
 - Revisione 0.9.10 (18/12/2026): chiuso collaudo iPhone 14/14 su conferma utente dopo retest, in attesa di decisione esplicita sul rilascio 09H. Nessun cambiamento applicativo.
 
-### 09H — Rilascio V2.0 (AUTORIZZATO, PROMOZIONE IN CORSO)
+### 09H — Rilascio V2.0 (PUBBLICATO, VERIFICA LOCALE PENDENTE)
 
 - 18/12/2026: utente approva 09G e autorizza espressamente la pubblicazione in produzione della V2.0, preservando tutti i dati e predisponendo le verifiche post-rilascio.
 - Base applicativa certificata `b549d3de832198bdf979d2448b904e44b2c1d9cd` (225/225 automatici, iPhone 14/14 dopo retest riferito). Verificato che la storia successiva su v2.0-documents fino ad `ae07caa4ba5be841ed259a6d72eb3c6c067a61a6` modifica solo documentazione. Ramo `v1.0-preserved` conserva la versione precedente `8b1ac3372e74fc99dea4650bd416a67f57b53c04` senza riscrivere la storia.
@@ -450,3 +450,9 @@ Predisposto archivio ZIP separato per retest (senza alterare i PDF tramite event
 **Certificazione release 2.0.0 (18/12/2026):** [CI integrale run 50280632098](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50280632098), commit `f631ce5a1aad63fec06b3ffa33069641d192fb18`, 225/225 PASS (209 Chromium con IndexedDB/SW reali, 16 logiche isolate). 27 scenario integrato, 83 migrazione e backup/50 MiB, 68 regressione PDF, 31 replica, 16 isolati. Tutti gli step job conclusi con successo. Rispetto alla build dev.5 certificata, i soli file applicativi modificati sono index.html, sw.js e js/views/settings.js, con stringhe versione/cache e footer; modello, migrazione, PDF, backup, manifest, icone invariati. Nessun deploy effettuato. Backup preventivo V1 sul dispositivo chiesto all'utente, conferma non ancora ricevuta al momento della registrazione. Promuovere a main solo dopo conferma esplicita, mantenere URL e origine, verificare deployment e app come da protocollo. Revisione 0.9.12.
 
 **Conferma backup e preflight produzione (18/12/2026):** l'utente conferma di aver salvato il backup JSON V1.0 aggiornato su tutti i dispositivi contenenti dati e chiede di procedere con produzione e verifiche. Non è stato richiesto, trasmesso o ispezionato alcun file reale. Verificati: main `8b1ac3372e74fc99dea4650bd416a67f57b53c04`, ramo v1.0-preserved allo stesso commit, CI verde 225/225 per `f631ce5a1aad63fec06b3ffa33069641d192fb18`, ramo v2.0-documents `659e354e84e29c0f1ed568a992873622bdec40f4` con sole quattro modifiche documentali rispetto al commit certificato, main antenato senza divergenze. Autorizzata promozione fast-forward non forzata della stessa build applicativa 2.0.0, senza cambiare origine Pages. Verifica post-rilascio da registrare. Revisione 0.9.13.
+
+**Rilascio ufficiale (18/12/2026):** main promosso senza force da `8b1ac3372e74fc99dea4650bd416a67f57b53c04` a `a603440829974ea246430ae7c1515c68a571e4d0`; rispetto alla build certificata `f631ce5a1aad63fec06b3ffa33069641d192fb18` differiscono esclusivamente quattro file documentali. GitHub Pages [run 50281837718](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50281837718) SUCCESS (build, deploy e report-build-status verdi, deployment ID `a603440829974ea246430ae7c1515c68a571e4d0`, URL dichiarato dal job `https://bernardottoomar-svg.github.io/Pack-manager/`, invariato rispetto a V1). Base V1 conservata nel ramo v1.0-preserved. Nessuna modifica della configurazione Pages, del manifest, del nome database o dell'archivio locale; nessuna acquisizione dati reali. 
+
+**Verifica post-rilascio remota (18/12/2026):** [run 50282067741](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50282067741) SUCCESS, commit di test `091be8f8c5f8ceccceb37cf3bbb44a9eb2c59458`, 27/27 verifiche. Workflow read-only su v2.0-documents, `tests/step-09h-live.mjs`: GET HTTPS su root e 22 asset applicativi confrontati SHA-256 con i Git blob del commit certificato (23/23), identità/scope/start_url/standalone del manifest (1), avvio Chromium effettivo su Pages e SW attivo/versione 2.0.0 (1), archivio schema 3 vuoto in profilo temporaneo isolato (1), reload offline e tab Documenti senza errori JS non gestiti (1). Il profilo sintetico non è l'archivio dell'utente; non dimostra l'avvenuta migrazione locale su Safari. Nessun dato reale trasmesso, cancellato o importato. I test manuali 14/14 di staging restano riferiti dall'utente, non sono un collaudo in-place della V1.
+ 
+Lo STEP 09H ha completato pubblicazione e controlli remoti. Resta la verifica post-rilascio del dispositivo originale: aggiornamento online conservando l'icona, confronto conteggi viaggi/bagagli/oggetti/template, accesso Documenti, offline, nuovo backup schema 3 (senza sovrascrivere quello V1), eventuale collaudo iPad. Non reinstallare o ripristinare dati se la migrazione fallisce; conservare i backup e diagnosticare in avanti. Non dichiarare preservazione effettiva dei dati locali prima della conferma utente. Revisione 0.9.14.

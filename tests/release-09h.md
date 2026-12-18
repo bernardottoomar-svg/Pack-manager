@@ -6,8 +6,9 @@
 - [x] Release 2.0.0 derivata dal candidato certificato, solo etichette/versione della cache.
 - [x] CI 225/225 sul commit release `f631ce5a1aad63fec06b3ffa33069641d192fb18` ([run 50280632098](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50280632098)).
 - [x] Conferma utente (18/12/2026): backup JSON V1 aggiornato salvato in File su tutti i dispositivi contenenti dati. Nessun backup reale ricevuto/ispezionato.
-- [ ] Verifica main invariato, fast-forward non forzato alla release certificata.
-- [ ] Verifica GitHub Pages: deployment riuscito per il commit esatto, URL/origine invariati, asset e manifest, versioni via UI.
+- [x] Verificato main alla base V1; fast-forward non forzato a `a603440829974ea246430ae7c1515c68a571e4d0` (differenze solo documentali dalla CI).
+- [x] [GitHub Pages](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50281837718) SUCCESS, commit `a603440829974ea246430ae7c1515c68a571e4d0`, origine invariata.
+- [x] [Test live read-only](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50282067741) 27/27: SHA-256 root e 22 asset, manifest, versione e SW, schema 3 e offline in profilo isolato Chromium. Nessun dato reale.
 
 ## Dopo la pubblicazione — iPhone reale (utente)
 1. Aprire solo l'icona originaria di Pack Manager con rete attiva; non disinstallare, non cancellare cache/dati del sito e non importare alcun backup preventivamente.
@@ -19,3 +20,5 @@
 7. Riportare PASS/FAIL per aggiornamento, conservazione dati, PDF, offline, backup, e eventuali errori. iPad reale resta pendente se non eseguito.
 
 **Se i dati risultano mancanti o la migrazione fallisce:** non svuotare storage, non creare/sostituire archivio né reinstallare, non importare backup senza analisi. Conservare file V1 e eventuale V2, riportare versione, contenuto dell'errore e conteggi. Un rollback immediato a V1 non è sicuro dopo upgrade IndexedDB a versione 3: mantenere compatibilità con schema 3 e progettare fix in avanti. Non pubblicare dati reali; la migrazione è locale e transazionale, il backup è la protezione indipendente.
+
+**Stato:** pubblicazione e test remoti completati il 18/12/2026. La checklist locale sopra resta da eseguire sul dispositivo originale dell'utente. Il test iniziale dell'archivio vuoto remoto non dimostra l'avvenuta migrazione dei dati dell'utente.
