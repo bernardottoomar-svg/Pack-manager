@@ -9,6 +9,13 @@ on:
       - 'tests/step-09g.mjs'
       - 'tests/step-09d.mjs'
       - 'tests/step-09e.mjs'
+      - 'tests/step-09f*.mjs'
+      - 'js/**'
+      - 'css/**'
+      - 'index.html'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+      - 'assets/**'
   workflow_dispatch:
 
 permissions:
@@ -19,6 +26,8 @@ jobs:
     if: github.ref == 'refs/heads/v2.0-documents'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    env:
+      PACK_EXPECTED_VERSION: '2.0.0'
     steps:
       - name: Checkout development branch
         uses: actions/checkout@v4
@@ -62,13 +71,13 @@ jobs:
         run: node tests/step-09f.mjs "$RUNNER_TEMP/pack-09e"
       - name: PDF regressions on current candidate - baseline V1
         env:
-          PACK_EXPECTED_VERSION: '2.0.0-dev.5'
+          PACK_EXPECTED_VERSION: '2.0.0'
         run: node tests/step-09d.mjs "$RUNNER_TEMP/pack-v1"
       - name: PDF regressions on current candidate - baseline 09C
         env:
-          PACK_EXPECTED_VERSION: '2.0.0-dev.5'
+          PACK_EXPECTED_VERSION: '2.0.0'
         run: node tests/step-09d.mjs "$RUNNER_TEMP/pack-09c"
       - name: Replication regressions on current candidate - baseline 09D
         env:
-          PACK_EXPECTED_VERSION: '2.0.0-dev.5'
+          PACK_EXPECTED_VERSION: '2.0.0'
         run: node tests/step-09e.mjs "$RUNNER_TEMP/pack-09d"

@@ -1,11 +1,11 @@
 # PACK MANAGER — MASTER.md
 
-**Revisione:** 0.9.10 — 18 dicembre 2026
+**Revisione:** 0.9.11 — 18 dicembre 2026
 
 **Versione obiettivo:** V2.0 (sviluppo isolato dalla V1.0)
 **Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D approvato (iPhone 15/15); STEP 08E approvato (23/23 e correzioni UX confermate); STEP 08F approvato (24/24); STEP 08G approvato dall’utente; STEP 08H candidato al rilascio, collaudo finale pendente.  
 **Identità:** Pack Manager integra le funzioni documentali Travel Pocket nella V2.0. Il progetto Travel Pocket separato e la V1.0 pubblicata restano invariati.
-**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B APPROVATO sulla base dei 15/15 test automatici, collaudo Safari/PWA reale pendente; 09C APPROVATO sulla base dei 58 test automatici, collaudo reale pendente; 09D APPROVATO sulla base dei 102 test automatici, collaudo Safari/PWA reale pendente; 09E APPROVATO sulla base delle 124 esecuzioni automatiche, collaudo Safari/PWA reale pendente; 09F APPROVATO (83/83 test browser reali, 16/16 verifiche isolate, 50 MiB PASS); 09G APPROVATO SUL COLLAUDO AUTOMATICO (209/209 browser reali + 16/16 isolati = 225/225); collaudo iPhone 14/14 dichiarato dall'utente dopo retest S11/S12; iPad e migrazione in-place Safari pendenti; 09H da autorizzare.
+**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B APPROVATO sulla base dei 15/15 test automatici, collaudo Safari/PWA reale pendente; 09C APPROVATO sulla base dei 58 test automatici, collaudo reale pendente; 09D APPROVATO sulla base dei 102 test automatici, collaudo Safari/PWA reale pendente; 09E APPROVATO sulla base delle 124 esecuzioni automatiche, collaudo Safari/PWA reale pendente; 09F APPROVATO (83/83 test browser reali, 16/16 verifiche isolate, 50 MiB PASS); 09G APPROVATO SUL COLLAUDO AUTOMATICO (209/209 browser reali + 16/16 isolati = 225/225); collaudo iPhone 14/14 dichiarato dall'utente dopo retest S11/S12; iPad e migrazione in-place Safari pendenti; 09H AUTORIZZATO, preparazione release 2.0.0 e controlli preventivi in corso.
 
 ## 1. Obiettivo e principi
 
@@ -124,7 +124,7 @@ Armadio virtuale, catalogo autogenerato, bucato, calibratura automatica delle qu
 | 06 | Template | APPROVATO |
 | 07 | Impostazioni | APPROVATO |
 | 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C APPROVATO; 08D APPROVATO; 08E APPROVATO; 08F APPROVATO; 08G APPROVATO; 08H IN COLLAUDO |
-| 09 | V2.0 – Integrazione documentale | 09A APPROVATO; 09B APPROVATO (15/15 AUTOMATICI; SAFARI/PWA PENDENTE); 09C APPROVATO (29/29 × 2 BASI; SAFARI/PWA PENDENTE); 09D APPROVATO (34/34 × 3 BASI; SAFARI/PWA PENDENTE); 09E APPROVATO (31/31 × 4 BASI; SAFARI/PWA PENDENTE); 09F APPROVATO (83/83 BROWSER + 16/16 ISOLATI; SAFARI/PWA PENDENTE); 09G APPROVATO SU 225/225 AUTOMATICI; IPHONE 14/14 DOPO RETEST (ESITI UTENTE); IPAD PENDENTE; 09H DA AUTORIZZARE |
+| 09 | V2.0 – Integrazione documentale | 09A APPROVATO; 09B APPROVATO (15/15 AUTOMATICI; SAFARI/PWA PENDENTE); 09C APPROVATO (29/29 × 2 BASI; SAFARI/PWA PENDENTE); 09D APPROVATO (34/34 × 3 BASI; SAFARI/PWA PENDENTE); 09E APPROVATO (31/31 × 4 BASI; SAFARI/PWA PENDENTE); 09F APPROVATO (83/83 BROWSER + 16/16 ISOLATI; SAFARI/PWA PENDENTE); 09G APPROVATO SU 225/225 AUTOMATICI; IPHONE 14/14 DOPO RETEST (ESITI UTENTE); IPAD PENDENTE; 09H AUTORIZZATO — PREPARAZIONE/CI IN CORSO |
 
 Ogni step termina con CTA esplicite per approvare, modificare o passare allo step successivo. Aggiornare il MASTER dopo ogni approvazione. Quando inizierà lo sviluppo, fornire istruzioni precise e sequenziali per effettuare le operazioni su GitHub direttamente da iPhone. Nessun codice applicativo prima della conclusione della progettazione.
 
@@ -292,7 +292,7 @@ Fonte: approvazione esplicita dell'utente di mockup, funzionalità e decisioni a
 | 09E | Replica record tra viaggi | APPROVATO · 31/31 AUTOMATICI SU CIASCUNA BASE · SAFARI/PWA PENDENTE |
 | 09F | Backup, ripristino e migrazione V1.0 | APPROVATO · 83/83 BROWSER + 16/16 ISOLATI · 50 MiB PASS · SAFARI/PWA PENDENTE |
 | 09G | Collaudo completo | AUTOMATICO APPROVATO 225/225 · IPHONE 14/14 DOPO RETEST (ESITI UTENTE) · IPAD PENDENTE |
-| 09H | Pubblicazione V2.0 | DA APPROVARE DOPO COLLAUDO |
+| 09H | Pubblicazione V2.0 | AUTORIZZATA · CI RELEASE E BACKUP PREVENTIVO DA VERIFICARE |
 
 ### 09B — Avvio sviluppo isolato (2.0.0-dev.1, APPROVATO)
 
@@ -435,3 +435,12 @@ Predisposto archivio ZIP separato per retest (senza alterare i PDF tramite event
 **Chiusura retest iPhone (18/12/2026):** all'invito a ripetere S11 con cinque PDF da 10 MiB ciascuno e il backup completo S12, l'utente conferma «Apposto test superati». Registrato esito positivo del retest S11/S12 e collaudo iPhone complessivo 14/14 sulla base dei risultati riferiti dall'utente. Il FAIL iniziale resta nello storico. Non è stato comunicato un risultato separato per l'opzionale file esatto da 15 MiB in Safari, né il messaggio d'errore originale; causa del primo FAIL non determinata. Il confine inclusivo del singolo file è confermato in verifica locale e regressioni automatiche; non si attribuisce un PASS nativo specifico non riportato. Nessun aumento limiti, cambio codice, schema o build; candidato 2.0.0-dev.5, 225/225 automatici invariati. iPad reale e aggiornamento in-place da V1 a V2 su Safari non eseguiti; l'importazione legacy e l'archivio isolato sono invece coperti dal collaudo iPhone riferito. 09H resta subordinato ad autorizzazione esplicita, backup preventivo locale e verifica post-rilascio; nessun deploy o modifica al ramo main né ai dati reali.
 
 - Revisione 0.9.10 (18/12/2026): chiuso collaudo iPhone 14/14 su conferma utente dopo retest, in attesa di decisione esplicita sul rilascio 09H. Nessun cambiamento applicativo.
+
+### 09H — Rilascio V2.0 (AUTORIZZATO, NON ANCORA PUBBLICATO)
+
+- 18/12/2026: utente approva 09G e autorizza espressamente la pubblicazione in produzione della V2.0, preservando tutti i dati e predisponendo le verifiche post-rilascio.
+- Base applicativa certificata `b549d3de832198bdf979d2448b904e44b2c1d9cd` (225/225 automatici, iPhone 14/14 dopo retest riferito). Verificato che la storia successiva su v2.0-documents fino ad `ae07caa4ba5be841ed259a6d72eb3c6c067a61a6` modifica solo documentazione. Ramo `v1.0-preserved` conserva la versione precedente `8b1ac3372e74fc99dea4650bd416a67f57b53c04` senza riscrivere la storia.
+- Release 2.0.0: dal candidato già approvato cambiano esclusivamente le stringhe versione in index.html e Impostazioni, il footer «Pack Manager · V2.0» e il nome della cache shell in sw.js, per aggiornamento PWA. Identità e scope manifestati, URL, icone, modello, nome database `pack-manager-data`, store `archive`, key `state`, migrazione transazionale additiva schema 1→3 e backup restano identici al candidato. Nessuna cancellazione di IndexedDB; cache shell precedente rimossa dal normale SW. Non rimuovere o reinstallare l'app.
+- Ripetere CI 09G integrale, con versione attesa esatta 2.0.0, sul commit di release in v2.0-documents; nessun deploy da workflow di collaudo. Test 09F/09G accettano PACK_EXPECTED_VERSION e mantengono default storico, workflow 09F e 09G fissati alla release. Non indebolire le asserzioni.
+- Prima della promozione di main confermare backup JSON V1 recente salvato localmente dall'utente nei dispositivi contenenti dati; non chiedere copia né pubblicarla. È impossibile verificarne il contenuto o salvarlo da remoto. Se mancante, attendere. Dopo CI verde e conferma backup, fast-forward non forzato su main solo se resta esattamente sul commit V1 previsto; verificare Pages. Nessun cambio origine/configurazione Pages.
+- Verifiche post-rilascio in `tests/release-09h.md`; controlli remoti su build/asset/manifest/Service Worker e checklist iPhone per dati reali, offline, aggiunta PDF sintetico e backup schema 3. iPad e migrazione in-place Safari non sono stati collaudati prima della release; quest'ultima va verificata sul dispositivo dopo backup. Non effettuare rollback diretto a codice V1 dopo che IndexedDB è migrato a 3 (V1 non legge schema/DB 3); conservare dati e backup V2, correggere in avanti oppure progettare recupero esplicito isolato. Nessuna produzione ancora modificata.

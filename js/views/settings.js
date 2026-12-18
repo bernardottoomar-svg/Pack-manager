@@ -88,6 +88,6 @@ export function settingsView(root,s){
  const deleteBtn=button('Elimina tutti i dati',()=>run('Preparazione backup preventivo…',async()=>deleteDialog(await readState(),current,status)),'danger-link');
  backup.append(exportBtn,importBtn,file,status,el('p',{className:'small'},'Il backup non viene caricato online. È un file JSON non cifrato, fino a 80 MiB.'));
  const danger=panel(heading('Gestione dati'),el('p',{},'La cancellazione è irreversibile senza un backup.'),deleteBtn);
- const info=panel(heading('Informazioni'),el('p',{},'Pack Manager · 2.0.0-dev.5'),el('p',{},'Schema dati 3 · Archivio IndexedDB'),el('p',{className:'small'},'La cancellazione dei dati del browser o la perdita del dispositivo può causare la perdita dell’archivio. Esegui backup manuali regolarmente.'),el('p',{},'Meteo e geocoding: ',el('a',{href:'https://open-meteo.com/',target:'_blank',rel:'noopener'},'Open-Meteo')));
+ const info=panel(heading('Informazioni'),el('p',{},'Pack Manager · 2.0.0'),el('p',{},'Schema dati 3 · Archivio IndexedDB'),el('p',{className:'small'},'La cancellazione dei dati del browser o la perdita del dispositivo può causare la perdita dell’archivio. Esegui backup manuali regolarmente.'),el('p',{},'Meteo e geocoding: ',el('a',{href:'https://open-meteo.com/',target:'_blank',rel:'noopener'},'Open-Meteo')));
  layout.append(stats,backup,danger,info);root.append(layout);
 }

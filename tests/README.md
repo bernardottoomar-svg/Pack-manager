@@ -1,5 +1,9 @@
 # Collaudo STEP 09
 
+## STEP 09H — release 2.0.0
+
+Ripetere suite integrale 09G sulla release (225 gruppi). Impostare `PACK_EXPECTED_VERSION=2.0.0` per i test 09F/09G/09D/09E; workflow fissati alla versione finale. I comandi 09G storici sotto usano i default del candidato dev.5. Vedi `release-09h.md` per gate backup, promozione, verifiche post-rilascio e recovery.
+
 ## STEP 09G – collaudo integrato e regressioni complete
 
 [CI definitiva 50032225374](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50032225374), commit `b549d3de832198bdf979d2448b904e44b2c1d9cd`: 225/225 gruppi PASS, di cui 209 browser reali Chromium e 16 verifiche logiche isolate. Workflow `.github/workflows/step-09g-tests.yml` con Ubuntu 24.04, Node 22, Playwright 1.51.1; solo ramo v2.0-documents, nessuna pubblicazione. App 2.0.0-dev.5 invariata. Preparare i cinque checkout indicati in 09F; dal checkout del candidato eseguire:

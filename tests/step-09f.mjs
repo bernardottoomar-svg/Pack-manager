@@ -56,7 +56,7 @@ function pass(name){console.log('PASS '+(++checks)+' '+name)}
 
  const legacySchema=(await state()).schemaVersion;if(legacySchema===3)await seedFiles();
  const before=await state(),oldBackup=await snap();pass('Baseline seeded, including shared PDF references on schema 3');
- copy(candidate);await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()});await page.waitForFunction(()=>document.querySelector('.eyebrow').textContent.includes('2.0.0-dev.5'),{},{timeout:20000});
+ copy(candidate);await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()});await page.waitForFunction(expected=>document.querySelector('.eyebrow').textContent.trim()==='PACK MANAGER · '+expected,process.env.PACK_EXPECTED_VERSION||'2.0.0-dev.5',{timeout:20000});
  const migrated={...before,schemaVersion:3,documentRecords:(before.documentRecords??[]).map(r=>({...r,attachmentIds:r.attachmentIds??[]})),documentFiles:before.documentFiles??[]};
  assert.deepEqual(await state(),migrated);pass('Update preserves all baseline collections, record IDs, Blob bytes and revision');
  assert.deepEqual(await normalized(oldBackup),{...migrated,revision:0});pass('Pre-upgrade backup remains importable without data loss');
