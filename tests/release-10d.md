@@ -8,7 +8,7 @@
 - [x] Base V2.0 preservata su v2.0-documents, V1 su v1.0-preserved. Stessi DB/versione 3, store, chiave, origine e identità PWA.
 - [x] [CI finale 50325718517](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50325718517) PASS 255/255 sul commit `445d3a1a3347e640fffaa5c44cf64ce52faf2f2d`, solo stringhe versione/cache cambiate rispetto al candidato.
 - [x] [Pubblicazione Pages 50326121789](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50326121789) SUCCESS sul commit `445d3a1a3347e640fffaa5c44cf64ce52faf2f2d`, fast-forward non forzato e origine invariata.
-- [ ] Smoke remoto read-only: bytes certificati, manifest e icone pubbliche, SW, palette e offline in profilo isolato.
+- [x] [Smoke remoto read-only 50326468075](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50326468075) 34/34 PASS: root e 27 asset SHA-256, manifest, icone PNG anonime HTTP 200 e precache, SW, palette e offline in profilo isolato. Apple touch pubblico HTTP 200 image/png e SHA-256 esatto verificato anche direttamente.
 
 ## Dopo la pubblicazione — iPhone reale (utente)
 
@@ -20,3 +20,5 @@
 6. Osservare icona Home: valigia magenta-viola, vecchia icona o lettera P; registrare esito separato. Non disinstallare per forzare l'aggiornamento. L'icona Home è gestita da iOS; un ritardo nel refresh non dimostra perdita dati.
 
 Se archivio mancante o errore: fermarsi, conservare backup, non cancellare dati o fare ripristino senza analisi. Correggere in avanti. Non pubblicare dati personali; nessuna azione remota sullo storage reale.
+
+**Stato:** pubblicazione e controlli remoti completati; tutti i controlli locali su iPhone restano da confermare. Nessuna attestazione di aggiornamento icona Home o preservazione effettiva del dispositivo reale senza conferma utente.
