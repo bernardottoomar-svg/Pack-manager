@@ -1,0 +1,35 @@
+name: Pack Manager - STEP 09H production read-only smoke
+
+on:
+  push:
+    branches:
+      - v2.0-documents
+    paths:
+      - '.github/workflows/step-09h-live.yml'
+      - 'tests/step-09h-live.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/v2.0-documents'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Playwright and Chromium
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pack-test" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/pack-test/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pack-test/node_modules" >> "$GITHUB_ENV"
+      - name: Verify live certified assets and offline PWA in isolated temporary profile
+        run: node tests/step-09h-live.mjs
