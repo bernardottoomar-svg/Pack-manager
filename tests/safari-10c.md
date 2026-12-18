@@ -14,7 +14,7 @@ Aprire /candidate/ in Safari normale. Verificare versione 2.1.0-dev.1 e risorse 
 
 | ID | Verifica | Stato |
 |---|---|---|
-| A01 | Installazione, versione, nuova icona, quattro tab | PENDENTE |
+| A01 | Installazione, versione, nuova icona, quattro tab | FAIL parziale: P viola sulla Home, altri requisiti non ancora riferiti; diagnosi in corso |
 | A02 | Tema coordinato, leggibilità, progressi e selezioni | PENDENTE |
 | A03 | Importazione fixture schema 3, dashboard e conteggi | PENDENTE |
 | A04 | Bagagli, outfit, template e picklist | PENDENTE |
@@ -37,3 +37,8 @@ Inviare gli esiti A01–A08 e B01 dal pulsante copia della checklist. Solo dopo 
 ## Evidenza predisposizione
 
 Site privato owner-only, deploy SUCCESS, source `a2902c463a4e70d9e48658f289aeffbc67682f86`. 27 file runtime candidati verificati contro il commit certificato e 22 base V2.0, 55 file di deployment verificati. Nessun dato personale. Nessun PASS nativo attribuito; il collaudo effettivo spetta all'utente su dispositivo reale.
+
+
+### Diagnosi A01 — indicazione utente 18/12
+
+P viola sulla schermata Home, invece della valigia. File Apple touch PNG esatto 180x180 e manifest corretti e serviti HTTP 200 in sessione autenticata; accesso anonimo 401. Il PNG identico è pubblico e raggiungibile HTTP 200 sulla URL raw immutabile GitHub del commit certificato. Possibile fetch nativo senza sessione, non ancora dimostrato. [Prova icona separata](https://pack-manager-collaudo-v21-iphone.feymangrove8.chatgpt.site/icon-check/) non accede ad archivio né usa SW. Aprire Safari normale, verificare immagine valigia, aggiungere alla Home come PM Icon TEST, segnalare valigia o lettera. Non rimuovere PWA reale o PWA TEST esistenti. Non si autorizza 10D né si attribuiscono PASS nativi prima del retest.
