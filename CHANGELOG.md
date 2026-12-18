@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.1.0 — STEP 10D (preparazione release)
+- 10C chiuso con riserva su autorizzazione esplicita dell'utente; confermato backup JSON aggiornato V2.0. A01 anomalia icona in TEST, restante collaudo manuale e iPad non eseguiti. Release deriva dalla build candidata 255/255, solo stringhe versione/cache aggiornate, CI finale pendente.
+
 ## 2.1.0-dev.1 — STEP 10B (ramo v2.1-family-theme)
 - STEP 10A e STEP 10B approvati integralmente; STEP 10C avviato con banco prova privato, esiti nativi pendenti. Palette Manager coordinata a Meal Prep Manager, nuova icona valigia/gradiente, manifest colori e risorse PWA versionate.
 - Funzioni, identità PWA, schema 3 e database invariati. Solo stile/asset/stringhe versione; nessuna pubblicazione.

@@ -42,3 +42,6 @@ Site privato owner-only, deploy SUCCESS, source `a2902c463a4e70d9e48658f289aeffb
 ### Diagnosi A01 — indicazione utente 18/12
 
 P viola sulla schermata Home, invece della valigia. File Apple touch PNG esatto 180x180 e manifest corretti e serviti HTTP 200 in sessione autenticata; accesso anonimo 401. Il PNG identico è pubblico e raggiungibile HTTP 200 sulla URL raw immutabile GitHub del commit certificato. Possibile fetch nativo senza sessione, non ancora dimostrato. [Prova icona separata](https://pack-manager-collaudo-v21-iphone.feymangrove8.chatgpt.site/icon-check/) non accede ad archivio né usa SW. Aprire Safari normale, verificare immagine valigia, aggiungere alla Home come PM Icon TEST, segnalare valigia o lettera. Non rimuovere PWA reale o PWA TEST esistenti. Non si autorizza 10D né si attribuiscono PASS nativi prima del retest.
+
+
+**Chiusura con riserva (18/12/2026):** utente conferma backup aggiornato V2.0, approva esplicitamente la chiusura 10C con riserva e autorizza 10D. A01 anomalia icona Home non risolta nativamente; B e rimanenti A/iPad non eseguiti. Non attribuire PASS non riferiti. Non aggiornare /upgrade/ del sito TEST; procedere con release certificata dopo CI e verifiche di sicurezza, come in `tests/release-10d.md`.

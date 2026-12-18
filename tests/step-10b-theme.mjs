@@ -11,7 +11,7 @@ const server=createServer((req,res)=>{try{let p=resolve(root,'.'+decodeURICompon
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 let browser,checks=0;
 const pass=name=>console.log('PASS '+(++checks)+' '+name);
-const version='2.1.0-dev.1';
+const version='2.1.0';
 const rgb=h=>'rgb('+h.match(/../g).map(x=>parseInt(x,16)).join(', ')+')';
 const light=h=>h.match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
 const ratio=(a,b)=>(Math.max(light(a),light(b))+.05)/(Math.min(light(a),light(b))+.05);
@@ -37,7 +37,7 @@ try {
  const icons=[...m.icons,{src:await page.locator('link[rel=apple-touch-icon]').getAttribute('href'),sizes:'180x180',purpose:'apple'}];
  assert.equal(icons.length,4);assert.deepEqual(icons.map(x=>x.purpose),['any','any','maskable','apple']);
  for(const icon of icons){const n=Number(icon.sizes.split('x')[0]);assert.match(icon.src,/-v21\.png$/);const bytes=readFileSync(resolve(root,icon.src));assert.equal(bytes.readUInt32BE(16),n);assert.equal(bytes.readUInt32BE(20),n);}
- const decoded=await page.evaluate(async icons=>{const cache=await caches.open('pack-manager-shell-2.1.0-dev.1');return Promise.all(icons.map(async i=>{const response=await cache.match(i.src);if(!response)throw Error('Not precached '+i.src);const image=await createImageBitmap(await response.blob());const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);const data=ctx.getImageData(0,0,image.width,image.height).data;let opaque=true,white=0,outside=0;for(let y=0;y<image.height;y++)for(let x=0;x<image.width;x++){const k=(y*image.width+x)*4;if(data[k+3]!==255)opaque=false;if(data[k]>245&&data[k+1]>245&&data[k+2]>245&&data[k+3]>245){white++;if(Math.hypot(x-image.width/2,y-image.height/2)>image.width*.4)outside++}}return{width:image.width,height:image.height,opaque,white,outside}}))},icons);
+ const decoded=await page.evaluate(async icons=>{const cache=await caches.open('pack-manager-shell-2.1.0');return Promise.all(icons.map(async i=>{const response=await cache.match(i.src);if(!response)throw Error('Not precached '+i.src);const image=await createImageBitmap(await response.blob());const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);const data=ctx.getImageData(0,0,image.width,image.height).data;let opaque=true,white=0,outside=0;for(let y=0;y<image.height;y++)for(let x=0;x<image.width;x++){const k=(y*image.width+x)*4;if(data[k+3]!==255)opaque=false;if(data[k]>245&&data[k+1]>245&&data[k+2]>245&&data[k+3]>245){white++;if(Math.hypot(x-image.width/2,y-image.height/2)>image.width*.4)outside++}}return{width:image.width,height:image.height,opaque,white,outside}}))},icons);
  for(let i=0;i<icons.length;i++){assert.equal(decoded[i].width,Number(icons[i].sizes.split('x')[0]));assert.ok(decoded[i].white>100)}
  assert.ok(decoded[2].opaque&&decoded[2].outside===0,'maskable safe circle');assert.ok(decoded[3].opaque,'Apple touch full bleed');pass('Four actual PNG variants decode from precache; opaque maskable and Apple icon, white pictogram within safe circle');
  for(const [a,b] of [['C00090','FFFFFF'],['6420D1','F1E3FF'],['B00082','F1E3FF'],['685875','F8F5FC'],['241536','F8F5FC'],['FFFFFF','7928FF'],['FFFFFF','A021D1'],['B42342','FFFFFF'],['991B33','FFF0F4']])assert.ok(ratio(a,b)>=4.5,a+'/'+b);pass('Nine key foreground/background pairs meet 4.5:1');

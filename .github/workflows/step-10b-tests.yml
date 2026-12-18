@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      PACK_EXPECTED_VERSION: '2.1.0-dev.1'
+      PACK_EXPECTED_VERSION: '2.1.0'
     steps:
       - name: Checkout development branch
         uses: actions/checkout@v4
@@ -72,15 +72,15 @@ jobs:
         run: node tests/step-09f.mjs "$RUNNER_TEMP/pack-09e"
       - name: PDF regressions on current candidate - baseline V1
         env:
-          PACK_EXPECTED_VERSION: '2.1.0-dev.1'
+          PACK_EXPECTED_VERSION: '2.1.0'
         run: node tests/step-09d.mjs "$RUNNER_TEMP/pack-v1"
       - name: PDF regressions on current candidate - baseline 09C
         env:
-          PACK_EXPECTED_VERSION: '2.1.0-dev.1'
+          PACK_EXPECTED_VERSION: '2.1.0'
         run: node tests/step-09d.mjs "$RUNNER_TEMP/pack-09c"
       - name: Replication regressions on current candidate - baseline 09D
         env:
-          PACK_EXPECTED_VERSION: '2.1.0-dev.1'
+          PACK_EXPECTED_VERSION: '2.1.0'
         run: node tests/step-09e.mjs "$RUNNER_TEMP/pack-09d"
       - name: Exact production 2.0.0 baseline (isolated worktree)
         run: git worktree add --detach "$RUNNER_TEMP/pack-2.0" 074fdc1c30ea8e516aff52543cc52b757f0cbe8d
