@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2.1.0-dev.1 — STEP 10B (ramo v2.1-family-theme)
-- STEP 10A approvato integralmente. Palette Manager coordinata a Meal Prep Manager, nuova icona valigia/gradiente, manifest colori e risorse PWA versionate.
+- STEP 10A e STEP 10B approvati integralmente; STEP 10C avviato con banco prova privato, esiti nativi pendenti. Palette Manager coordinata a Meal Prep Manager, nuova icona valigia/gradiente, manifest colori e risorse PWA versionate.
 - Funzioni, identità PWA, schema 3 e database invariati. Solo stile/asset/stringhe versione; nessuna pubblicazione.
 - 73/73 verifiche locali PASS (27 integrate, 16 isolate, 19 upgrade V2.0.0 e 50 MiB, 11 visuali/PWA); [CI completa 255/255 PASS](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50286427680); collaudo Safari/PWA reale pendente.
 

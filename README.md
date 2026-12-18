@@ -1,6 +1,6 @@
 # Pack Manager
 
-**Ramo sviluppo 2.1.0-dev.1 (STEP 10B, non pubblicato):** palette/icone coordinate con Meal Prep Manager; mantenuti dati, schema 3, funzionalità, manifest ID/scope/start_url. 73/73 verifiche locali PASS; [CI completa 255/255 PASS](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50286427680); collaudo Safari/PWA reale pendente. In produzione resta 2.0.0.
+**Ramo sviluppo 2.1.0-dev.1 (STEP 10B, non pubblicato):** palette/icone coordinate con Meal Prep Manager; mantenuti dati, schema 3, funzionalità, manifest ID/scope/start_url. 73/73 verifiche locali PASS; [CI completa 255/255 PASS](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50286427680); 10B approvato; 10C avviato, [collaudo privato iPhone](https://pack-manager-collaudo-v21-iphone.feymangrove8.chatgpt.site/) predisposto, esiti nativi pendenti. In produzione resta 2.0.0.
 
 **Pack Manager 2.0.0 – STEP 09H, pubblicato il 18/12/2026.** [Apri l'app](https://bernardottoomar-svg.github.io/Pack-manager/). CI release 225/225 PASS, backup preventivo confermato, [post-rilascio remoto 27/27](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50282067741). Base V1.0 conservata su `v1.0-preserved`.
 

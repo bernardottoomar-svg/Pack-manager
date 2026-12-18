@@ -12,3 +12,6 @@ Candidato 2.1.0-dev.1 sul ramo v2.1-family-theme. Non pubblicare su GitHub Pages
 ## Collaudo nativo successivo (10C)
 
 Predisporre una PWA di test su origine distinta; non caricare dati reali, usare un archivio sintetico schema 3. Confrontare icona e tema con Meal Prep Manager, quattro tab, dashboard, bagagli/outfit, template, documenti incluse finestre PDF e impostazioni. Controllare leggibilità, iPhone verticale/orizzontale, iPad reale se disponibile, offline, integrità e backup. Verificare installazione pulita e aggiornamento della stessa PWA di test, senza disinstallare quella di produzione. Safari può continuare a mostrare l'icona precedente: l'aggiornamento dei file non garantisce il refresh nativo dell'icona già installata. Non cancellare cache/dati o forzare reinstallazione. Produzione solo con approvazione esplicita e backup confermato.
+
+
+**STEP 10C avviato (18/12/2026):** 10B approvato. Banco prova privato predisposto: [Collaudo V2.1](https://pack-manager-collaudo-v21-iphone.feymangrove8.chatgpt.site/). Vedi `tests/safari-10c.md` per fasi A e B. Tutti gli esiti nativi restano pendenti; main e produzione invariati.
