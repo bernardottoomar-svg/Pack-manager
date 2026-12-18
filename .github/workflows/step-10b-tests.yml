@@ -1,0 +1,92 @@
+name: Pack Manager - STEP 10B family theme regression
+
+on:
+  push:
+    branches:
+      - v2.1-family-theme
+    paths:
+      - '.github/workflows/step-10b-tests.yml'
+      - 'tests/step-10b-theme.mjs'
+      - 'tests/step-09g.mjs'
+      - 'tests/step-09d.mjs'
+      - 'tests/step-09e.mjs'
+      - 'tests/step-09f*.mjs'
+      - 'js/**'
+      - 'css/**'
+      - 'index.html'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+      - 'assets/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.ref == 'refs/heads/v2.1-family-theme'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PACK_EXPECTED_VERSION: '2.1.0-dev.1'
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Playwright and Chromium
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pack-test" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/pack-test/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pack-test/node_modules" >> "$GITHUB_ENV"
+      - name: Fresh install - complete cross-module user journey
+        run: node tests/step-09g.mjs
+      - name: Logic checks (mocked platform APIs)
+        run: node tests/step-09f-logic.mjs
+      - name: Prepare exact historical checkouts
+        shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/pack-v1" 8b1ac3372e74fc99dea4650bd416a67f57b53c04
+          git worktree add --detach "$RUNNER_TEMP/pack-09b" b484c2bedb662f42f147eb778ea1ff27b960b5cc
+          git worktree add --detach "$RUNNER_TEMP/pack-09c" 9fe2f0b4b8e2d5112d3aecafdd4aa6697550419b
+          git worktree add --detach "$RUNNER_TEMP/pack-09d" a041a3427d6db933caf6e2152e2adcc7b0e41450
+          git worktree add --detach "$RUNNER_TEMP/pack-09e" 345d4c0fba0034fd17d69705cdfffc706e4d3430
+      - name: Browser tests - migration from V1
+        run: node tests/step-09f.mjs "$RUNNER_TEMP/pack-v1"
+      - name: Browser tests - migration from 09B
+        run: node tests/step-09f.mjs "$RUNNER_TEMP/pack-09b"
+      - name: Browser tests - migration from 09C
+        run: node tests/step-09f.mjs "$RUNNER_TEMP/pack-09c"
+      - name: Browser tests - migration from 09D
+        run: node tests/step-09f.mjs "$RUNNER_TEMP/pack-09d"
+      - name: Browser tests - migration from 09E and 50 MiB PDF archive
+        env:
+          PACK_LARGE: '1'
+        run: node tests/step-09f.mjs "$RUNNER_TEMP/pack-09e"
+      - name: PDF regressions on current candidate - baseline V1
+        env:
+          PACK_EXPECTED_VERSION: '2.1.0-dev.1'
+        run: node tests/step-09d.mjs "$RUNNER_TEMP/pack-v1"
+      - name: PDF regressions on current candidate - baseline 09C
+        env:
+          PACK_EXPECTED_VERSION: '2.1.0-dev.1'
+        run: node tests/step-09d.mjs "$RUNNER_TEMP/pack-09c"
+      - name: Replication regressions on current candidate - baseline 09D
+        env:
+          PACK_EXPECTED_VERSION: '2.1.0-dev.1'
+        run: node tests/step-09e.mjs "$RUNNER_TEMP/pack-09d"
+      - name: Exact production 2.0.0 baseline (isolated worktree)
+        run: git worktree add --detach "$RUNNER_TEMP/pack-2.0" 074fdc1c30ea8e516aff52543cc52b757f0cbe8d
+      - name: Upgrade from production 2.0.0 with 50 MiB roundtrip
+        env:
+          PACK_LARGE: '1'
+        run: node tests/step-09f.mjs "$RUNNER_TEMP/pack-2.0"
+      - name: Family theme visual and PWA assets
+        run: node tests/step-10b-theme.mjs

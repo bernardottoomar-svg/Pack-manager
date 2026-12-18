@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0-dev.1 — STEP 10B (ramo v2.1-family-theme)
+- STEP 10A approvato integralmente. Palette Manager coordinata a Meal Prep Manager, nuova icona valigia/gradiente, manifest colori e risorse PWA versionate.
+- Funzioni, identità PWA, schema 3 e database invariati. Solo stile/asset/stringhe versione; nessuna pubblicazione.
+- 73/73 verifiche locali PASS (27 integrate, 16 isolate, 19 upgrade V2.0.0 e 50 MiB, 11 visuali/PWA); CI completa e collaudo Safari/PWA reale pendenti.
+
 ## 2.0.0 — 18/12/2026 (STEP 09H)
 - 09G approvato, 225/225 automatici e 14/14 iPhone dopo retest riferito dall'utente; iPad e aggiornamento in-place Safari pendenti.
 - Promozione del candidato 2.0.0-dev.5 senza modifiche funzionali: versione/cache 2.0.0 e footer definitivo. Migrazione e backup schema 3 invariati, stessa identità PWA e database. Preservata base V1 sul ramo v1.0-preserved.

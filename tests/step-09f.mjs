@@ -5,11 +5,11 @@ import {resolve,join,extname,sep} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
-// Run against a local checkout of the V1.0, 09B, 09C, 09D or 09E baseline. Never against production.
+// Run against a local checkout of V1.0, 09B–09E or the certified 2.0.0 baseline. Never against production.
 const candidate=fileURLToPath(new URL('../',import.meta.url));
 if(!process.argv[2])throw Error('Usage: node tests/step-09f.mjs /path/to/baseline');
 const baseline=resolve(process.argv[2]);
-if(!/1\.0\.0-rc\.1|2\.0\.0-dev\.[1234]/.test(readFileSync(join(baseline,'index.html'),'utf8')))throw Error('V1, 09B, 09C, 09D or 09E baseline required');
+if(!/PACK MANAGER · (?:1\.0\.0-rc\.1|2\.0\.0-dev\.[1234]|2\.0\.0)<\/span>/.test(readFileSync(join(baseline,'index.html'),'utf8')))throw Error('V1, 09B–09E or exact 2.0.0 baseline required');
 const preview=mkdtempSync(join(tmpdir(),'pack-09f-'));
 const copy=source=>cpSync(source,preview,{recursive:true,filter:path=>!path.split(sep).includes('.git')&&!path.split(sep).includes('node_modules')});
 copy(baseline);

@@ -1,0 +1,58 @@
+import {createRequire} from 'node:module';
+import {readFileSync,statSync,mkdirSync} from 'node:fs';
+import {createServer} from 'node:http';
+import {resolve,join,extname,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const root=resolve(fileURLToPath(new URL('../',import.meta.url)));
+const mime={'.html':'text/html;charset=utf-8','.js':'text/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.png':'image/png','.webmanifest':'application/manifest+json'};
+const server=createServer((req,res)=>{try{let p=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname));if(p!==root&&!p.startsWith(root.endsWith(sep)?root:root+sep))throw Error('Invalid path');if(statSync(p).isDirectory())p=join(p,'index.html');res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream','Cache-Control':'no-store'});res.end(readFileSync(p))}catch{res.writeHead(404);res.end()}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+let browser,checks=0;
+const pass=name=>console.log('PASS '+(++checks)+' '+name);
+const version='2.1.0-dev.1';
+const rgb=h=>'rgb('+h.match(/../g).map(x=>parseInt(x,16)).join(', ')+')';
+const light=h=>h.match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+const ratio=(a,b)=>(Math.max(light(a),light(b))+.05)/(Math.min(light(a),light(b))+.05);
+const A='00000000-0000-4000-8000-000000000001',B='00000000-0000-4000-8000-000000000002',C='00000000-0000-4000-8000-000000000003',R='00000000-0000-4000-8000-000000000004',T='00000000-0000-4000-8000-000000000005';
+try {
+ browser=await chromium.launch(process.env.PACK_CHROMIUM?{executablePath:process.env.PACK_CHROMIUM}:{});
+ const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+ const page=await context.newPage();page.setDefaultTimeout(10000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const url='http://127.0.0.1:'+server.address().port+'/';
+ const style=(selector,prop)=>page.locator(selector).first().evaluate((el,p)=>getComputedStyle(el)[p],prop);
+ const expectColor=async(sel,prop,color)=>assert.equal(await style(sel,prop),rgb(color),sel+' '+prop);
+ const go=async(hash,selector)=>{await page.goto(url+'#'+hash);await page.locator(selector).first().waitFor()};
+ const shot=async n=>{if(process.env.PACK_THEME_SHOTS){mkdirSync(process.env.PACK_THEME_SHOTS,{recursive:true});await page.screenshot({path:join(process.env.PACK_THEME_SHOTS,n+'.png'),fullPage:true})}};
+ const noOverflow=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal page overflow');
+ await page.goto(url);
+ await page.getByText('Non hai ancora viaggi programmati.').waitFor();
+ await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
+ await page.reload();await page.getByText('Non hai ancora viaggi programmati.').waitFor();
+ assert.equal((await page.locator('.eyebrow').textContent()).trim(),'PACK MANAGER · '+version);
+ const m=await page.evaluate(async()=>await(await fetch('./manifest.webmanifest')).json());
+ for(const [k,v] of Object.entries({id:'./',name:'Pack Manager',short_name:'Pack Manager',lang:'it',start_url:'./',scope:'./',display:'standalone',background_color:'#F8F5FC',theme_color:'#F8F5FC'}))assert.equal(m[k],v,k);
+ assert.equal(await page.locator('meta[name=theme-color]').getAttribute('content'),'#F8F5FC');pass('Manifest identity unchanged, coordinated chrome and version');
+ const icons=[...m.icons,{src:await page.locator('link[rel=apple-touch-icon]').getAttribute('href'),sizes:'180x180',purpose:'apple'}];
+ assert.equal(icons.length,4);assert.deepEqual(icons.map(x=>x.purpose),['any','any','maskable','apple']);
+ for(const icon of icons){const n=Number(icon.sizes.split('x')[0]);assert.match(icon.src,/-v21\.png$/);const bytes=readFileSync(resolve(root,icon.src));assert.equal(bytes.readUInt32BE(16),n);assert.equal(bytes.readUInt32BE(20),n);}
+ const decoded=await page.evaluate(async icons=>{const cache=await caches.open('pack-manager-shell-2.1.0-dev.1');return Promise.all(icons.map(async i=>{const response=await cache.match(i.src);if(!response)throw Error('Not precached '+i.src);const image=await createImageBitmap(await response.blob());const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);const data=ctx.getImageData(0,0,image.width,image.height).data;let opaque=true,white=0,outside=0;for(let y=0;y<image.height;y++)for(let x=0;x<image.width;x++){const k=(y*image.width+x)*4;if(data[k+3]!==255)opaque=false;if(data[k]>245&&data[k+1]>245&&data[k+2]>245&&data[k+3]>245){white++;if(Math.hypot(x-image.width/2,y-image.height/2)>image.width*.4)outside++}}return{width:image.width,height:image.height,opaque,white,outside}}))},icons);
+ for(let i=0;i<icons.length;i++){assert.equal(decoded[i].width,Number(icons[i].sizes.split('x')[0]));assert.ok(decoded[i].white>100)}
+ assert.ok(decoded[2].opaque&&decoded[2].outside===0,'maskable safe circle');assert.ok(decoded[3].opaque,'Apple touch full bleed');pass('Four actual PNG variants decode from precache; opaque maskable and Apple icon, white pictogram within safe circle');
+ for(const [a,b] of [['C00090','FFFFFF'],['6420D1','F1E3FF'],['B00082','F1E3FF'],['685875','F8F5FC'],['241536','F8F5FC'],['FFFFFF','7928FF'],['FFFFFF','A021D1'],['B42342','FFFFFF'],['991B33','FFF0F4']])assert.ok(ratio(a,b)>=4.5,a+'/'+b);pass('Nine key foreground/background pairs meet 4.5:1');
+ await expectColor('body','backgroundColor','F8F5FC');await expectColor('.primary','backgroundColor','C00090');await expectColor('.primary','color','FFFFFF');await expectColor('nav a[aria-current=page]','color','B00082');await expectColor('nav a[aria-current=page]','backgroundColor','F1E3FF');pass('Computed home UI uses exact family action and navigation colors');
+ await page.evaluate(async({A,B,C,R,T})=>{const {mutateState}=await import('./js/db.js');const dt=d=>{const a=new Date();a.setDate(a.getDate()+d);return [a.getFullYear(),String(a.getMonth()+1).padStart(2,'0'),String(a.getDate()).padStart(2,'0')].join('-')};await mutateState(s=>{s.trips.push({id:A,name:'Viaggio dimostrativo',startDate:dt(3),endDate:dt(10),destinations:[{id:crypto.randomUUID(),name:'Tokyo'}]});s.containers.push({id:B,tripId:A,type:'hold23',name:'Valigia',weightKg:12,limitKg:23},{id:C,tripId:A,type:'outfit',name:'Outfit',weightKg:null,limitKg:null});s.items.push({id:crypto.randomUUID(),containerId:B,name:'Maglietta',categoryId:'base-0',quantity:1,prepared:true});s.templates.push({id:T,name:'Template demo',items:[{id:crypto.randomUUID(),name:'Maglietta',categoryId:'base-0',quantity:1}]});s.documentRecords.push({id:R,tripId:A,categoryId:'transport',name:'Biglietto di prova',description:'Dati sintetici',attachmentIds:[]})})},{A,B,C,R,T});
+ const state=()=>page.evaluate(async()=>await (await import('./js/db.js')).readState());const before=await state();
+ await page.reload();await page.locator('.hero.trip-card').waitFor();
+ assert.match(await style('.hero','backgroundImage'),/rgb\(121, 40, 255\).*rgb\(160, 33, 209\)/);
+ await expectColor('.hero p','color','FFFFFF');await expectColor('.hero-button','backgroundColor','FFFFFF');await noOverflow();await shot('10b-viaggi');pass('Trip hero uses coordinated gradient and readable text/CTA');
+ await go('viaggio/'+A,'.hero');await noOverflow();await shot('10b-dashboard');
+ await go('bagaglio/'+B,'.item-row');await expectColor('.item-row input','accentColor','C00090');await expectColor('.filter-active','backgroundColor','C00090');await expectColor('.filter-active','color','FFFFFF');await expectColor('.category-group>summary','backgroundColor','F1E3FF');await noOverflow();await shot('10b-bagagli');pass('Bag lists, filters, progress and completed-item accent');
+ await go('bagaglio/'+C,'.outfit-hero');await expectColor('.outfit-hero','backgroundColor','F1E3FF');await expectColor('.outfit-hero p','color','6420D1');await noOverflow();pass('Outfit hero retains distinct light theme');
+ await go('documenti/'+A,'.document-category');await expectColor('.document-stats span','color','FFFFFF');await page.locator('[data-category=transport]>summary').click();await expectColor('[data-category=transport]>summary','backgroundColor','F1E3FF');await page.getByText('Biglietto di prova',{exact:true}).click();await page.locator('dialog[open]').waitFor();await expectColor('dialog[open]','backgroundColor','F8F5FC');await expectColor('dialog[open] textarea','backgroundColor','FFFFFF');await expectColor('dialog[open] .primary','backgroundColor','C00090');await shot('10b-documento');await page.locator('dialog[open]').getByRole('button',{name:'Chiudi',exact:true}).click();await noOverflow();await shot('10b-documenti');pass('Document categories, record/PDF dialog and input styles');
+ await go('template/'+T,'.template-layout');await noOverflow();await shot('10b-template');await go('impostazioni','.settings-layout');await page.getByText('Pack Manager · '+version,{exact:true}).waitFor();await expectColor('.danger-link','color','B42342');await expectColor('.panel','backgroundColor','FFFFFF');await noOverflow();await shot('10b-impostazioni');pass('Template and settings share theme, destructive action remains distinct');
+ for(const width of [320,390,1024]){await page.setViewportSize({width,height:844});for(const [hash,sel] of [['viaggi','.trip-card'],['documenti/'+A,'.document-category'],['bagaglio/'+B,'.item-row'],['template/'+T,'.template-layout'],['impostazioni','.settings-layout']]){await go(hash,sel);await noOverflow()}if(width===1024){await go('documenti/'+A,'.document-category');await shot('10b-ipad-documenti')}}pass('Five views at 320, 390 and 1024 px without page overflow');
+ await context.setOffline(true);await page.reload();await page.locator('.document-category').first().waitFor();await expectColor('body','backgroundColor','F8F5FC');assert.deepEqual(await state(),before);assert.deepEqual(errors,[]);await context.close();pass('Offline themed shell and identical archive/revision after navigation, no uncaught errors');
+ console.log('TOTAL '+checks+' PASS');
+}finally{await browser?.close();await new Promise(r=>server.close(r))}

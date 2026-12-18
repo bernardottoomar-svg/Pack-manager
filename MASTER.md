@@ -1,11 +1,11 @@
 # PACK MANAGER — MASTER.md
 
-**Revisione:** 0.9.15 — 18 dicembre 2026
+**Revisione:** 0.10.0 — 18 dicembre 2026
 
 **Versione in produzione:** V2.0.0 (18 dicembre 2026)
 **Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D approvato (iPhone 15/15); STEP 08E approvato (23/23 e correzioni UX confermate); STEP 08F approvato (24/24); STEP 08G approvato dall’utente; STEP 08H candidato al rilascio, collaudo finale pendente.  
 **Identità:** Pack Manager integra le funzioni documentali Travel Pocket nella V2.0. Il progetto Travel Pocket separato resta invariato; la base V1.0 è preservata sul ramo v1.0-preserved.
-**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B APPROVATO sulla base dei 15/15 test automatici, collaudo Safari/PWA reale pendente; 09C APPROVATO sulla base dei 58 test automatici, collaudo reale pendente; 09D APPROVATO sulla base dei 102 test automatici, collaudo Safari/PWA reale pendente; 09E APPROVATO sulla base delle 124 esecuzioni automatiche, collaudo Safari/PWA reale pendente; 09F APPROVATO (83/83 test browser reali, 16/16 verifiche isolate, 50 MiB PASS); 09G APPROVATO SUL COLLAUDO AUTOMATICO (209/209 browser reali + 16/16 isolati = 225/225); collaudo iPhone 14/14 dichiarato dall'utente dopo retest S11/S12; iPad pendente; 09H COMPLETATO su iPhone, V2.0.0 certificata 225/225, backup V1 confermato, post-rilascio remoto 27/27, verifiche utente iPhone 5/5 e conservazione dati confermata dall'utente. iPad reale pendente. STEP 10A — identità grafica coordinata Meal Prep Manager: richiesta utente, PROPOSTA DA APPROVARE.
+**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B APPROVATO sulla base dei 15/15 test automatici, collaudo Safari/PWA reale pendente; 09C APPROVATO sulla base dei 58 test automatici, collaudo reale pendente; 09D APPROVATO sulla base dei 102 test automatici, collaudo Safari/PWA reale pendente; 09E APPROVATO sulla base delle 124 esecuzioni automatiche, collaudo Safari/PWA reale pendente; 09F APPROVATO (83/83 test browser reali, 16/16 verifiche isolate, 50 MiB PASS); 09G APPROVATO SUL COLLAUDO AUTOMATICO (209/209 browser reali + 16/16 isolati = 225/225); collaudo iPhone 14/14 dichiarato dall'utente dopo retest S11/S12; iPad pendente; 09H COMPLETATO su iPhone, V2.0.0 certificata 225/225, backup V1 confermato, post-rilascio remoto 27/27, verifiche utente iPhone 5/5 e conservazione dati confermata dall'utente. iPad reale pendente. STEP 10A APPROVATO integralmente; STEP 10B IMPLEMENTATO sul ramo v2.1-family-theme (2.1.0-dev.1), 73/73 verifiche locali PASS; CI completa e collaudo Safari/PWA isolato pendenti. Produzione V2.0.0 invariata.
 
 ## 1. Obiettivo e principi
 
@@ -125,7 +125,7 @@ Armadio virtuale, catalogo autogenerato, bucato, calibratura automatica delle qu
 | 07 | Impostazioni | APPROVATO |
 | 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C APPROVATO; 08D APPROVATO; 08E APPROVATO; 08F APPROVATO; 08G APPROVATO; 08H IN COLLAUDO |
 | 09 | V2.0 – Integrazione documentale | 09A APPROVATO; 09B APPROVATO (15/15 AUTOMATICI; SAFARI/PWA PENDENTE); 09C APPROVATO (29/29 × 2 BASI; SAFARI/PWA PENDENTE); 09D APPROVATO (34/34 × 3 BASI; SAFARI/PWA PENDENTE); 09E APPROVATO (31/31 × 4 BASI; SAFARI/PWA PENDENTE); 09F APPROVATO (83/83 BROWSER + 16/16 ISOLATI; SAFARI/PWA PENDENTE); 09G APPROVATO SU 225/225 AUTOMATICI; IPHONE 14/14 DOPO RETEST (ESITI UTENTE); IPAD PENDENTE; 09H COMPLETATO SU IPHONE — CI PASS 225/225; BACKUP CONFERMATO; POST-RILASCIO REMOTO 27/27; POST-RILASCIO LOCALE 5/5 RIFERITO DALL'UTENTE; IPAD PENDENTE |
-| 10 | Identità grafica famiglia Manager | 10A PROPOSTA DA APPROVARE; nessuna modifica applicativa |
+| 10 | Identità grafica famiglia Manager | 10A APPROVATO; 10B IMPLEMENTATO su ramo separato, 73/73 locali; CI completa e collaudo isolato pendenti |
 
 Ogni step termina con CTA esplicite per approvare, modificare o passare allo step successivo. Aggiornare il MASTER dopo ogni approvazione. Quando inizierà lo sviluppo, fornire istruzioni precise e sequenziali per effettuare le operazioni su GitHub direttamente da iPhone. Nessun codice applicativo prima della conclusione della progettazione.
 
@@ -461,7 +461,7 @@ Lo STEP 09H ha completato pubblicazione e controlli remoti. Resta la verifica po
 
 **Chiusura ufficiale STEP 09H (18/12/2026):** l'utente conferma esplicitamente tutti i cinque controlli post-rilascio su iPhone, il funzionamento corretto di Pack Manager V2.0 e la presenza di tutti i propri dati. Esiti registrati come riferiti dall'utente: versione 2.0.0, dati precedenti conservati (viaggi, bagagli, spunte e template), accesso Documenti, consultazione offline e nuovo backup JSON V2 salvato. Migrazione in-place della PWA originale su iPhone confermata tramite esito utente (non osservata direttamente dall'assistente). STEP 09H CHIUSO su iPhone; 225/225 automatici, 14/14 iPhone staging, 27/27 remoto, 5/5 post-rilascio utente. Restano separati il collaudo iPad reale e il riscontro nativo specifico per il singolo PDF esatto 15 MiB. Nessuna modifica applicativa o ai dati. Revisione 0.9.15.
 
-## STEP 10A — Proposta identità grafica coordinata (DA APPROVARE)
+## STEP 10A — Identità grafica coordinata (APPROVATO)
 
 Richiesta del 18/12/2026: rendere Pack Manager riconoscibile come parte della stessa collana di Meal Prep Manager, coordinando palette interna e icona. Riferimento letto nel repository `bernardottoomar-svg/meal-prep-manager` (main, `src/style.css`, `public/icons/icon.svg`, `public/manifest.webmanifest`).
 
@@ -470,4 +470,15 @@ Richiesta del 18/12/2026: rendere Pack Manager riconoscibile come parte della st
 - Solo redesign visivo dopo approvazione: applicare palette a Viaggi, Documenti, Template, Impostazioni, bagagli, progressi, modali, navigazione e stati; conservare layout responsive, funzioni, struttura locale e schema 3. Nessuna nuova funzionalità, modifica ai PDF, cancellazione o migrazione dati.
 - Proposta di versione 2.1.0, ramo separato `v2.1-family-theme`, collaudo automatico di regressione e anteprima isolata iPhone; eventuale pubblicazione solo dopo approvazione, conferma backup e autorizzazione esplicita. Safari/iOS può trattenere l'icona precedente: nessuna disinstallazione o cancellazione dati per forzare l'aggiornamento; verificare in modo isolato prima di decidere come gestire l'icona installata.
 
-Nessun redesign implementato né pubblicato. Il tema produzione resta quello V2.0.0.
+Alla registrazione di questa proposta non era stato implementato né pubblicato alcun redesign. Il tema produzione resta quello V2.0.0.
+
+
+## STEP 10B — Redesign coordinato (IMPLEMENTATO, CI COMPLETA PENDENTE)
+
+- 18/12/2026: approvazione integrale dell'utente dello STEP 10A, inclusi palette e icona coordinate con Meal Prep Manager; autorizzato 10B sul ramo separato `v2.1-family-theme`, senza pubblicazione. Base esatta `074fdc1c30ea8e516aff52543cc52b757f0cbe8d` (V2.0.0 certificata, aggiornamento documentale 09H). Verificati tutti i 40 Git blob della base.
+- Versione candidata 2.1.0-dev.1: CSS con token semantici Magenta #C00090, viola #7928FF → #A021D1 per hero, testo viola #6420D1, testo #241536, sfondo #F8F5FC, superfici #FFFFFF, lavanda #F1E3FF e pericolo #B42342. Selezione tab #B00082; contrasto per testo e azioni verificato. Applicato su tutte le schermate, modali, bagagli/outfit, progressi, categorie, PDF, template e impostazioni; geometria responsive, navigazione e funzionalità invariate.
+- Icona originale coordinata approvata: gradiente #E900AD → #7928FF e valigia bianca lineare. Sorgente `assets/icons/icon-v21.svg`; PNG 192/512, maskable 512 (pittogramma in safe circle), Apple touch 180 a pieno sfondo. URL dei soli asset iconici versionati con suffisso -v21; PNG V2.0 preservati. Nuovi asset in precache shell 2.1.0-dev.1; stesso nome, id, scope, start_url e display del manifest. Safari può conservare la vecchia icona installata; non cancellare l'app o i dati per forzare l'aggiornamento.
+- Nessuna modifica alle logiche JS salvo stringa versione in settings.js; IndexedDB schema 3, DB/store/key, modello, allegati PDF, replica, migrazione, limiti 15/50/80 MiB, backup e ripristino invariati. Nessun dato personale usato, nessuna sincronizzazione, nessuna scrittura su main o Pages.
+- Verifiche locali Chromium su fixture sintetiche: 27/27 percorso integrato 09G, 16/16 logiche isolate 09F, 19/19 upgrade dalla V2.0.0 con confronto integrale di collezioni, ID, revisione e Blob, roundtrip e ripristino 50 MiB; 11/11 gruppi test tema 10B (manifest/icone/cache, contrasto, palette effettiva, componenti, responsive e offline, archivio inalterato). Totale 73/73. Screenshot effettivi controllati su telefono e tablet simulati; nessun esito iOS nativo attribuito.
+- Nuovo workflow `.github/workflows/step-10b-tests.yml` esclusivamente su ramo v2.1-family-theme, permessi contents: read, senza deployment. Ripete le 225 verifiche della certificazione 09G, aggiunge 19 upgrade/carico da V2.0.0 e 11 gruppi visivi; attesi 255 PASS. In `tests/step-09f.mjs` esteso il filtro di ammissione alla versione esatta 2.0.0 (non allentate le asserzioni di integrità), per testare la release reale in un worktree locale invece che su produzione.
+- STEP 10C: collaudo automatico completo, anteprima Safari/PWA isolata e riscontro utente per tema, icona e persistenza offline. iPad reale e comportamento icona già installata da verificare. STEP 10D: solo con approvazione esplicita e backup preventivo. Produzione e ramo V1 preservati.
