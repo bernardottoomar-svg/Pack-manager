@@ -21,4 +21,14 @@
 
 **Se i dati risultano mancanti o la migrazione fallisce:** non svuotare storage, non creare/sostituire archivio né reinstallare, non importare backup senza analisi. Conservare file V1 e eventuale V2, riportare versione, contenuto dell'errore e conteggi. Un rollback immediato a V1 non è sicuro dopo upgrade IndexedDB a versione 3: mantenere compatibilità con schema 3 e progettare fix in avanti. Non pubblicare dati reali; la migrazione è locale e transazionale, il backup è la protezione indipendente.
 
-**Stato:** pubblicazione e test remoti completati il 18/12/2026. La checklist locale sopra resta da eseguire sul dispositivo originale dell'utente. Il test iniziale dell'archivio vuoto remoto non dimostra l'avvenuta migrazione dei dati dell'utente.
+**Stato:** pubblicazione e test remoti completati il 18/12/2026. STEP 09H chiuso su iPhone: l'utente conferma esplicitamente tutti i 5 controlli post-rilascio e la presenza di tutti i dati. PASS riferiti dall'utente, non osservati direttamente dall'assistente.
+
+- [x] Versione 2.0.0.
+- [x] Viaggi, bagagli, spunte e template precedenti presenti.
+- [x] Nuovo tab Documenti funzionante.
+- [x] Consultazione offline funzionante.
+- [x] Nuovo backup JSON V2 salvato.
+
+- [ ] Collaudo iPad reale (separato).
+
+Il test iniziale dell'archivio vuoto remoto non dimostra da solo l'avvenuta migrazione dei dati dell'utente; la conservazione dei dati reali su iPhone è confermata dall'utente. Nessun backup reale ricevuto o ispezionato.
