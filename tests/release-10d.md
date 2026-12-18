@@ -6,8 +6,8 @@
 - [x] Conferma backup aggiornato V2.0; conservato dall'utente, non ricevuto o ispezionato.
 - [x] Candidato 2.1.0-dev.1 certificato 255/255 (CI run 50286427680); preservazione fisica dei dati verificata automaticamente anche da base V2.0 popolata con PDF e roundtrip 50 MiB.
 - [x] Base V2.0 preservata su v2.0-documents, V1 su v1.0-preserved. Stessi DB/versione 3, store, chiave, origine e identità PWA.
-- [ ] CI finale su commit 2.1.0 con solo stringhe versione/cache cambiate rispetto al candidato.
-- [ ] Pubblicazione Pages fast-forward non forzata e conferma deploy.
+- [x] [CI finale 50325718517](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50325718517) PASS 255/255 sul commit `445d3a1a3347e640fffaa5c44cf64ce52faf2f2d`, solo stringhe versione/cache cambiate rispetto al candidato.
+- [x] [Pubblicazione Pages 50326121789](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50326121789) SUCCESS sul commit `445d3a1a3347e640fffaa5c44cf64ce52faf2f2d`, fast-forward non forzato e origine invariata.
 - [ ] Smoke remoto read-only: bytes certificati, manifest e icone pubbliche, SW, palette e offline in profilo isolato.
 
 ## Dopo la pubblicazione — iPhone reale (utente)
