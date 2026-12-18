@@ -1,5 +1,5 @@
 # STEP 09G — Collaudo Safari/PWA isolato (iPhone)
-**Stato al 18 dicembre 2026: 13 PASS / 1 FAIL dichiarati dall'utente iPhone (S11). Retest del carico e conferma S12 da 50 MiB pendenti.**
+**Stato al 18 dicembre 2026: 14/14 PASS dopo retest dichiarato dall'utente iPhone; iPad e migrazione in-place Safari non collaudati.**
 
 - [Banco prova privato](https://pack-manager-collaudo-iphone-v2.feymangrove8.chatgpt.site/). Accesso tramite il proprio account ChatGPT; non è il sito di produzione.
 - Candidato 2.0.0-dev.5, schema 3, commit `b549d3de832198bdf979d2448b904e44b2c1d9cd`; tutti i 22 file app corrispondono al commit certificato tramite Git blob SHA. Entrare nella PWA usando il pulsante Apri il candidato V2.0.
@@ -41,3 +41,7 @@ Retest consegnato tramite ZIP (non utilizzare copie PDF singole potenzialmente r
 4. Importare i cinque PDF distinti della cartella archivio-50MiB, da 10 MiB ciascuno, controllando salvataggio e conteggi. Attesi 5 file unici e 50.0 MiB fisici; rifiuto di un ulteriore piccolo PDF. Non importare il PDF limite-singolo insieme ai cinque.
 5. Con 50 MiB effettivi ripetere S12 e ripristinare il backup sintetico precedente; annotare memoria, errori, riapertura, conteggi.
 6. Riferire il risultato, oppure screenshot del messaggio esatto se un file è rifiutato. Non aumentare i limiti o eseguire operazioni sulla V1.0 di produzione. S11 e verifica pieno carico S12 restano aperti.
+
+## Esito retest (18/12/2026)
+
+L'utente ha risposto «Apposto test superati» alla richiesta di ripetizione del carico S11 (cinque file da 10 MiB, totale 50 MiB) e del backup completo S12. Si registra PASS del retest riferito dall'utente e 14/14 esiti complessivi, conservando il FAIL iniziale nello storico. Nessuna osservazione diretta o log del dispositivo; non è riportato separatamente l'esito del file facoltativo da 15 MiB. La causa del rifiuto iniziale non è stata isolata. La prova in-place da V1 su Safari non è stata eseguita; iPad resta pendente. Nessuna pubblicazione o intervento sui dati.

@@ -1,11 +1,11 @@
 # PACK MANAGER — MASTER.md
 
-**Revisione:** 0.9.9 — 18 dicembre 2026
+**Revisione:** 0.9.10 — 18 dicembre 2026
 
 **Versione obiettivo:** V2.0 (sviluppo isolato dalla V1.0)
 **Stato:** progettazione funzionale e grafica completata; STEP 01–07 approvati, STEP 08A approvato; STEP 08B approvato (iPhone 9/9, iPad da collaudare); STEP 08C approvato (iPhone 9/9); STEP 08D approvato (iPhone 15/15); STEP 08E approvato (23/23 e correzioni UX confermate); STEP 08F approvato (24/24); STEP 08G approvato dall’utente; STEP 08H candidato al rilascio, collaudo finale pendente.  
 **Identità:** Pack Manager integra le funzioni documentali Travel Pocket nella V2.0. Il progetto Travel Pocket separato e la V1.0 pubblicata restano invariati.
-**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B APPROVATO sulla base dei 15/15 test automatici, collaudo Safari/PWA reale pendente; 09C APPROVATO sulla base dei 58 test automatici, collaudo reale pendente; 09D APPROVATO sulla base dei 102 test automatici, collaudo Safari/PWA reale pendente; 09E APPROVATO sulla base delle 124 esecuzioni automatiche, collaudo Safari/PWA reale pendente; 09F APPROVATO (83/83 test browser reali, 16/16 verifiche isolate, 50 MiB PASS); 09G APPROVATO SUL COLLAUDO AUTOMATICO (209/209 browser reali + 16/16 isolati = 225/225); collaudo iPhone dichiarato dall'utente 13 PASS / 1 FAIL (S11); retest S11 e verifica effettiva 50 MiB di S12 pendenti; iPad pendente; 09H da autorizzare.
+**STEP 09:** 09A APPROVATO integralmente il 17/12/2026; 09B APPROVATO sulla base dei 15/15 test automatici, collaudo Safari/PWA reale pendente; 09C APPROVATO sulla base dei 58 test automatici, collaudo reale pendente; 09D APPROVATO sulla base dei 102 test automatici, collaudo Safari/PWA reale pendente; 09E APPROVATO sulla base delle 124 esecuzioni automatiche, collaudo Safari/PWA reale pendente; 09F APPROVATO (83/83 test browser reali, 16/16 verifiche isolate, 50 MiB PASS); 09G APPROVATO SUL COLLAUDO AUTOMATICO (209/209 browser reali + 16/16 isolati = 225/225); collaudo iPhone 14/14 dichiarato dall'utente dopo retest S11/S12; iPad e migrazione in-place Safari pendenti; 09H da autorizzare.
 
 ## 1. Obiettivo e principi
 
@@ -124,7 +124,7 @@ Armadio virtuale, catalogo autogenerato, bucato, calibratura automatica delle qu
 | 06 | Template | APPROVATO |
 | 07 | Impostazioni | APPROVATO |
 | 08 | Sviluppo e pubblicazione | 08A APPROVATO; 08B APPROVATO (iPad da verificare); 08C APPROVATO; 08D APPROVATO; 08E APPROVATO; 08F APPROVATO; 08G APPROVATO; 08H IN COLLAUDO |
-| 09 | V2.0 – Integrazione documentale | 09A APPROVATO; 09B APPROVATO (15/15 AUTOMATICI; SAFARI/PWA PENDENTE); 09C APPROVATO (29/29 × 2 BASI; SAFARI/PWA PENDENTE); 09D APPROVATO (34/34 × 3 BASI; SAFARI/PWA PENDENTE); 09E APPROVATO (31/31 × 4 BASI; SAFARI/PWA PENDENTE); 09F APPROVATO (83/83 BROWSER + 16/16 ISOLATI; SAFARI/PWA PENDENTE); 09G APPROVATO SU 225/225 AUTOMATICI; IPHONE 13 PASS / 1 FAIL (S11), RETEST CARICO E VERIFICA S12 PENDENTI; IPAD PENDENTE; 09H DA AUTORIZZARE |
+| 09 | V2.0 – Integrazione documentale | 09A APPROVATO; 09B APPROVATO (15/15 AUTOMATICI; SAFARI/PWA PENDENTE); 09C APPROVATO (29/29 × 2 BASI; SAFARI/PWA PENDENTE); 09D APPROVATO (34/34 × 3 BASI; SAFARI/PWA PENDENTE); 09E APPROVATO (31/31 × 4 BASI; SAFARI/PWA PENDENTE); 09F APPROVATO (83/83 BROWSER + 16/16 ISOLATI; SAFARI/PWA PENDENTE); 09G APPROVATO SU 225/225 AUTOMATICI; IPHONE 14/14 DOPO RETEST (ESITI UTENTE); IPAD PENDENTE; 09H DA AUTORIZZARE |
 
 Ogni step termina con CTA esplicite per approvare, modificare o passare allo step successivo. Aggiornare il MASTER dopo ogni approvazione. Quando inizierà lo sviluppo, fornire istruzioni precise e sequenziali per effettuare le operazioni su GitHub direttamente da iPhone. Nessun codice applicativo prima della conclusione della progettazione.
 
@@ -291,7 +291,7 @@ Fonte: approvazione esplicita dell'utente di mockup, funzionalità e decisioni a
 | 09D | Importazione e consultazione PDF offline | APPROVATO · 34/34 AUTOMATICI SU CIASCUNA BASE · SAFARI/PWA PENDENTE |
 | 09E | Replica record tra viaggi | APPROVATO · 31/31 AUTOMATICI SU CIASCUNA BASE · SAFARI/PWA PENDENTE |
 | 09F | Backup, ripristino e migrazione V1.0 | APPROVATO · 83/83 BROWSER + 16/16 ISOLATI · 50 MiB PASS · SAFARI/PWA PENDENTE |
-| 09G | Collaudo completo | AUTOMATICO APPROVATO 225/225 · IPHONE 13 PASS / 1 FAIL (S11) · RETEST CARICO E S12 PENDENTI |
+| 09G | Collaudo completo | AUTOMATICO APPROVATO 225/225 · IPHONE 14/14 DOPO RETEST (ESITI UTENTE) · IPAD PENDENTE |
 | 09H | Pubblicazione V2.0 | DA APPROVARE DOPO COLLAUDO |
 
 ### 09B — Avvio sviluppo isolato (2.0.0-dev.1, APPROVATO)
@@ -376,7 +376,7 @@ Totale esecuzione definitiva: 99/99 gruppi di verifica, dei quali 83 browser rea
 
 - Revisione 0.9.5 (17/12/2026): chiuso il collaudo automatico 09F con tutti gli esiti positivi; in attesa di approvazione utente per passare a 09G. Safari e PWA installata su iPhone/iPad reali, viewer e condivisione nativa, memoria/quota dei dispositivi restano pendenti. Nessuna pubblicazione o modifica al ramo main; rilascio 09H solo dopo autorizzazione esplicita.
 
-### 09G — Collaudo integrato della V2.0 (AUTOMATICO APPROVATO; IPHONE 13 PASS / 1 FAIL)
+### 09G — Collaudo integrato della V2.0 (AUTOMATICO APPROVATO; IPHONE 14/14 DOPO RETEST)
 
 - Approvazione esplicita di 09F del 17/12/2026, 83/83 test browser e 16/16 verifiche isolate, incluso round-trip IndexedDB da 50 MiB e recupero archivio precedente. Utente autorizza l'avvio di 09G. Limiti prudenziali invariati (15 MiB per PDF, 50 MiB unici, 80 MiB backup); nessun automatismo di eliminazione a fine viaggio. I viaggi conclusi e relativi documenti restano consultabili, copie con Blob condivisi contano una volta. Eventuale aumento dei limiti da valutare dopo collaudo Safari su dispositivo reale; non autorizzato in questo step.
 - Collaudo della stessa build 2.0.0-dev.5, schema 3: scenario integrato da installazione nuova attraverso viaggi/meteo (risposte API simulate), bagagli, outfit, oggetti, picklist, template, documenti, backup/ripristino offline, archiviazione e cancellazione reference-aware. Regression test 09D/09E/09F sul candidato attuale e verifica responsive. Nessun dato personale, nessun accesso all'archivio di produzione. CI isolata sul ramo `v2.0-documents`; nessuna pubblicazione. Esiti registrati di seguito.
@@ -431,3 +431,7 @@ Nota utente: «Non mi fa importare i pdf perché hanno dimensione 15,7 MB e il l
 Predisposto archivio ZIP separato per retest (senza alterare i PDF tramite eventuale ricodifica dei singoli file in consegna): cartella archivio-50MiB con 5 PDF distinti da 10 MiB (10.485.760 byte ciascuno, 52.428.800 byte totali), tutti accettati dal parser reale in Node; cartella limite-singolo con PDF esatto 15 MiB da verificare separatamente ad archivio di test vuoto. Prima salvare e conservare il backup sintetico TEST; non importare né cancellare mai sulla V1 reale. Se il retest S11 riesce, ripetere S12 sull'archivio verificato da 50 MiB; se non riesce, raccogliere screenshot del messaggio e dimensioni/archivio effettivi. Nessun aumento limiti, cambio codice, schema o build; nessuna modifica a staging o deploy produzione. iPad reale e rischio di migrazione in-place su Safari rimangono separatamente pendenti.
 
 - Revisione 0.9.9 (18/12/2026): registrati gli esiti manuali iPhone e la diagnosi preliminare; STEP 09G approvato su automatici, collaudo carico reale non chiuso; 09H non autorizzato. Invariati main e dati esistenti.
+
+**Chiusura retest iPhone (18/12/2026):** all'invito a ripetere S11 con cinque PDF da 10 MiB ciascuno e il backup completo S12, l'utente conferma «Apposto test superati». Registrato esito positivo del retest S11/S12 e collaudo iPhone complessivo 14/14 sulla base dei risultati riferiti dall'utente. Il FAIL iniziale resta nello storico. Non è stato comunicato un risultato separato per l'opzionale file esatto da 15 MiB in Safari, né il messaggio d'errore originale; causa del primo FAIL non determinata. Il confine inclusivo del singolo file è confermato in verifica locale e regressioni automatiche; non si attribuisce un PASS nativo specifico non riportato. Nessun aumento limiti, cambio codice, schema o build; candidato 2.0.0-dev.5, 225/225 automatici invariati. iPad reale e aggiornamento in-place da V1 a V2 su Safari non eseguiti; l'importazione legacy e l'archivio isolato sono invece coperti dal collaudo iPhone riferito. 09H resta subordinato ad autorizzazione esplicita, backup preventivo locale e verifica post-rilascio; nessun deploy o modifica al ramo main né ai dati reali.
+
+- Revisione 0.9.10 (18/12/2026): chiuso collaudo iPhone 14/14 su conferma utente dopo retest, in attesa di decisione esplicita sul rilascio 09H. Nessun cambiamento applicativo.
