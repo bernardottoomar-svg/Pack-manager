@@ -3,7 +3,7 @@
 ## 2.0.0 — release in preparazione (STEP 09H)
 - 09G approvato, 225/225 automatici e 14/14 iPhone dopo retest riferito dall'utente; iPad e aggiornamento in-place Safari pendenti.
 - Promozione del candidato 2.0.0-dev.5 senza modifiche funzionali: versione/cache 2.0.0 e footer definitivo. Migrazione e backup schema 3 invariati, stessa identità PWA e database. Preservata base V1 sul ramo v1.0-preserved.
-- CI release e conferma backup preventivo locale richieste prima del deploy. 09H autorizzato, non ancora pubblicato.
+- CI release 225/225 PASS ([run 50280632098](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50280632098)); resta conferma backup preventivo locale prima del deploy. 09H autorizzato, non ancora pubblicato.
 
 ## 2.0.0-dev.5 (ramo v2.0-documents)
 - STEP 09F approvato; STEP 09G collaudo automatico integrato completato: 225/225 (209 browser reali + 16 verifiche isolate), [run 50032225374](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50032225374). Nuovo percorso integrato di 27 gruppi, regressioni dei PDF, replica, migrazione e backup/ripristino da 50 MiB. Solo test/CI/documentazione, codice applicativo invariato. Approvazione 09G, Safari/PWA reale e collaudo delle API native pendenti. Nessuna pubblicazione.

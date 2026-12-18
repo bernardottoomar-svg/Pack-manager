@@ -4,7 +4,7 @@
 - [x] Autorizzazione utente 09H.
 - [x] Preservazione V1: ramo v1.0-preserved, commit 8b1ac3372e74fc99dea4650bd416a67f57b53c04.
 - [x] Release 2.0.0 derivata dal candidato certificato, solo etichette/versione della cache.
-- [ ] CI 225/225 sul commit release.
+- [x] CI 225/225 sul commit release `f631ce5a1aad63fec06b3ffa33069641d192fb18` ([run 50280632098](https://github.com/bernardottoomar-svg/Pack-manager/actions/runs/50280632098)).
 - [ ] Conferma utente: esportare backup JSON V1 da Impostazioni → Esporta backup JSON e salvarlo in File (su ogni dispositivo con dati), verificare il file presente. Annotare conteggi e dati noti. Non inviare il backup a ChatGPT/GitHub.
 - [ ] Verifica main invariato, fast-forward non forzato alla release certificata.
 - [ ] Verifica GitHub Pages: deployment riuscito per il commit esatto, URL/origine invariati, asset e manifest, versioni via UI.
